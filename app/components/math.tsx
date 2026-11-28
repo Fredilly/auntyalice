@@ -82,7 +82,7 @@ function parse(src: string): string {
     if (ch === "\\") {
       // Authored content sometimes arrives with a doubled backslash (a JS escaping
       // artefact). Collapse it, otherwise the command prints as literal "\\text".
-      if (src[i + 1] === "\\") { i++; }
+      while (src[i] === "\\" && src[i + 1] === "\\") i++;   // collapse any number of doubled backslashes
       const m = /^\\([a-zA-Z]+)/.exec(src.slice(i));
       if (m) {
         const name = m[1];
