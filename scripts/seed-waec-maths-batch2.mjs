@@ -1,7 +1,8 @@
 /**
  * WAEC Mathematics — batch 2. Three complete V2 lessons published through the real
- * review flow (submitted → approved → published). Runs against whatever DATABASE_URL
- * points at; refuses fixture slugs and a missing reviewer.
+ * It STAGES ONLY: revisions are inserted and submitted, then a human reviewer decides.
+ * It refuses to run unless SEED_TARGET=development and the target database holds
+ * development staff identities, so it cannot be pointed at production by accident.
  *
  * Publish to development now, production once staff identities exist.
  */
@@ -151,6 +152,13 @@ const LESSONS = [
   },
 ];
 
+// This script STAGES content for review. It never approves and never publishes:
+// academic approval is a human decision and must not be cast by a script.
+if (process.env.SEED_TARGET !== "development") {
+  console.error("REFUSING: set SEED_TARGET=development — this script only stages drafts");
+  process.exit(1);
+}
+
 const line = readFileSync(process.env.HOME + "/.config/auntyalice/dev.env", "utf8")
   .split("\n").find((x) => x.startsWith("DATABASE_URL="));
 const url = process.env.DATABASE_URL || line.slice("DATABASE_URL=".length).trim().replace(/^["']|["']$/g, "");
@@ -158,9 +166,18 @@ const url = process.env.DATABASE_URL || line.slice("DATABASE_URL=".length).trim(
 const c = new pg.Client({ connectionString: url, ssl: { rejectUnauthorized: true } });
 await c.connect();
 
+// The development branch is seeded with dev: identities. Production holds real staff,
+// so this is a reliable discriminator before anything is written.
+const isDevelopment = (await c.query(
+  "select count(*)::int n from academy.staff where auth_subject like 'dev:%'"
+)).rows[0].n > 0;
+if (!isDevelopment) {
+  console.error("REFUSING: this database has no development staff identities — not staging here");
+  process.exit(1);
+}
+
 const teacher = (await c.query("select id, auth_subject from academy.staff where role='teacher' and active limit 1")).rows[0];
-const reviewer = (await c.query("select auth_subject from academy.staff where role='reviewer' and active limit 1")).rows[0]?.auth_subject;
-if (!teacher || !reviewer) { console.error("need an active teacher and reviewer"); process.exit(1); }
+if (!teacher) { console.error("need an active teacher"); process.exit(1); }
 
 let published = 0;
 for (const lesson of LESSONS) {
@@ -188,16 +205,15 @@ for (const lesson of LESSONS) {
      values ($1,'waec','2021-2025',$2,'https://www.waecnigeria.org/')`,
     [revisionId, lesson.title],
   );
-  for (const action of ["submitted", "approved", "published"]) {
-    const subject = action === "submitted" ? teacher.auth_subject : reviewer;
-    await c.query("select academy.advance_review($1,$2,$3,$4,$5::jsonb)", [
-      subject, revisionId, action, action === "approved" ? "reviewed" : "", CHECKLIST,
-    ]);
-  }
+  // submitted only — approval belongs to a reviewer, not to this script
+  await c.query("select academy.advance_review($1,$2,$3,$4,$5::jsonb)", [
+    teacher.auth_subject, revisionId, "submitted", "", CHECKLIST,
+  ]);
   await c.query("commit");
   published++;
-  console.log("published", lesson.slug, "v" + version);
+  console.log("staged for review:", lesson.slug, "v" + version);
 }
 
-console.log({ published, public: (await c.query("select slug from academy.public_lessons order by slug")).rows.map((r) => r.slug) });
+console.log({ staged: published });
+console.log("A reviewer must approve these before they appear publicly. This script will not do it.");
 await c.end();

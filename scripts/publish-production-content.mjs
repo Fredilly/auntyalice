@@ -27,6 +27,9 @@ const PUBLISH = [
   { slug: "laws-of-indices", exam: "waec", edition: "2021-2025", objective: "Number: indices and standard form" },
   { slug: "percentages-and-profit", exam: "waec", edition: "2021-2025", objective: "Number: percentages, profit and loss" },
   { slug: "simultaneous-equations", exam: "waec", edition: "2021-2025", objective: "Algebra: simultaneous linear equations" },
+  { slug: "quadratic-equations", exam: "waec", edition: "2021-2025", objective: "Algebra: quadratic equations" },
+  { slug: "simple-interest", exam: "waec", edition: "2021-2025", objective: "Number: simple interest" },
+  { slug: "mean-median-mode", exam: "waec", edition: "2021-2025", objective: "Statistics: measures of central tendency" },
 ];
 
 const FIXTURES = new Set(["m2-acceptance", "isolation-probe", "submit-practice", "smoke"]);

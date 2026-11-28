@@ -14,7 +14,13 @@ const SYMBOLS: Record<string, string> = {
   times: "\u00d7", div: "\u00f7", cdot: "\u00b7", pm: "\u00b1",
   neq: "\u2260", leq: "\u2264", geq: "\u2265", to: "\u2192",
   approx: "\u2248", infty: "\u221e", pi: "\u03c0",
+  // the WAEC content uses these; without them the command printed as literal letters
+  Delta: "\u0394", le: "\u2264", ge: "\u2265", ne: "\u2260",
+  times2: "\u00d7", percent: "%", Prime: "\u2032",
 };
+
+/** Commands that consume an argument or emit structure, handled in parse(). */
+const STRUCTURAL = new Set(["frac", "sqrt", "text", "mathrm", "quad", "qquad"]);
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -29,8 +35,27 @@ function readArg(src: string, i: number): { out: string; i: number } {
     return { out: parse(src.slice(i + 1, end)), i: end + 1 };
   }
   if (src[i] === "\\") {
+    if (src[i + 1] === "\\") i++;
     const cmd = /^\\([a-zA-Z]+)/.exec(src.slice(i))!;
-    return { out: `<mo>${esc(SYMBOLS[cmd[1]] ?? cmd[1])}</mo>`, i: i + cmd[0].length };
+    const name = cmd[1];
+    // inside a \frac argument, \text{...} and \sqrt{...} still have to work
+    if (name === "text" || name === "mathrm") {
+      let j = i + cmd[0].length;
+      while (src[j] === " ") j++;
+      if (src[j] === "{") {
+        const end = matchBrace(src, j);
+        return { out: `<mtext>${esc(src.slice(j + 1, end))}</mtext>`, i: end + 1 };
+      }
+    }
+    if (name === "sqrt") {
+      let j = i + cmd[0].length;
+      while (src[j] === " ") j++;
+      if (src[j] === "{") {
+        const end = matchBrace(src, j);
+        return { out: `<msqrt><mrow>${parse(src.slice(j + 1, end))}</mrow></msqrt>`, i: end + 1 };
+      }
+    }
+    return { out: `<mo>${esc(SYMBOLS[name] ?? name)}</mo>`, i: i + cmd[0].length };
   }
   const ch = src[i] ?? "";
   return { out: /[0-9]/.test(ch) ? `<mn>${esc(ch)}</mn>` : `<mi>${esc(ch)}</mi>`, i: i + 1 };
@@ -55,6 +80,9 @@ function parse(src: string): string {
     if (ch === " ") { i++; continue; }
 
     if (ch === "\\") {
+      // Authored content sometimes arrives with a doubled backslash (a JS escaping
+      // artefact). Collapse it, otherwise the command prints as literal "\\text".
+      if (src[i + 1] === "\\") { i++; }
       const m = /^\\([a-zA-Z]+)/.exec(src.slice(i));
       if (m) {
         const name = m[1];
@@ -65,6 +93,25 @@ function parse(src: string): string {
           parts.push(`<mfrac><mrow>${a.out}</mrow><mrow>${b.out}</mrow></mfrac>`);
           continue;
         }
+        if (name === "sqrt") {
+          const a = readArg(src, i); i = a.i;
+          parts.push(`<msqrt><mrow>${a.out}</mrow></msqrt>`);
+          continue;
+        }
+        if (name === "text" || name === "mathrm") {
+          while (src[i] === " ") i++;
+          if (src[i] === "{") {
+            const end = matchBrace(src, i);
+            parts.push(`<mtext>${esc(src.slice(i + 1, end))}</mtext>`);
+            i = end + 1;
+          }
+          continue;
+        }
+        if (name === "quad" || name === "qquad") {
+          parts.push(`<mspace width="${name === "quad" ? "1em" : "2em"}"></mspace>`);
+          continue;
+        }
+        if (name === "%") { parts.push(`<mo>%</mo>`); continue; }
         parts.push(`<mo>${esc(SYMBOLS[name] ?? name)}</mo>`);
         continue;
       }
