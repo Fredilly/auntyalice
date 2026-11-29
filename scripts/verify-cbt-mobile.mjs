@@ -54,7 +54,12 @@ await send("Network.setExtraHTTPHeaders", { headers: { Authorization: AUTH } });
 await send("Emulation.setDeviceMetricsOverride", { width: 360, height: 800, deviceScaleFactor: 2, mobile: true });
 
 await send("Page.navigate", { url: `${BASE}/learn/exam` });
-await sleep(3500);
+await sleep(3000);
+// each run must start from a clean slate, or a leftover sitting turns the start screen
+// into a resume prompt and every later assertion fails for the wrong reason
+await js("window.localStorage.clear()");
+await send("Page.reload");
+await sleep(3000);
 
 const results = [];
 const check = (name, ok, detail = "") => { results.push({ name, ok }); console.log(`${ok ? "PASS" : "FAIL"} ${name}${detail ? " — " + detail : ""}`); };
@@ -65,13 +70,20 @@ await shot("cbt-01-start");
 await js("[...document.querySelectorAll('button')].find(b => b.textContent.includes('Start timed paper')).click()");
 await sleep(1200);
 check("timer visible", await js("!!document.querySelector('.cbt-clock')"), await js("document.querySelector('.cbt-clock')?.textContent"));
-check("question grid rendered", (await js("document.querySelectorAll('.cbt-dot').length")) > 0, String(await js("document.querySelectorAll('.cbt-dot').length")));
+// the map is collapsed by default now
+await js("document.querySelector('.cbt-nav-toggle')?.click()");
+await sleep(500);
+check("question map opens", (await js("document.querySelectorAll('.cbt-dot').length")) > 0, String(await js("document.querySelectorAll('.cbt-dot').length")));
+await js("document.querySelector('.cbt-nav-toggle')?.click()");
+await sleep(300);
 await shot("cbt-02-question");
 
 await js("document.querySelectorAll('.cbt-option')[0].click()");
 await sleep(400);
 await js("document.querySelector('.cbt-flag').click()");
 await sleep(600);
+await js("document.querySelector('.cbt-nav-toggle')?.click()");
+await sleep(400);
 check("answer recorded", (await js("document.querySelectorAll('.cbt-dot.answered').length")) > 0);
 check("flag recorded", (await js("document.querySelectorAll('.cbt-dot.flagged').length")) > 0);
 check("autosave written", !!(await js("window.localStorage.getItem('alice.cbt.v1')")));
@@ -85,6 +97,8 @@ await shot("cbt-04-resume");
 
 await js("[...document.querySelectorAll('button')].find(b => b.textContent.includes('Continue where')).click()");
 await sleep(1200);
+await js("document.querySelector('.cbt-nav-toggle')?.click()");
+await sleep(400);
 check("resumed with saved answer", (await js("document.querySelectorAll('.cbt-dot.answered').length")) > 0);
 
 await js("[...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Submit').click()");

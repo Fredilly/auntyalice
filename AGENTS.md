@@ -68,3 +68,48 @@ git merge-base --is-ancestor <quoted-sha> origin/main || echo "MERGE MISSED CONT
 - Verify layout with **viewport** screenshots at 360px, not full-page captures:
   fixed elements paint once in a stitched capture and appear mid-page, which is an
   artefact, not a defect. Scroll to top, middle and bottom before judging.
+
+## Learner-facing quality gates (permanent)
+
+Every change to Alice Academy content or learner screens must satisfy all of the following.
+They are requirements, not aspirations, and they are checked by scripts, not by eye.
+
+**1. Mathematics renders everywhere.** Question prompts, answer options, objectives,
+worked steps, explanations, headings and results all pass through `Prose` / `MathBlock`.
+A `$...$` fragment that reaches the screen as backslashes is a defect. `tests/content-rendering.test.mjs`
+fails the build when content uses a TeX command the renderer cannot draw, and
+`scripts/verify-lessons-mobile.mjs` fails when a rendered page contains raw TeX.
+
+**2. Every authored lesson and question is exercised.** Collapsed content counts: reveal
+controls are opened before assertions, so maths behind a reveal is still measured. A lesson
+present in a seed script but absent from the gate list is a failure
+(`tests/syllabus-coverage.test.mjs`), and a gate list entry with no lesson behind it is a failure.
+
+**3. Mobile first, both widths.** 360×800 is the primary gate; desktop widths are checked
+for layout breakage. Horizontal overflow, tap targets under 44px, and text smaller than
+14px are defects. Screenshots are attached to every CI run as an artifact.
+
+**4. Mathematical accuracy and scoring.** Answer keys must match the worked reasoning;
+scoring has its own unit tests (`tests/cbt-score.test.mjs`) covering perfect, partial and
+zero papers, and asserting that **unanswered is not wrong**. Never weaken an assertion to
+reach green — fix the content or the code.
+
+**5. Links and controls work.** Navigation, revise-this-topic links, reveal buttons, flag
+and submit controls are clicked in a real browser. A page that returns 200 while its
+buttons do nothing is not passing.
+
+**6. One design system.** Shared components and shared CSS; sentence-case labels, no emoji
+arrows, consistent button heights and focus states. New screens reuse existing components
+rather than introducing parallel styles.
+
+### The rule that matters
+
+**Tests are not adjusted to fit the code.** If a test fails, the code or the content is
+wrong. The only legitimate change to a test is when the test itself encoded a wrong
+assumption, and that change must be stated explicitly in the commit message.
+
+### Preview
+
+The authenticated preview is the only place unapproved content may be seen. It never points
+production at the development database. `~/ops/preview-supervisor.sh` keeps the origin, the
+auth proxy and the tunnel alive and writes the current URL to `~/ops/preview-url.txt`.
