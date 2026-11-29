@@ -17,8 +17,8 @@ export const SYLLABUS = [
   { area: "Number", topic: "Fractions, decimals and percentages", slug: "percentages-and-profit" },
   { area: "Number", topic: "Profit, loss and discount", slug: "percentages-and-profit" },
   { area: "Number", topic: "Simple interest", slug: "simple-interest" },
-  { area: "Number", topic: "Ratio and proportion", slug: null },
-  { area: "Number", topic: "Approximation and rounding", slug: null },
+  { area: "Number", topic: "Ratio and proportion", slug: "ratio-and-proportion" },
+  { area: "Number", topic: "Approximation and rounding", slug: "approximation-and-rounding" },
 
   { area: "Algebra", topic: "Algebraic expressions and factorisation", slug: "algebraic-expressions" },
   { area: "Algebra", topic: "Algebraic fractions", slug: "algebraic-fractions" },
