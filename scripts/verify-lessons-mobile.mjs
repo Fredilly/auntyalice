@@ -40,6 +40,10 @@ const LESSONS = [
   { slug: "triangles-and-congruence", minMath: 2, expectMath: [], minFigures: 1 },
   { slug: "polygons", minMath: 2, expectMath: ["mfrac"], minFigures: 1 },
   { slug: "circle-theorems", minMath: 2, expectMath: [], minFigures: 1 },
+  { slug: "mensuration", minMath: 3, expectMath: ["mfrac", "msup"], minFigures: 1 },
+  { slug: "bearings", minMath: 2, expectMath: [], minFigures: 1 },
+  { slug: "sequences-and-series", minMath: 3, expectMath: ["mfrac", "msup"] },
+  { slug: "change-of-subject", minMath: 3, expectMath: ["msqrt"] },
 ];
 
 // CI has one fixture lesson, not fifteen. GATE_LESSONS narrows the run without letting it
