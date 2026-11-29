@@ -244,3 +244,24 @@ body{font-family:var(--font-interface)}
 .lx-count{background:#FFF1E6;color:#8B3F10;border-radius:999px;padding:3px 10px}
 .lx-objectives li{border-bottom:1px dashed #F2E4D4;padding-bottom:8px}
 .lx-objectives li:last-child{border-bottom:0;padding-bottom:0}
+
+/* ---- lesson design fixes ---- */
+.lx-objectives li{display:flex;gap:10px;align-items:flex-start}
+.lx-dot{width:8px;height:8px;border-radius:50%;background:var(--orange);flex:none;margin-top:7px}
+.lx-objectives li p{margin:0;font-size:.95rem;line-height:1.45}
+.lx-video-pending{margin:0 0 18px;font-size:.86rem;color:#8A979B;border-left:3px solid #EFE7DB;padding-left:10px}
+.lx{gap:20px}
+.lx-section h2{margin-bottom:8px}
+.lx-section p{margin-bottom:10px;line-height:1.6}
+.math-block{margin:10px 0}
+.lx-worked{padding:16px}
+.lx-steps{gap:8px}
+.lx-practice{padding:16px}
+.lx-options{gap:7px}
+.lx-option{min-height:50px;padding:11px 13px}
+@media(max-width:400px){.lx-objectives{padding:14px}.lx{gap:16px}}
+
+/* ---- figures ---- */
+.lx-figure{margin:18px 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.lx-figure-art svg{width:100%;max-width:420px;height:auto}
+.lx-figure figcaption{font-size:.8rem;color:var(--muted);margin-top:8px;line-height:1.4}

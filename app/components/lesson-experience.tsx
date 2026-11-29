@@ -10,6 +10,7 @@ export type Block =
   | { type: "section"; heading: string; paras?: string[]; math?: string; note?: string }
   | { type: "worked"; title: string; steps: { text?: string; math?: string }[]; answer?: string }
   | { type: "mistakes"; items: { wrong: string; why: string; right: string }[] }
+  | { type: "figure"; svg: string; caption?: string }
   | { type: "practice"; questions: { id: string; prompt: string; options: string[]; answer: number; explanation: string }[] };
 
 export default function LessonExperience({ slug, blocks, preview = false }: { slug: string; blocks: Block[]; preview?: boolean }) {
@@ -58,7 +59,10 @@ export default function LessonExperience({ slug, blocks, preview = false }: { sl
               </p>
               <ul>
                 {block.items.map((item) => (
-                  <li key={item}><IconCheck className="lx-ico" /><span>{item}</span></li>
+                  <li key={item}>
+                    <span className="lx-dot" aria-hidden="true" />
+                    <Prose text={item} />
+                  </li>
                 ))}
               </ul>
             </section>
@@ -98,6 +102,15 @@ export default function LessonExperience({ slug, blocks, preview = false }: { sl
                 <Prose className="lx-answer" text={block.answer} />
               ) : null}
             </section>
+          );
+        }
+
+        if (block.type === "figure") {
+          return (
+            <figure className="lx-figure" key={i}>
+              <div className="lx-figure-art" dangerouslySetInnerHTML={{ __html: block.svg }} />
+              {block.caption ? <figcaption>{block.caption}</figcaption> : null}
+            </figure>
           );
         }
 
