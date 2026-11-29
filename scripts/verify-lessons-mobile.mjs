@@ -26,6 +26,10 @@ const LESSONS = [
   { slug: "percentages-and-profit", minMath: 2, expectMath: ["mfrac"] },
   { slug: "simultaneous-equations", minMath: 3, expectMath: [] },
   { slug: "mean-median-mode", minMath: 4, expectMath: ["mfrac"] },
+  { slug: "sets-and-venn-diagrams", minMath: 5, expectMath: [] },
+  { slug: "probability", minMath: 5, expectMath: ["mfrac"] },
+  // base notation is written with subscripts (1101₂); this lesson has no superscripts
+  { slug: "number-bases", minMath: 4, expectMath: ["msub"] },
 ];
 
 // A fresh profile every run: the app registers a service worker, and a reused profile
@@ -85,13 +89,19 @@ try {
         b.click();
       }
     })()`);
-    await sleep(600);
+    // wait until every step is actually revealed, rather than a fixed nap
+    for (let i = 0; i < 20; i++) {
+      const left = await js("document.querySelectorAll('.lx-reveal').length");
+      if (left === 0) break;
+      await sleep(250);
+    }
+    await sleep(400);
 
     const report = await js(`(() => {
       const text = document.body.innerText;
       const html = document.querySelector('main')?.innerHTML ?? '';
       const counts = {};
-      for (const tag of ['math','msqrt','mfrac','msup','mtext']) counts[tag] = document.querySelectorAll(tag).length;
+      for (const tag of ['math','msqrt','mfrac','msup','msub','mtext']) counts[tag] = document.querySelectorAll(tag).length;
       const docWidth = document.documentElement.scrollWidth;
       const viewWidth = document.documentElement.clientWidth;
       const mistakes = document.querySelectorAll('.lx-mistake').length;

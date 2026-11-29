@@ -18,6 +18,7 @@ const SYMBOLS: Record<string, string> = {
   Delta: "\u0394", le: "\u2264", ge: "\u2265", ne: "\u2260",
   times2: "\u00d7", percent: "%", Prime: "\u2032",
   mu: "\u03bc", Sigma: "\u03a3", theta: "\u03b8", alpha: "\u03b1", beta: "\u03b2",
+  cup: "\u222a", cap: "\u2229", emptyset: "\u2205", in: "\u2208", notin: "\u2209",
 };
 
 /** Commands that consume an argument or emit structure, handled in parse(). */
