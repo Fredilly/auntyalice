@@ -22,13 +22,18 @@ const LESSONS = [
   { slug: "laws-of-indices", minMath: 5, expectMath: ["msup", "mfrac"] },
   { slug: "quadratic-equations", minMath: 6, expectMath: ["msqrt", "mfrac"] },
   { slug: "simple-interest", minMath: 4, expectMath: ["mfrac"] },
-  { slug: "percentages-and-profit", minMath: 3, expectMath: ["mfrac"] },
+  // two expressions in this lesson: the percentage definition and the profit worked step
+  { slug: "percentages-and-profit", minMath: 2, expectMath: ["mfrac"] },
   { slug: "simultaneous-equations", minMath: 3, expectMath: [] },
   { slug: "mean-median-mode", minMath: 4, expectMath: ["mfrac"] },
 ];
 
+// A fresh profile every run: the app registers a service worker, and a reused profile
+// serves the previous revision from cache — which is how this gate kept "failing" fixes
+// that were already applied server-side.
+const PROFILE = `/tmp/cdp-mobile-${Date.now()}`;
 const chrome = spawn(CHROME, ["--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
-  `--remote-debugging-port=${PORT}`, "--user-data-dir=/tmp/cdp-mobile", "about:blank"], { stdio: "ignore" });
+  "--disable-application-cache", `--remote-debugging-port=${PORT}`, `--user-data-dir=${PROFILE}`, "about:blank"], { stdio: "ignore" });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function target() {
@@ -64,6 +69,8 @@ try {
   await send("Page.enable");
   await send("Runtime.enable");
   await send("Emulation.setDeviceMetricsOverride", { width: 360, height: 800, deviceScaleFactor: 2, mobile: true });
+  await send("Network.enable");
+  await send("Network.setCacheDisabled", { cacheDisabled: true });
 
   for (const lesson of LESSONS) {
     await send("Page.navigate", { url: `${BASE}/learn/lesson/${lesson.slug}` });
