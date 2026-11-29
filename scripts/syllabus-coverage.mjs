@@ -20,18 +20,18 @@ export const SYLLABUS = [
   { area: "Number", topic: "Ratio and proportion", slug: "ratio-and-proportion" },
   { area: "Number", topic: "Approximation and rounding", slug: "approximation-and-rounding" },
 
-  { area: "Algebra", topic: "Algebraic expressions and factorisation", slug: "algebraic-expressions" },
+  { area: "Algebra", topic: "Algebraic expressions and factorisation", slug: null },
   { area: "Algebra", topic: "Algebraic fractions", slug: "algebraic-fractions" },
   { area: "Algebra", topic: "Variation (direct, inverse, joint)", slug: "variation" },
   { area: "Algebra", topic: "Simultaneous equations", slug: "simultaneous-equations" },
   { area: "Algebra", topic: "Quadratic equations", slug: "quadratic-equations" },
-  { area: "Algebra", topic: "Change of subject", slug: "change-of-subject" },
+  { area: "Algebra", topic: "Change of subject", slug: null },
   { area: "Algebra", topic: "Sequences and series", slug: null },
 
   { area: "Geometry", topic: "Angles and parallel lines", slug: "angles-and-parallel-lines" },
-  { area: "Geometry", topic: "Triangles and congruence", slug: null },
-  { area: "Geometry", topic: "Polygons", slug: null },
-  { area: "Geometry", topic: "Circle theorems", slug: null },
+  { area: "Geometry", topic: "Triangles and congruence", slug: "triangles-and-congruence" },
+  { area: "Geometry", topic: "Polygons", slug: "polygons" },
+  { area: "Geometry", topic: "Circle theorems", slug: "circle-theorems" },
   { area: "Geometry", topic: "Mensuration: area and volume", slug: null },
   { area: "Geometry", topic: "Bearings", slug: null },
 
