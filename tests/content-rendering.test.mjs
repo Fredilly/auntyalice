@@ -13,7 +13,8 @@ const math = readFileSync("app/components/math.tsx", "utf8");
 
 // symbols are declared several to a line, so match anywhere rather than line-anchored
 const symbolNames = new Set(
-  [...math.matchAll(/([A-Za-z%]+):\s*"\\u/g)].map((m) => m[1]),
+  // symbol values are either unicode escapes or plain words (sin, cos, tan)
+  [...math.matchAll(/([A-Za-z%]+):\s*"(?:\\u|[a-z]+")/g)].map((m) => m[1]),
 );
 const structural = new Set(
   [...(math.match(/const STRUCTURAL = new Set\(\[([^\]]+)\]\)/)?.[1] ?? "").matchAll(/"([a-zA-Z]+)"/g)]
@@ -29,6 +30,7 @@ const CONTENT_FILES = [
   "scripts/seed-waec-maths-batch6.mjs",
   "scripts/seed-waec-maths-batch7.mjs",
   "scripts/seed-waec-maths-batch8.mjs",
+  "scripts/seed-waec-maths-batch9.mjs",
 ];
 
 /** Every \\command used anywhere in authored lesson content. */

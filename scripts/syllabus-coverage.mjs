@@ -20,7 +20,7 @@ export const SYLLABUS = [
   { area: "Number", topic: "Ratio and proportion", slug: "ratio-and-proportion" },
   { area: "Number", topic: "Approximation and rounding", slug: "approximation-and-rounding" },
 
-  { area: "Algebra", topic: "Algebraic expressions and factorisation", slug: null },
+  { area: "Algebra", topic: "Algebraic expressions and factorisation", slug: "algebraic-expressions" },
   { area: "Algebra", topic: "Algebraic fractions", slug: "algebraic-fractions" },
   { area: "Algebra", topic: "Variation (direct, inverse, joint)", slug: "variation" },
   { area: "Algebra", topic: "Simultaneous equations", slug: "simultaneous-equations" },
@@ -35,12 +35,12 @@ export const SYLLABUS = [
   { area: "Geometry", topic: "Mensuration: area and volume", slug: "mensuration" },
   { area: "Geometry", topic: "Bearings", slug: "bearings" },
 
-  { area: "Trigonometry", topic: "Right-angled triangles (SOHCAHTOA)", slug: null },
-  { area: "Trigonometry", topic: "Sine and cosine rules", slug: null },
+  { area: "Trigonometry", topic: "Right-angled triangles (SOHCAHTOA)", slug: "trigonometry-sohcahtoa" },
+  { area: "Trigonometry", topic: "Sine and cosine rules", slug: "sine-and-cosine-rules" },
 
   { area: "Statistics", topic: "Mean, median and mode", slug: "mean-median-mode" },
-  { area: "Statistics", topic: "Cumulative frequency and ogive", slug: null },
-  { area: "Statistics", topic: "Pie charts and bar charts", slug: null },
+  { area: "Statistics", topic: "Cumulative frequency and ogive", slug: "cumulative-frequency" },
+  { area: "Statistics", topic: "Pie charts and bar charts", slug: "pie-charts" },
   { area: "Probability", topic: "Simple probability", slug: "probability" },
   { area: "Sets", topic: "Sets and Venn diagrams", slug: "sets-and-venn-diagrams" },
 ];
