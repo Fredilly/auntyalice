@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Prose } from "./math";
+import { scorePaper, clockState } from "../lib/cbt-score.mjs";
 
 /**
  * Timed examination. Everything the student does is saved locally as they go, so a lost
@@ -29,6 +31,7 @@ export default function CbtExam({ questions, minutes = 30 }: { questions: Questi
   const [running, setRunning] = useState(false);
   const [done, setDone] = useState(false);
   const [saved, setSaved] = useState<Saved | null>(null);
+  const [showMap, setShowMap] = useState(false);
   const [submittedAt, setSubmittedAt] = useState<Date | null>(null);
   const [reason, setReason] = useState("");
   const tick = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -96,21 +99,7 @@ export default function CbtExam({ questions, minutes = 30 }: { questions: Questi
     finish("You submitted the paper.");
   }
 
-  const result = useMemo(() => {
-    if (!done) return null;
-    let score = 0;
-    const byTopic = new Map<string, TopicRow>();
-    for (const q of questions) {
-      const correct = answers[q.id] === q.answer;
-      if (correct) score++;
-      const row = byTopic.get(q.slug) ?? { slug: q.slug, lesson: q.lesson, total: 0, correct: 0 };
-      row.total++;
-      if (correct) row.correct++;
-      byTopic.set(q.slug, row);
-    }
-    const topics = [...byTopic.values()].sort((a, b) => a.correct / a.total - b.correct / b.total);
-    return { score, topics, percent: total ? Math.round((score / total) * 100) : 0 };
-  }, [done, questions, answers, total]);
+  const result = useMemo(() => (done ? scorePaper(questions, answers) : null), [done, questions, answers]);
 
   if (saved && !running && !done) {
     return (
@@ -150,19 +139,27 @@ export default function CbtExam({ questions, minutes = 30 }: { questions: Questi
         <header className="cbt-result-head">
           <div>
             <p className="cbt-kicker">{reason}</p>
-            <h1 className="cbt-title">{result.score} / {total}</h1>
+            <h1 className="cbt-title">{result.correct} / {result.total}</h1>
             <p className="cbt-note">{result.percent}% · {submittedAt?.toLocaleTimeString?.() ?? ""}</p>
           </div>
           <a className="cbt-primary" href="/learn">Back to lessons</a>
         </header>
 
+        <ul className="cbt-summary">
+          <li className="ok"><strong>{result.correct}</strong><span>correct</span></li>
+          <li className="bad"><strong>{result.wrong}</strong><span>wrong</span></li>
+          <li className="muted"><strong>{result.unanswered}</strong><span>not attempted</span></li>
+        </ul>
+
         <h2 className="cbt-h2">Where to revise next</h2>
         <ul className="cbt-topics">
           {result.topics.map((t) => (
-            <li key={t.slug} className={t.correct === t.total ? "cbt-topic good" : "cbt-topic"}>
+            <li key={t.slug} className={t.weak ? "cbt-topic weak" : t.correct === t.total ? "cbt-topic good" : "cbt-topic"}>
               <span className="cbt-topic-name">{t.lesson}</span>
               <span className="cbt-topic-score">{t.correct}/{t.total}</span>
-              {t.correct < t.total && <a className="cbt-topic-link" href={`/learn/lesson/${t.slug}`}>Revise this topic →</a>}
+              {t.weak && <a className="cbt-topic-link" href={`/learn/lesson/${t.slug}`}>Revise this topic →</a>}
+              {!t.weak && t.wrong > 0 && <span className="cbt-topic-note">Partly right — see the ones you missed below.</span>}
+              {t.attempted === 0 && <span className="cbt-topic-note">Not attempted — no evidence either way.</span>}
             </li>
           ))}
         </ul>
@@ -171,15 +168,16 @@ export default function CbtExam({ questions, minutes = 30 }: { questions: Questi
         <ol className="cbt-review">
           {questions.map((q) => {
             const chosen = answers[q.id];
-            const right = chosen === q.answer;
+            const attempted = Number.isInteger(chosen);
+            const right = attempted && chosen === q.answer;
             return (
-              <li key={q.id} className={right ? "cbt-q right" : "cbt-q wrong"}>
-                <p className="cbt-q-prompt">{q.prompt}</p>
+              <li key={q.id} className={!attempted ? "cbt-q skipped" : right ? "cbt-q right" : "cbt-q wrong"}>
+                <p className="cbt-q-prompt"><Prose text={q.prompt} /></p>
                 <p className="cbt-q-line">
-                  Your answer: <strong>{chosen === undefined ? "not answered" : q.options[chosen]}</strong>
+                  {attempted ? <>Your answer: <strong>{q.options[chosen]}</strong></> : <em>Not attempted</em>}
                   {!right && <> · Correct: <strong>{q.options[q.answer]}</strong></>}
                 </p>
-                {q.explanation && <p className="cbt-q-why">{q.explanation}</p>}
+                {q.explanation && <p className="cbt-q-why"><Prose text={q.explanation} /></p>}
                 {!right && <a className="cbt-topic-link" href={`/learn/lesson/${q.slug}`}>Open the lesson →</a>}
               </li>
             );
@@ -191,12 +189,12 @@ export default function CbtExam({ questions, minutes = 30 }: { questions: Questi
 
   const mins = Math.floor(left / 60);
   const secs = String(left % 60).padStart(2, "0");
-  const low = left <= 300;
+  const state = clockState(left);
 
   return (
     <section className="cbt-shell cbt-live">
       <header className="cbt-bar">
-        <div className={low ? "cbt-clock low" : "cbt-clock"} aria-live="polite" aria-label={`${mins} minutes ${secs} seconds remaining`}>
+        <div className={state === "low" ? "cbt-clock low" : "cbt-clock"} aria-live="polite" aria-label={`${mins} minutes ${secs} seconds remaining`}>
           {mins}:{secs}
         </div>
         <div className="cbt-progress">
@@ -206,6 +204,11 @@ export default function CbtExam({ questions, minutes = 30 }: { questions: Questi
         <button className="cbt-submit" onClick={submit}>Submit</button>
       </header>
 
+      <button className="cbt-nav-toggle" onClick={() => setShowMap((s) => !s)} aria-expanded={showMap}>
+        {showMap ? "Hide question map" : `Question map · ${answered}/${total}${flags.length ? ` · ${flags.length} flagged` : ""}`}
+      </button>
+
+      {showMap && (
       <nav className="cbt-grid" aria-label="Question navigation">
         {questions.map((q, i) => {
           const cls = [
@@ -221,10 +224,11 @@ export default function CbtExam({ questions, minutes = 30 }: { questions: Questi
           );
         })}
       </nav>
+      )}
 
       <article className="cbt-question">
         <p className="cbt-kicker">Question {index + 1} of {total} · {current.lesson}</p>
-        <h1 className="cbt-prompt">{current.prompt}</h1>
+        <h1 className="cbt-prompt"><Prose text={current.prompt} /></h1>
         <div className="cbt-options">
           {current.options.map((opt, i) => (
             <button
@@ -234,7 +238,7 @@ export default function CbtExam({ questions, minutes = 30 }: { questions: Questi
               aria-pressed={answers[current.id] === i}
             >
               <span className="cbt-letter">{"ABCD"[i]}</span>
-              <span>{opt}</span>
+              <span><Prose text={opt} /></span>
             </button>
           ))}
         </div>
