@@ -169,7 +169,7 @@ const LESSONS = [
       { type: "section", heading: "Undo in reverse", paras: [
         "To isolate a variable, undo what was done to it — last operation first. If $x$ was multiplied then squared, square-root first and divide second.",
       ]},
-      { type: "worked", title: "Make $r$ the subject of $V = \\frac{1}{3}\\pi r^{2}h$", steps: [
+      { type: "worked", title: "Make r the subject of the volume of a cone", steps: [
         { text: "Multiply both sides by 3.", math: "3V = \\pi r^{2}h" },
         { text: "Divide by $\\pi h$.", math: "\\frac{3V}{\\pi h} = r^{2}" },
         { text: "Square root both sides.", math: "r = \\sqrt{\\frac{3V}{\\pi h}}" },
