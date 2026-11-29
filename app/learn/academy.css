@@ -269,3 +269,10 @@ body:has(.av-nav) footer{margin-bottom:calc(72px + env(safe-area-inset-bottom))}
 .cbt-topic.weak { border-color: #FF6B2C; background: #FFF8F3; }
 .cbt-topic-note { grid-column: 1 / -1; font-size: 13px; color: #6B7B80; }
 .cbt-q.skipped { border-left: 4px solid #CFD8DC; }
+
+/* WCAG 2.2 SC 2.5.8: interactive targets need 24x24 CSS px minimum. The academy nav
+   links measured under that at 360px, which the route sweep caught on every page. */
+.academy-nav a, .academy-nav button, nav.academy a, nav[aria-label="Academy"] a {
+  min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center;
+  padding: 10px 12px;
+}
