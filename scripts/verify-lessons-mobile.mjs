@@ -90,7 +90,10 @@ try {
       const mistakes = document.querySelectorAll('.lx-mistake').length;
       const objectives = document.querySelectorAll('.lx-objectives li').length;
       const reveals = document.querySelectorAll('.lx-reveal').length;
-      const rawTexMatches = [...text.matchAll(/\\\\([a-zA-Z]{2,})/g)].map((m) => m[1]);
+      const matches = [...text.matchAll(/\\\\([a-zA-Z]{2,})/g)];
+      const rawTexMatches = matches.map((m) => m[1]);
+      // the surrounding words identify which block leaked, not just which command
+      const rawTexContext = matches[0] ? text.slice(Math.max(0, matches[0].index - 45), matches[0].index + 25).replace(/\\s+/g, " ") : "";
       // name the element that actually overflows, rather than guessing at the cause
       let widest = { sel: 'none', w: 0 };
       for (const el of document.querySelectorAll('main *')) {
@@ -99,7 +102,7 @@ try {
           widest = { sel: el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : ''), w: Math.round(r.width) };
         }
       }
-      return { counts, widest, rawTex: rawTexMatches.length > 0, rawTexSample: rawTexMatches.slice(0, 3).join(","), docWidth, viewWidth, mistakes, objectives, reveals, h1: document.querySelector('h1')?.textContent?.trim() ?? '' };
+      return { counts, widest, rawTex: rawTexMatches.length > 0, rawTexSample: rawTexMatches.slice(0, 3).join(","), rawTexContext, docWidth, viewWidth, mistakes, objectives, reveals, h1: document.querySelector('h1')?.textContent?.trim() ?? '' };
     })()`);
 
     check(`${lesson.slug}: renders`, report.h1.length > 0, report.h1);
@@ -107,7 +110,8 @@ try {
     for (const tag of lesson.expectMath) {
       check(`${lesson.slug}: contains <${tag}>`, report.counts[tag] >= 1, String(report.counts[tag]));
     }
-    check(`${lesson.slug}: no raw TeX in visible text`, report.rawTex === false, report.rawTexSample || "");
+    check(`${lesson.slug}: no raw TeX in visible text`, report.rawTex === false,
+      report.rawTex ? `"${report.rawTexSample}" near: ...${report.rawTexContext}...` : "");
     check(`${lesson.slug}: objectives present`, report.objectives >= 3, `${report.objectives}`);
     check(`${lesson.slug}: common mistakes rendered`, report.mistakes >= 2, `${report.mistakes}`);
     check(`${lesson.slug}: worked steps gated`, report.reveals >= 1, `${report.reveals} reveal control(s)`);
