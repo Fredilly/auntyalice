@@ -23,6 +23,7 @@ const structural = new Set(
 const CONTENT_FILES = [
   "app/lib/lesson-v2-content.mjs",
   "scripts/seed-waec-maths-batch2.mjs",
+  "scripts/seed-waec-maths-batch3.mjs",
 ];
 
 /** Every \\command used anywhere in authored lesson content. */
