@@ -80,3 +80,8 @@ jobs:
           REHEARSAL_CONFIRM: throwaway
           REHEARSAL_DATABASE_URL: postgres://postgres:rehearsal@localhost:5432/rehearsal
         run: node scripts/rehearse-production-setup.mjs
+      - name: Authorization integration tests
+        # Proves the database, not the UI, refuses self-approval and unapproved publishing
+        env:
+          INTEGRATION_DATABASE_URL: postgres://postgres:rehearsal@localhost:5432/rehearsal
+        run: node --test tests/integration/authorization.test.mjs
