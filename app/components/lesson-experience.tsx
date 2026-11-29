@@ -107,9 +107,9 @@ export default function LessonExperience({ slug, blocks, preview = false }: { sl
               <h2>Common mistakes</h2>
               {block.items.map((m) => (
                 <article className="lx-mistake" key={m.wrong}>
-                  <p className="lx-wrong"><span>✗</span> {m.wrong}</p>
-                  <p className="lx-why">{m.why}</p>
-                  <p className="lx-right"><span>✓</span> {m.right}</p>
+                  <div className="lx-wrong"><span>✗</span> <Prose text={m.wrong} /></div>
+                  <Prose className="lx-why" text={m.why} />
+                  <div className="lx-right"><span>✓</span> <Prose text={m.right} /></div>
                 </article>
               ))}
             </section>
