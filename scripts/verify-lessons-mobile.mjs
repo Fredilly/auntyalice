@@ -90,13 +90,16 @@ try {
     for (let i = 0; i < 20 && !(await js("document.body.innerText.length > 500")); i++) await sleep(400);
 
     // open every worked step first — maths inside a collapsed step is not rendered
-    await js(`(() => {
-      for (let i = 0; i < 12; i++) {
-        const b = document.querySelector('.lx-reveal');
-        if (!b) break;
-        b.click();
-      }
-    })()`);
+    // count the gates before opening them — after revealing, none remain
+    const revealsAtLoad = await js("document.querySelectorAll('.lx-reveal').length");
+
+    // one click per tick: React must re-render before the next button is on screen,
+    // otherwise twelve clicks hit the same element and the steps stay hidden
+    for (let i = 0; i < 12; i++) {
+      const clicked = await js("(() => { const b = document.querySelector('.lx-reveal'); if (!b) return false; b.click(); return true; })()");
+      if (!clicked) break;
+      await sleep(220);
+    }
     // wait until every step is actually revealed, rather than a fixed nap
     for (let i = 0; i < 20; i++) {
       const left = await js("document.querySelectorAll('.lx-reveal').length");
@@ -115,6 +118,7 @@ try {
       const mistakes = document.querySelectorAll('.lx-mistake').length;
       const objectives = document.querySelectorAll('.lx-objectives li').length;
       const reveals = document.querySelectorAll('.lx-reveal').length;
+      const workedBlocks = document.querySelectorAll('.lx-worked').length;
       const figures = document.querySelectorAll('.lx-figure-art svg').length;
       const matches = [...text.matchAll(/\\\\([a-zA-Z]{2,})/g)];
       const rawTexMatches = matches.map((m) => m[1]);
@@ -128,7 +132,7 @@ try {
           widest = { sel: el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : ''), w: Math.round(r.width) };
         }
       }
-      return { counts, figures, widest, rawTex: rawTexMatches.length > 0, rawTexSample: rawTexMatches.slice(0, 3).join(","), rawTexContext, docWidth, viewWidth, mistakes, objectives, reveals, h1: document.querySelector('h1')?.textContent?.trim() ?? '' };
+      return { counts, figures, workedBlocks, widest, rawTex: rawTexMatches.length > 0, rawTexSample: rawTexMatches.slice(0, 3).join(","), rawTexContext, docWidth, viewWidth, mistakes, objectives, reveals, h1: document.querySelector('h1')?.textContent?.trim() ?? '' };
     })()`);
 
     check(`${lesson.slug}: renders`, report.h1.length > 0, report.h1);
@@ -140,7 +144,13 @@ try {
       report.rawTex ? `"${report.rawTexSample}" near: ...${report.rawTexContext}...` : "");
     check(`${lesson.slug}: objectives present`, report.objectives >= 3, `${report.objectives}`);
     check(`${lesson.slug}: common mistakes rendered`, report.mistakes >= 2, `${report.mistakes}`);
-    check(`${lesson.slug}: worked steps gated`, report.reveals >= 1, `${report.reveals} reveal control(s)`);
+    // a lesson with a worked example must gate it behind a reveal; one that teaches
+    // without a worked example is reported, not silently treated as passing
+    if (report.workedBlocks > 0) {
+      check(`${lesson.slug}: worked steps gated`, revealsAtLoad >= 1, `${revealsAtLoad} reveal control(s) at load`);
+    } else {
+      console.log(`NOTE ${lesson.slug}: no worked example on this lesson`);
+    }
     if (lesson.minFigures) {
       check(`${lesson.slug}: diagram present`, report.figures >= lesson.minFigures, `${report.figures} figure(s)`);
     }
