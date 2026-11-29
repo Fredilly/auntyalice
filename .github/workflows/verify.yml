@@ -85,3 +85,62 @@ jobs:
         env:
           INTEGRATION_DATABASE_URL: postgres://postgres:rehearsal@localhost:5432/rehearsal
         run: node --test tests/integration/authorization.test.mjs
+
+  mobile-gate:
+    # Renders a real lesson at 360px in Chromium. A page returning 200 proves nothing;
+    # this asserts MathML, objectives, mistakes, revealed steps and no overflow.
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: gate
+          POSTGRES_DB: gate
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://postgres:gate@localhost:5432/gate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - name: Apply migrations
+        run: |
+          for f in 001_publishing 002_publishing_security 003_past_papers; do
+            psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f "db/migrations/$f.sql"
+          done
+          psql "$DATABASE_URL" -c "alter table academy.lessons add column if not exists is_fixture boolean not null default false"
+      - name: Publish one fixture lesson
+        env:
+          CI_FIXTURE: "1"
+        run: node scripts/ci/seed-fixture-lesson.mjs
+      - name: Build
+        run: npm run build
+      - name: Start server
+        run: |
+          npm run start -- -p 3000 > /tmp/server.log 2>&1 &
+          for i in $(seq 1 90); do
+            if curl -fsS -o /dev/null http://localhost:3000/learn; then echo "server up"; break; fi
+            sleep 2
+          done
+          curl -fsS -o /dev/null http://localhost:3000/learn || { cat /tmp/server.log; exit 1; }
+      - name: 360px rendering gate
+        env:
+          BASE: http://localhost:3000
+          GATE_LESSONS: laws-of-indices
+          CHROME_PATH: /usr/bin/google-chrome
+        run: node scripts/verify-lessons-mobile.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-screenshots
+          path: /tmp/mobile-*.png
+          if-no-files-found: warn
