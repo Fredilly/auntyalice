@@ -29,13 +29,13 @@ const LESSONS = [
         "Solving it means finding the values of $x$ that make the statement true. There can be two, one, or none.",
       ], math: "ax^2 + bx + c = 0" },
       { type: "section", heading: "Method 1 — factorising", paras: [
-        "Find two numbers that multiply to $c$ and add to $b$. Then split the expression into two brackets and set each bracket to zero.",
+        "When $a = 1$ (a monic quadratic), find two numbers that multiply to $c$ and add to $b$, then write the two brackets and set each to zero. When $a \\neq 1$ the numbers must multiply to $ac$ and add to $b$ — or use the formula instead.",
       ], note: "This is the fastest method, but only when the numbers are friendly." },
       { type: "worked", title: "Solve x² − 5x + 6 = 0", steps: [
         { text: "We need two numbers that multiply to 6 and add to −5." },
         { text: "Those numbers are −2 and −3.", math: "(-2) \\times (-3) = 6, \\quad (-2) + (-3) = -5" },
         { text: "Write the factorised form.", math: "(x - 2)(x - 3) = 0" },
-        { text: "A product is zero when either bracket is zero.", math: "x - 2 = 0 \\quad \\text{or} \\quad x - 3 = 0" },
+        { text: "A product is zero when either bracket is zero.", math: "x - 2 = 0 \\quad \\mathrm{x - 3 = 0}" },
       ], answer: "So $x = 2$ or $x = 3$." },
       { type: "section", heading: "Method 2 — the quadratic formula", paras: [
         "When the numbers do not factorise neatly, use the formula. It works every time.",
@@ -91,7 +91,7 @@ const LESSONS = [
       ], math: "R = \\frac{100I}{PT}, \\quad T = \\frac{100I}{PR}" },
       { type: "mistakes", items: [
         { wrong: "Giving the interest when the question asked for the amount", why: "Interest and amount are different numbers. Half the marks are usually for the total.", right: "Add the principal: $A = P + I$." },
-        { wrong: "Leaving time in months", why: "The formula uses years. Six months is $0.5$, and three months is $0.25$.", right: "Convert first: $T = \\frac{\\text{months}}{12}$." },
+        { wrong: "Leaving time in months", why: "The formula uses years. Six months is $0.5$, and three months is $0.25$.", right: "Convert first: divide the number of months by 12 — six months is 0.5 years." },
         { wrong: "Dividing by 100 twice", why: "The rate is already a percentage; one division by 100 is enough.", right: "Substitute the rate as a plain number, for example 8." },
       ]},
       { type: "practice", questions: [
@@ -103,8 +103,8 @@ const LESSONS = [
           explanation: "Six months is half a year: $6/12 = 0.5$." },
         { id: "q4", prompt: "₦40,000 earns ₦4,800 in 2 years. What is the rate?", options: ["$4\\%$", "$6\\%$", "$8\\%$", "$12\\%$"], answer: 1,
           explanation: "$R = 100I / (PT) = (100 \\times 4800) / (40000 \\times 2) = 480000/80000 = 6\\%$." },
-        { id: "q5", prompt: "Which grows faster over five years?", options: ["Simple interest", "Compound interest", "They are equal", "Neither grows"], answer: 1,
-          explanation: "Compound interest earns interest on the interest, so it overtakes simple interest." },
+        { id: "q5", prompt: "Same principal, same positive rate, interest compounded annually, five years. Which gives the larger amount?", options: ["Simple interest", "Compound interest", "They are equal", "Neither grows"], answer: 1,
+          explanation: "With the same principal and the same positive rate, annual compounding earns interest on the interest, so it ends higher. If the rate were zero, or compounding were not applied, they would be equal." },
       ]},
     ],
   },
@@ -121,16 +121,16 @@ const LESSONS = [
       ]},
       { type: "section", heading: "Three ways to say average", paras: [
         "The mean is the total divided by how many. The median is the middle value once the numbers are in order. The mode is the value that appears most often.",
-      ], math: "\\text{mean} = \\frac{\\text{sum of values}}{\\text{number of values}}" },
+      ], math: "\\mu = \\frac{\\Sigma x}{n}", note: "μ is the mean, Σx is the sum of the values, n is how many there are." },
       { type: "worked", title: "For the data 4, 7, 7, 9, 13", steps: [
         { text: "Add them up.", math: "4 + 7 + 7 + 9 + 13 = 40" },
-        { text: "Divide by how many there are.", math: "\\text{mean} = \\frac{40}{5} = 8" },
-        { text: "For the median, the values are already in order and there are five of them, so the middle one is the third.", math: "\\text{median} = 7" },
+        { text: "Divide by how many there are.", math: "\\mu = \\frac{40}{5} = 8" },
+        { text: "For the median, the values are already in order and there are five of them, so the middle one is the third.", math: "M = 7" },
         { text: "The mode is the value that appears most often." },
       ], answer: "Mean $8$, median $7$, mode $7$." },
       { type: "section", heading: "Even numbers of values", paras: [
         "With an even count there is no single middle value. Take the two in the middle, add them, and halve.",
-      ], math: "\\text{median} = \\frac{a + b}{2}" },
+      ], math: "M = \\frac{a + b}{2}", note: "M stands for the median." },
       { type: "mistakes", items: [
         { wrong: "Finding the median without sorting", why: "The median is positional. Unsorted, you are just picking a random number.", right: "Order the list first, always." },
         { wrong: "Assuming there is always a mode", why: "If every value appears once, there is no mode. If two values tie, both are modes.", right: "Check the frequencies before answering." },

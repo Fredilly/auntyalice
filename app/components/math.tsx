@@ -17,6 +17,7 @@ const SYMBOLS: Record<string, string> = {
   // the WAEC content uses these; without them the command printed as literal letters
   Delta: "\u0394", le: "\u2264", ge: "\u2265", ne: "\u2260",
   times2: "\u00d7", percent: "%", Prime: "\u2032",
+  mu: "\u03bc", Sigma: "\u03a3", theta: "\u03b8", alpha: "\u03b1", beta: "\u03b2",
 };
 
 /** Commands that consume an argument or emit structure, handled in parse(). */
