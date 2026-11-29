@@ -25,6 +25,8 @@ const CONTENT_FILES = [
   "scripts/seed-waec-maths-batch2.mjs",
   "scripts/seed-waec-maths-batch3.mjs",
   "scripts/seed-waec-maths-batch4.mjs",
+  "scripts/seed-waec-maths-batch5.mjs",
+  "scripts/seed-waec-maths-batch6.mjs",
 ];
 
 /** Every \\command used anywhere in authored lesson content. */

@@ -33,6 +33,8 @@ const LESSONS = [
   { slug: "variation", minMath: 5, expectMath: ["mfrac"] },
   { slug: "algebraic-fractions", minMath: 6, expectMath: ["mfrac"] },
   { slug: "angles-and-parallel-lines", minMath: 4, expectMath: [], minFigures: 1 },
+  { slug: "ratio-and-proportion", minMath: 3, expectMath: ["mfrac"] },
+  { slug: "approximation-and-rounding", minMath: 2, expectMath: ["msup"] },
 ];
 
 // A fresh profile every run: the app registers a service worker, and a reused profile
