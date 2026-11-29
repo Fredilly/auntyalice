@@ -71,7 +71,7 @@ export default function LessonExperience({ slug, blocks, preview = false }: { sl
               <h2>{block.heading}</h2>
               {block.paras?.map((p) => <Prose key={p} text={p} />)}
               {block.math ? <MathBlock tex={block.math} /> : null}
-              {block.note ? <p className="lx-note">{block.note}</p> : null}
+              {block.note ? <Prose className="lx-note" text={block.note} /> : null}
             </section>
           );
         }

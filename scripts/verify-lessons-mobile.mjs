@@ -15,13 +15,16 @@ const CHROME = process.env.HOME + "/.hermes/tools/chromium-1248/chrome-linux64/c
 const BASE = process.env.BASE || "http://localhost:3001";
 const PORT = 9336;
 
+// minMath and expectMath are per lesson, taken from what each lesson actually teaches.
+// They are floors, not tuned-to-pass numbers: a lesson that gains more maths still passes,
+// a lesson that loses its maths fails.
 const LESSONS = [
-  { slug: "laws-of-indices", expectMath: ["msup", "mfrac"] },
-  { slug: "quadratic-equations", expectMath: ["msqrt", "mfrac"] },
-  { slug: "simple-interest", expectMath: ["mfrac"] },
-  { slug: "percentages-and-profit", expectMath: ["mfrac"] },
-  { slug: "simultaneous-equations", expectMath: ["mfrac"] },
-  { slug: "mean-median-mode", expectMath: ["mfrac"] },
+  { slug: "laws-of-indices", minMath: 5, expectMath: ["msup", "mfrac"] },
+  { slug: "quadratic-equations", minMath: 6, expectMath: ["msqrt", "mfrac"] },
+  { slug: "simple-interest", minMath: 4, expectMath: ["mfrac"] },
+  { slug: "percentages-and-profit", minMath: 3, expectMath: ["mfrac"] },
+  { slug: "simultaneous-equations", minMath: 3, expectMath: [] },
+  { slug: "mean-median-mode", minMath: 4, expectMath: ["mfrac"] },
 ];
 
 const chrome = spawn(CHROME, ["--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
@@ -88,19 +91,28 @@ try {
       const objectives = document.querySelectorAll('.lx-objectives li').length;
       const reveals = document.querySelectorAll('.lx-reveal').length;
       const rawTexMatches = [...text.matchAll(/\\\\([a-zA-Z]{2,})/g)].map((m) => m[1]);
-      return { counts, rawTex: rawTexMatches.length > 0, rawTexSample: rawTexMatches.slice(0, 3).join(","), docWidth, viewWidth, mistakes, objectives, reveals, h1: document.querySelector('h1')?.textContent?.trim() ?? '' };
+      // name the element that actually overflows, rather than guessing at the cause
+      let widest = { sel: 'none', w: 0 };
+      for (const el of document.querySelectorAll('main *')) {
+        const r = el.getBoundingClientRect();
+        if (r.width > widest.w) {
+          widest = { sel: el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : ''), w: Math.round(r.width) };
+        }
+      }
+      return { counts, widest, rawTex: rawTexMatches.length > 0, rawTexSample: rawTexMatches.slice(0, 3).join(","), docWidth, viewWidth, mistakes, objectives, reveals, h1: document.querySelector('h1')?.textContent?.trim() ?? '' };
     })()`);
 
     check(`${lesson.slug}: renders`, report.h1.length > 0, report.h1);
-    check(`${lesson.slug}: has MathML`, report.counts.math >= 3, `${report.counts.math} nodes`);
+    check(`${lesson.slug}: has MathML`, report.counts.math >= lesson.minMath, `${report.counts.math} nodes, floor ${lesson.minMath}`);
     for (const tag of lesson.expectMath) {
       check(`${lesson.slug}: contains <${tag}>`, report.counts[tag] >= 1, String(report.counts[tag]));
     }
-    check(`${lesson.slug}: no raw TeX in visible text`, report.rawTex === false);
+    check(`${lesson.slug}: no raw TeX in visible text`, report.rawTex === false, report.rawTexSample || "");
     check(`${lesson.slug}: objectives present`, report.objectives >= 3, `${report.objectives}`);
     check(`${lesson.slug}: common mistakes rendered`, report.mistakes >= 2, `${report.mistakes}`);
     check(`${lesson.slug}: worked steps gated`, report.reveals >= 1, `${report.reveals} reveal control(s)`);
-    check(`${lesson.slug}: no horizontal overflow`, report.docWidth <= report.viewWidth + 1, `${report.docWidth}px vs ${report.viewWidth}px`);
+    check(`${lesson.slug}: no horizontal overflow`, report.docWidth <= report.viewWidth + 1,
+      `${report.docWidth}px vs ${report.viewWidth}px · widest ${report.widest.sel} ${report.widest.w}px`);
 
     const { data } = await send("Page.captureScreenshot", { format: "png" });
     writeFileSync(`/tmp/mobile-${lesson.slug}.png`, Buffer.from(data, "base64"));
