@@ -126,7 +126,7 @@ jobs:
         run: npm run build
       - name: Start server
         run: |
-          npm run start -- -p 3000 > /tmp/server.log 2>&1 &
+          npx next start -p 3000 > /tmp/server.log 2>&1 &
           for i in $(seq 1 90); do
             if curl -fsS -o /dev/null http://localhost:3000/learn; then echo "server up"; break; fi
             sleep 2
