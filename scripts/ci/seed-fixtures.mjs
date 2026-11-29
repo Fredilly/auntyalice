@@ -47,7 +47,12 @@ function extractLessons(file) {
     if (ch === "[") depth++;
     else if (ch === "]") {
       depth--;
-      if (depth === 0) return new Function(`return ${src.slice(from, i + 1)}`)();
+      if (depth === 0) {
+        // lesson blocks reference top-level SVG constants (PARALLEL_LINES etc.), so the
+        // whole prefix up to the end of the array is evaluated, minus its import lines
+        const prefix = src.slice(0, i + 1).replace(/^import .*$/gm, "");
+        return new Function(`${prefix}\nreturn LESSONS;`)();
+      }
     }
   }
   throw new Error(`unterminated LESSONS array in ${file}`);
