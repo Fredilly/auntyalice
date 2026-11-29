@@ -20,6 +20,7 @@ const SYMBOLS: Record<string, string> = {
   mu: "\u03bc", Sigma: "\u03a3", theta: "\u03b8", alpha: "\u03b1", beta: "\u03b2",
   cup: "\u222a", cap: "\u2229", emptyset: "\u2205", in: "\u2208", notin: "\u2209",
   angle: "\u2220", triangle: "\u25b3", equiv: "\u2261", therefore: "\u2234",
+  sin: "sin", cos: "cos", tan: "tan",
 };
 
 /** Commands that consume an argument or emit structure, handled in parse(). */
