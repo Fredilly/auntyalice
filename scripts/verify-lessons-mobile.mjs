@@ -30,6 +30,9 @@ const LESSONS = [
   { slug: "probability", minMath: 5, expectMath: ["mfrac"] },
   // base notation is written with subscripts (1101₂); this lesson has no superscripts
   { slug: "number-bases", minMath: 4, expectMath: ["msub"] },
+  { slug: "variation", minMath: 5, expectMath: ["mfrac"] },
+  { slug: "algebraic-fractions", minMath: 6, expectMath: ["mfrac"] },
+  { slug: "angles-and-parallel-lines", minMath: 4, expectMath: [], minFigures: 1 },
 ];
 
 // A fresh profile every run: the app registers a service worker, and a reused profile
@@ -107,6 +110,7 @@ try {
       const mistakes = document.querySelectorAll('.lx-mistake').length;
       const objectives = document.querySelectorAll('.lx-objectives li').length;
       const reveals = document.querySelectorAll('.lx-reveal').length;
+      const figures = document.querySelectorAll('.lx-figure-art svg').length;
       const matches = [...text.matchAll(/\\\\([a-zA-Z]{2,})/g)];
       const rawTexMatches = matches.map((m) => m[1]);
       // the surrounding words identify which block leaked, not just which command
@@ -119,7 +123,7 @@ try {
           widest = { sel: el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : ''), w: Math.round(r.width) };
         }
       }
-      return { counts, widest, rawTex: rawTexMatches.length > 0, rawTexSample: rawTexMatches.slice(0, 3).join(","), rawTexContext, docWidth, viewWidth, mistakes, objectives, reveals, h1: document.querySelector('h1')?.textContent?.trim() ?? '' };
+      return { counts, figures, widest, rawTex: rawTexMatches.length > 0, rawTexSample: rawTexMatches.slice(0, 3).join(","), rawTexContext, docWidth, viewWidth, mistakes, objectives, reveals, h1: document.querySelector('h1')?.textContent?.trim() ?? '' };
     })()`);
 
     check(`${lesson.slug}: renders`, report.h1.length > 0, report.h1);
@@ -132,6 +136,9 @@ try {
     check(`${lesson.slug}: objectives present`, report.objectives >= 3, `${report.objectives}`);
     check(`${lesson.slug}: common mistakes rendered`, report.mistakes >= 2, `${report.mistakes}`);
     check(`${lesson.slug}: worked steps gated`, report.reveals >= 1, `${report.reveals} reveal control(s)`);
+    if (lesson.minFigures) {
+      check(`${lesson.slug}: diagram present`, report.figures >= lesson.minFigures, `${report.figures} figure(s)`);
+    }
     check(`${lesson.slug}: no horizontal overflow`, report.docWidth <= report.viewWidth + 1,
       `${report.docWidth}px vs ${report.viewWidth}px · widest ${report.widest.sel} ${report.widest.w}px`);
 
