@@ -179,7 +179,13 @@ body{font-family:var(--font-interface)}
 @media(min-width:720px){.dash-tools{grid-template-columns:repeat(4,1fr)}}
 
 /* ---- Lesson Experience V2 ---- */
-.lx{display:grid;gap:26px;max-width:760px}
+.lx{display:grid;gap:26px;max-width:760px;min-width:0}
+.lx > *{min-width:0}
+.lx-steps li,.lx-option,.lx-feedback,.lx-worked,.lx-practice{min-width:0}
+.lx-steps li math,.lx-feedback math{max-width:100%}
+.math-block math{display:block;max-width:100%}
+.lx-section p,.lx-note,.lx-why,.lx-prompt{overflow-wrap:anywhere}
+.math-block{min-width:0;max-width:100%;overflow-x:auto}
 .lx-eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:.72rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--orange);margin:0 0 8px}
 .lx-ico{width:16px;height:16px;flex:none}
 .lx-objectives{background:#FFF7F0;border:1px solid #F6D9BF;border-radius:18px;padding:18px}

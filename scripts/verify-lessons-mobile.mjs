@@ -1,0 +1,139 @@
+/**
+ * Mobile rendering gate for every published lesson.
+ *
+ * Asserting "the page returns 200" is what let raw TeX ship. This renders each lesson
+ * in Chromium at 360px and asserts the *output*: real MathML nodes, no raw TeX in the
+ * visible text, mistake blocks rendered, and no horizontal overflow.
+ *
+ *   BASE=http://localhost:3001 node scripts/verify-lessons-mobile.mjs
+ */
+import { spawn } from "node:child_process";
+import { writeFileSync } from "node:fs";
+import WebSocket from "ws";
+
+const CHROME = process.env.HOME + "/.hermes/tools/chromium-1248/chrome-linux64/chrome";
+const BASE = process.env.BASE || "http://localhost:3001";
+const PORT = 9336;
+
+// minMath and expectMath are per lesson, taken from what each lesson actually teaches.
+// They are floors, not tuned-to-pass numbers: a lesson that gains more maths still passes,
+// a lesson that loses its maths fails.
+const LESSONS = [
+  { slug: "laws-of-indices", minMath: 5, expectMath: ["msup", "mfrac"] },
+  { slug: "quadratic-equations", minMath: 6, expectMath: ["msqrt", "mfrac"] },
+  { slug: "simple-interest", minMath: 4, expectMath: ["mfrac"] },
+  // two expressions in this lesson: the percentage definition and the profit worked step
+  { slug: "percentages-and-profit", minMath: 2, expectMath: ["mfrac"] },
+  { slug: "simultaneous-equations", minMath: 3, expectMath: [] },
+  { slug: "mean-median-mode", minMath: 4, expectMath: ["mfrac"] },
+];
+
+// A fresh profile every run: the app registers a service worker, and a reused profile
+// serves the previous revision from cache — which is how this gate kept "failing" fixes
+// that were already applied server-side.
+const PROFILE = `/tmp/cdp-mobile-${Date.now()}`;
+const chrome = spawn(CHROME, ["--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
+  "--disable-application-cache", `--remote-debugging-port=${PORT}`, `--user-data-dir=${PROFILE}`, "about:blank"], { stdio: "ignore" });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function target() {
+  for (let i = 0; i < 60; i++) {
+    try {
+      const list = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json();
+      const page = list.find((t) => t.type === "page");
+      if (page?.webSocketDebuggerUrl) return page.webSocketDebuggerUrl;
+    } catch {}
+    await sleep(250);
+  }
+  throw new Error("no debugging target");
+}
+
+const ws = new WebSocket(await target());
+await new Promise((res, rej) => { ws.once("open", res); ws.once("error", rej); });
+let id = 1;
+const pending = new Map();
+ws.on("message", (raw) => {
+  const m = JSON.parse(raw.toString());
+  if (m.id && pending.has(m.id)) { const p = pending.get(m.id); pending.delete(m.id); m.error ? p.reject(new Error(m.error.message)) : p.resolve(m.result); }
+});
+const send = (method, params = {}) => new Promise((resolve, reject) => { const i = id++; pending.set(i, { resolve, reject }); ws.send(JSON.stringify({ id: i, method, params })); });
+const js = async (expr) => (await send("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true })).result.value;
+
+let failures = 0;
+const check = (label, ok, detail = "") => {
+  if (!ok) failures++;
+  console.log(`${ok ? "PASS" : "FAIL"} ${label}${detail ? " — " + detail : ""}`);
+};
+
+try {
+  await send("Page.enable");
+  await send("Runtime.enable");
+  await send("Emulation.setDeviceMetricsOverride", { width: 360, height: 800, deviceScaleFactor: 2, mobile: true });
+  await send("Network.enable");
+  await send("Network.setCacheDisabled", { cacheDisabled: true });
+
+  for (const lesson of LESSONS) {
+    await send("Page.navigate", { url: `${BASE}/learn/lesson/${lesson.slug}` });
+    await sleep(2200);
+    for (let i = 0; i < 20 && !(await js("document.body.innerText.length > 500")); i++) await sleep(400);
+
+    // open every worked step first — maths inside a collapsed step is not rendered
+    await js(`(() => {
+      for (let i = 0; i < 12; i++) {
+        const b = document.querySelector('.lx-reveal');
+        if (!b) break;
+        b.click();
+      }
+    })()`);
+    await sleep(600);
+
+    const report = await js(`(() => {
+      const text = document.body.innerText;
+      const html = document.querySelector('main')?.innerHTML ?? '';
+      const counts = {};
+      for (const tag of ['math','msqrt','mfrac','msup','mtext']) counts[tag] = document.querySelectorAll(tag).length;
+      const docWidth = document.documentElement.scrollWidth;
+      const viewWidth = document.documentElement.clientWidth;
+      const mistakes = document.querySelectorAll('.lx-mistake').length;
+      const objectives = document.querySelectorAll('.lx-objectives li').length;
+      const reveals = document.querySelectorAll('.lx-reveal').length;
+      const matches = [...text.matchAll(/\\\\([a-zA-Z]{2,})/g)];
+      const rawTexMatches = matches.map((m) => m[1]);
+      // the surrounding words identify which block leaked, not just which command
+      const rawTexContext = matches[0] ? text.slice(Math.max(0, matches[0].index - 45), matches[0].index + 25).replace(/\\s+/g, " ") : "";
+      // name the element that actually overflows, rather than guessing at the cause
+      let widest = { sel: 'none', w: 0 };
+      for (const el of document.querySelectorAll('main *')) {
+        const r = el.getBoundingClientRect();
+        if (r.width > widest.w) {
+          widest = { sel: el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : ''), w: Math.round(r.width) };
+        }
+      }
+      return { counts, widest, rawTex: rawTexMatches.length > 0, rawTexSample: rawTexMatches.slice(0, 3).join(","), rawTexContext, docWidth, viewWidth, mistakes, objectives, reveals, h1: document.querySelector('h1')?.textContent?.trim() ?? '' };
+    })()`);
+
+    check(`${lesson.slug}: renders`, report.h1.length > 0, report.h1);
+    check(`${lesson.slug}: has MathML`, report.counts.math >= lesson.minMath, `${report.counts.math} nodes, floor ${lesson.minMath}`);
+    for (const tag of lesson.expectMath) {
+      check(`${lesson.slug}: contains <${tag}>`, report.counts[tag] >= 1, String(report.counts[tag]));
+    }
+    check(`${lesson.slug}: no raw TeX in visible text`, report.rawTex === false,
+      report.rawTex ? `"${report.rawTexSample}" near: ...${report.rawTexContext}...` : "");
+    check(`${lesson.slug}: objectives present`, report.objectives >= 3, `${report.objectives}`);
+    check(`${lesson.slug}: common mistakes rendered`, report.mistakes >= 2, `${report.mistakes}`);
+    check(`${lesson.slug}: worked steps gated`, report.reveals >= 1, `${report.reveals} reveal control(s)`);
+    check(`${lesson.slug}: no horizontal overflow`, report.docWidth <= report.viewWidth + 1,
+      `${report.docWidth}px vs ${report.viewWidth}px · widest ${report.widest.sel} ${report.widest.w}px`);
+
+    const { data } = await send("Page.captureScreenshot", { format: "png" });
+    writeFileSync(`/tmp/mobile-${lesson.slug}.png`, Buffer.from(data, "base64"));
+  }
+} catch (error) {
+  failures++;
+  console.log("FAIL harness —", error.message);
+} finally {
+  console.log(failures ? `MOBILE VERIFICATION FAILED (${failures})` : "MOBILE VERIFICATION PASSED");
+  process.exitCode = failures ? 1 : 0;
+  ws.close();
+  chrome.kill("SIGKILL");
+}
