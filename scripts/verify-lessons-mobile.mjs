@@ -9,9 +9,11 @@
  */
 import { spawn } from "node:child_process";
 import { writeFileSync } from "node:fs";
-import WebSocket from "ws";
 
-const CHROME = process.env.HOME + "/.hermes/tools/chromium-1248/chrome-linux64/chrome";
+
+// Local runs use the bundled Chromium; CI points at the runner's Chrome.
+const CHROME = process.env.CHROME_BIN || process.env.CHROME_PATH
+  || (process.env.HOME + "/.hermes/tools/chromium-1248/chrome-linux64/chrome");
 const BASE = process.env.BASE || "http://localhost:3001";
 const PORT = 9336;
 
@@ -40,6 +42,15 @@ const LESSONS = [
   { slug: "circle-theorems", minMath: 2, expectMath: [], minFigures: 1 },
 ];
 
+// CI has one fixture lesson, not fifteen. GATE_LESSONS narrows the run without letting it
+// become a no-op: an empty list is a hard failure, not a silent pass.
+const ONLY = (process.env.GATE_LESSONS || "").split(",").map((s) => s.trim()).filter(Boolean);
+const selected = ONLY.length ? LESSONS.filter((l) => ONLY.includes(l.slug)) : LESSONS;
+if (selected.length === 0) {
+  console.error("REFUSING: no lessons selected — the gate would pass without checking anything");
+  process.exit(1);
+}
+
 // A fresh profile every run: the app registers a service worker, and a reused profile
 // serves the previous revision from cache — which is how this gate kept "failing" fixes
 // that were already applied server-side.
@@ -60,12 +71,16 @@ async function target() {
   throw new Error("no debugging target");
 }
 
+// Node 22 ships a global WebSocket — no dependency needed, which matters in CI
 const ws = new WebSocket(await target());
-await new Promise((res, rej) => { ws.once("open", res); ws.once("error", rej); });
+await new Promise((res, rej) => {
+  ws.addEventListener("open", res, { once: true });
+  ws.addEventListener("error", rej, { once: true });
+});
 let id = 1;
 const pending = new Map();
-ws.on("message", (raw) => {
-  const m = JSON.parse(raw.toString());
+ws.addEventListener("message", (event) => {
+  const m = JSON.parse(typeof event.data === "string" ? event.data : event.data.toString());
   if (m.id && pending.has(m.id)) { const p = pending.get(m.id); pending.delete(m.id); m.error ? p.reject(new Error(m.error.message)) : p.resolve(m.result); }
 });
 const send = (method, params = {}) => new Promise((resolve, reject) => { const i = id++; pending.set(i, { resolve, reject }); ws.send(JSON.stringify({ id: i, method, params })); });
@@ -84,7 +99,7 @@ try {
   await send("Network.enable");
   await send("Network.setCacheDisabled", { cacheDisabled: true });
 
-  for (const lesson of LESSONS) {
+  for (const lesson of selected) {
     await send("Page.navigate", { url: `${BASE}/learn/lesson/${lesson.slug}` });
     await sleep(2200);
     for (let i = 0; i < 20 && !(await js("document.body.innerText.length > 500")); i++) await sleep(400);
@@ -164,7 +179,9 @@ try {
   failures++;
   console.log("FAIL harness —", error.message);
 } finally {
-  console.log(failures ? `MOBILE VERIFICATION FAILED (${failures})` : "MOBILE VERIFICATION PASSED");
+  console.log(failures
+    ? `MOBILE VERIFICATION FAILED (${failures})`
+    : `MOBILE VERIFICATION PASSED (${selected.length} lessons)`);
   process.exitCode = failures ? 1 : 0;
   ws.close();
   chrome.kill("SIGKILL");
