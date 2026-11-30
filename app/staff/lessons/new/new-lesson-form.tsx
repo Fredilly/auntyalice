@@ -49,7 +49,7 @@ export default function NewLessonForm() {
     }).catch(() => null);
 
     type ApiError = { errors?: Record<string, string>; error?: string };
-    type ApiCreated = { id?: string; value?: { id?: string } };
+    type ApiCreated = { lessonId?: string; revisionId?: string; value?: { lessonId?: string; id?: string } };
 
     if (!response || !response.ok) {
       const body = (await response?.json().catch(() => null)) as ApiError | null;
@@ -60,7 +60,7 @@ export default function NewLessonForm() {
     }
 
     const created = (await response.json().catch(() => null)) as ApiCreated | null;
-    const id = created?.id ?? created?.value?.id;
+    const id = created?.lessonId ?? created?.value?.lessonId ?? created?.value?.id;
     setPending(false);
     if (id) router.push(`/staff/lessons/${encodeURIComponent(id)}`);
     else router.push("/staff");

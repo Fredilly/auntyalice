@@ -38,7 +38,15 @@ export function extractYouTubeId(value) {
 
 const cleanText = value => typeof value === "string" ? value.trim() : "";
 
-export function validateDraft(input) {
+/**
+ * Two different questions: may this draft be *stored*, and is it *ready to publish*.
+ * Creation only needs a title, a slug, a track and a subject — demanding written notes and
+ * a practice question before the editor has opened made creating a lesson impossible.
+ * Submission still passes `{ requireComplete: true }`, which is the default.
+ */
+const subjectPattern = /^(mathematics|english|biology|chemistry|physics)$/;
+
+export function validateDraft(input, { requireComplete = true } = {}) {
   const title = cleanText(input?.title);
   const slug = cleanText(input?.slug);
   const notes = cleanText(input?.notes);
@@ -49,6 +57,8 @@ export function validateDraft(input) {
   const videoId = extractYouTubeId(videoUrl);
   const errors = {};
   const field = (name, message) => { errors[name] = message; };
+  const subject = cleanText(input?.subject) || null;
+  if (subject && !subjectPattern.test(subject)) field("subject", "Choose a known subject.");
 
   if (!title) field("title", "Enter a lesson title.");
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
@@ -61,12 +71,12 @@ export function validateDraft(input) {
   if ((videoUrl && !videoId) || (input?.videoUrl != null && typeof input.videoUrl !== "string")) {
     field("videoUrl", "Enter a valid HTTPS YouTube watch, Shorts or share URL.");
   }
-  if (!notes) field("notes", "Enter written lesson notes.");
+  if (requireComplete && !notes) field("notes", "Enter written lesson notes.");
 
   const questions = [];
   const ids = new Set();
   if (!Array.isArray(input?.questions) || input.questions.length === 0) {
-    field("questions", "Add at least one practice question.");
+    if (requireComplete) field("questions", "Add at least one practice question.");
   } else {
     for (const [index, question] of input.questions.entries()) {
       const path = `questions.${index}`;
@@ -92,7 +102,7 @@ export function validateDraft(input) {
 
   return Object.keys(errors).length
     ? { ok: false, errors }
-    : { ok: true, draft: { title, slug, examTracks: tracks, videoId, notes, questions } };
+    : { ok: true, draft: { title, slug, subject, examTracks: tracks, videoId, notes, questions } };
 }
 
 export function validateSyllabusMappings(input, tracks) {
