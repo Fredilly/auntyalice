@@ -176,10 +176,30 @@ export function toMathML(tex: string): string {
 /**
  * Inline maths inside prose: $a^m \times a^n$. Everything else is escaped text.
  */
+/** Render the supported inline emphasis subset, never authored HTML. */
+function renderText(text: string): string {
+  return text.split(/(\*\*[^*\n]+\*\*|\*[^*\n]+\*)/g).map((part) => {
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      return "<strong>" + esc(part.slice(2, -2)) + "</strong>";
+    }
+    if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
+      return "<em>" + esc(part.slice(1, -1)) + "</em>";
+    }
+    return esc(part);
+  }).join("");
+}
+
 function renderInline(text: string): string {
-  return esc(text).replace(/\$([^$]+)\$/g, (_, tex: string) => {
-    return `<math display="inline"><mrow>${toMathML(tex)}</mrow></math>`;
-  });
+  return text.split(/(\$[^$\n]+\$)/g).map((part) => {
+    if (part.startsWith("$") && part.endsWith("$") && part.length > 2) {
+      return '<math display="inline"><mrow>' + toMathML(part.slice(1, -1)) + '</mrow></math>';
+    }
+    return renderText(part);
+  }).join("");
+}
+
+export function InlineProse({ text, className }: { text: string; className?: string }) {
+  return <span className={className} dangerouslySetInnerHTML={{ __html: renderInline(text) }} />;
 }
 
 export function Prose({ text, className }: { text: string; className?: string }) {

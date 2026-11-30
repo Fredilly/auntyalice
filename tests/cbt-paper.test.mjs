@@ -44,3 +44,15 @@ test("remaining time is preserved, and nonsense falls back to the full paper", (
 test("an index past the end of the paper is reset", () => {
   assert.equal(sanitizeSaved({ answers: {}, flags: [], index: 7 }, english, 900).index, 0);
 });
+
+test("rewriting a question's options invalidates the saved paper", () => {
+  const before = [{ id: "q1", prompt: "2+2?", options: ["3", "4"], answer: 1 }];
+  const after = [{ id: "q1", prompt: "2+2?", options: ["4", "3"], answer: 0 }];
+  assert.notEqual(paperKey("Mathematics", before), paperKey("Mathematics", after));
+});
+
+test("swapping two identical-looking prompts still separates the papers", () => {
+  const a = [{ id: "q1", prompt: "same", options: ["x", "y"], answer: 0 }];
+  const b = [{ id: "q2", prompt: "same", options: ["x", "y"], answer: 0 }];
+  assert.notEqual(paperKey("Mathematics", a), paperKey("Mathematics", b));
+});
