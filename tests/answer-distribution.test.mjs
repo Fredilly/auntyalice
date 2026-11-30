@@ -10,7 +10,7 @@ import { readFileSync, readdirSync } from "node:fs";
  * read the authored seed scripts and the published distribution is checked separately.
  */
 const files = readdirSync("scripts")
-  .filter((f) => /^seed-waec-(maths|english)-batch\d+\.mjs$/.test(f))
+  .filter((f) => /^seed-waec-(maths|english|biology|chemistry|physics)-batch\d+\.mjs$/.test(f))
   .map((f) => `scripts/${f}`);
 
 function lessonsIn(file) {
@@ -21,7 +21,8 @@ function lessonsIn(file) {
   for (let i = 0; i < parts.length; i += 2) {
     const slug = parts[i];
     const body = parts[i + 1] ?? "";
-    const answers = [...body.matchAll(/answer:\s*(\d)/g)].map((m) => Number(m[1]));
+    // keys may be bare (hand-written) or quoted (rewritten by JSON.stringify) — both count
+    const answers = [...body.matchAll(/["']?answer["']?\s*:\s*(\d)/g)].map((m) => Number(m[1]));
     if (answers.length) out.push({ slug, answers, file });
   }
   return out;
@@ -31,6 +32,9 @@ const lessons = files.flatMap(lessonsIn);
 
 test("curriculum files are being read", () => {
   assert.ok(lessons.length >= 10, `only found ${lessons.length} lessons`);
+  const total = lessons.reduce((n, l) => n + l.answers.length, 0);
+  // a parser that silently matches nothing would make every other test vacuous
+  assert.ok(total >= 100, `only ${total} answers discovered across ${lessons.length} lessons`);
 });
 
 test("no lesson puts every answer at the same position", () => {

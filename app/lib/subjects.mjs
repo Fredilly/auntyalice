@@ -11,6 +11,15 @@ export const SUBJECTS = [
   { id: "english", name: "English Language" },
 ];
 
+/**
+ * Explicit metadata first. New content states its subject; only lessons authored before the
+ * field existed fall back to the slug prefix, and that fallback is not to be used for
+ * anything new.
+ */
+export function subjectOfLesson(lesson) {
+  return lesson?.subject ?? subjectOf(lesson?.slug);
+}
+
 export function subjectOf(slug) {
   return String(slug ?? "").startsWith("english-") ? "english" : "mathematics";
 }
@@ -22,5 +31,5 @@ export function subjectName(id) {
 /** Filter a question bank to one subject; an unknown or absent id means everything. */
 export function questionsForSubject(questions, subject) {
   if (!subject) return questions;
-  return questions.filter((q) => subjectOf(q.slug) === subject);
+  return questions.filter((q) => (q.subject ?? subjectOf(q.slug)) === subject);
 }

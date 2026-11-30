@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { listPublishedLessons } from "../../../lib/public-lessons.mjs";
-import { SUBJECTS, subjectOf, subjectName } from "../../../lib/subjects.mjs";
+import { SUBJECTS, subjectOfLesson, subjectName } from "../../../lib/subjects.mjs";
 
 export const dynamic = "force-dynamic";
 
@@ -21,7 +21,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ subjec
   } catch {
     lessons = [];
   }
-  const mine = lessons.filter((l) => subjectOf(l.slug) === subject);
+  const mine = lessons.filter((l) => subjectOfLesson(l) === subject);
 
   return (
     <main id="main" className="shell">

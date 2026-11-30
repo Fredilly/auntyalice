@@ -29,9 +29,12 @@ export async function listPublishedLessons() {
     const { rows } = await query("select slug, content from academy.public_lessons order by slug");
     return rows.filter((row) => !isFixture(row.slug)).map((row) => {
       const content = row.content ?? {};
+      // explicit metadata travels with the lesson; the slug is a legacy fallback only
+      const subject = content.subject ?? null;
       const exams = Array.isArray(content.examTracks) && content.examTracks.length ? content.examTracks : [];
       return {
         slug: row.slug,
+        subject,
         title: content.title ?? row.slug,
         questions: Array.isArray(content.questions) ? content.questions.length : 0,
         exam: exams.length ? exams.map((e) => String(e).toUpperCase()).join(", ") : "Academy",
@@ -58,6 +61,8 @@ export async function listPublishedQuestions() {
       if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.options.length) continue;
       out.push({
         id: `${row.slug}:${q.id}`, prompt: q.prompt, options: q.options,
+        // explicit metadata travels with the question; the slug is only a legacy fallback
+        subject: content.subject ?? null,
         answer: q.answer, explanation: q.explanation ?? "",
         lesson: content.title ?? row.slug, slug: row.slug,
       });
