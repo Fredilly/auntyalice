@@ -319,3 +319,20 @@ ul.staff-alert {
 .staff-review .staff-review-check {
   display: flex;
 }
+
+/* Curriculum inspection (teacher review) */
+.curriculum-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.curriculum-slug { font-size: 12px; color: #6B7B80; font-family: ui-monospace, monospace; }
+.curriculum-list, .curriculum-questions { padding-left: 20px; line-height: 1.7; }
+.curriculum-figure { margin: 16px 0; padding: 12px; background: #fff; border: 1px solid #E6EDF0; border-radius: 14px; }
+.curriculum-figure svg { width: 100%; max-width: 360px; height: auto; display: block; }
+.curriculum-figure figcaption { font-size: 13px; color: #4A5A5F; margin-top: 8px; }
+.curriculum-worked { background: #FFF8F3; border-radius: 12px; padding: 12px 16px; margin: 10px 0; }
+.curriculum-prompt { font-weight: 600; margin: 12px 0 6px; }
+.curriculum-options { padding-left: 22px; }
+.curriculum-options li.correct { color: #0F7B6C; font-weight: 600; }
+.curriculum-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.staff-stats { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; padding: 0; margin: 0 0 12px; }
+.staff-stats li { background: #fff; border: 1px solid #E6EDF0; border-radius: 12px; padding: 12px; text-align: center; }
+.staff-stats strong { display: block; font-size: 22px; }
+.staff-stats span { font-size: 12px; color: #6B7B80; }
