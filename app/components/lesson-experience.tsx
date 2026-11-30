@@ -109,7 +109,14 @@ export default function LessonExperience({ slug, blocks, preview = false }: { sl
         if (block.type === "figure") {
           return (
             <figure className="lx-figure" key={i}>
-              <div className="lx-figure-art" dangerouslySetInnerHTML={{ __html: sanitizeSvg(block.svg) }} />
+              {/* isolated like the staff view: a data: SVG inside an <img> cannot run
+                  scripts, and the sanitiser still closes the door on unsafe attributes */}
+              <img
+                className="lx-figure-art"
+                alt={block.caption ?? "Lesson diagram"}
+                src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(sanitizeSvg(block.svg))}`}
+                style={{ maxWidth: "100%", height: "auto" }}
+              />
               {block.caption ? <figcaption>{block.caption}</figcaption> : null}
             </figure>
           );
