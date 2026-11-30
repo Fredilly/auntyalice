@@ -1,9 +1,8 @@
 /**
  * Strict allowlist sanitiser for lesson figures.
  *
- * Figures are authored as raw SVG and injected with dangerouslySetInnerHTML, which is fine
- * while authors are us and unsafe the moment teachers can submit their own. Anything not on
- * these lists is dropped rather than escaped — an unknown tag is simply removed.
+ * Figures are serialized as standalone SVG images, not injected into the document.
+ * Preserve XML syntax and canonical SVG attribute names; image isolation remains required.
  */
 const TAGS = new Set(["svg","g","path","circle","rect","line","polygon","polyline","ellipse","text","tspan","title","desc","defs","marker","use"]);
 const ATTRS = new Set([
@@ -12,6 +11,8 @@ const ATTRS = new Set([
   "font-size","font-family","font-weight","text-anchor","transform","role","aria-label","aria-hidden",
   "opacity","fill-opacity","stroke-opacity","id","class","preserveAspectRatio",
 ]);
+
+const CANONICAL_ATTRS = new Map([...ATTRS].map(name => [name.toLowerCase(), name]));
 
 const TAG_RE = /<\/?([a-zA-Z][\w:-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>/g;
 const ATTR_RE = /([a-zA-Z_:][\w:.-]*)\s*=\s*("([^"]*)"|'([^']*)')/g;
@@ -27,13 +28,15 @@ export function sanitizeSvg(input) {
     ATTR_RE.lastIndex = 0;
     let m;
     while ((m = ATTR_RE.exec(attrs || ""))) {
-      const attr = m[1].toLowerCase();
+      const attr = CANONICAL_ATTRS.get(m[1].toLowerCase());
       const value = m[3] ?? m[4] ?? "";
-      if (!ATTRS.has(attr)) continue;                    // onload, href, style, xlink:href…
+      if (!attr || attr === "xmlns" || kept.some(entry => entry.startsWith(`${attr}=`))) continue;                    // onload, href, style, xlink:href…
       if (/javascript:|data:text\/html/i.test(value)) continue;
-      kept.push(`${attr}="${value.replace(/"/g, "&quot;")}"`);
+      kept.push(`${attr}="${value.replace(/&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;")}"`);
     }
-    return `<${closing ? "/" : ""}${tag}${closing ? "" : kept.length ? " " + kept.join(" ") : ""}>`;
+    if (!closing && tag === "svg") kept.unshift('xmlns="http://www.w3.org/2000/svg"');
+    const selfClosing = !closing && /\/\s*>$/.test(match);
+    return `<${closing ? "/" : ""}${tag}${closing ? "" : kept.length ? " " + kept.join(" ") : ""}${selfClosing ? "/" : ""}>`;
   });
   // any tag the regex could not parse (malformed) is dropped entirely
   return out.replace(/<[^>]*$/, "");
