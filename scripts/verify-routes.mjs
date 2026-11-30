@@ -15,6 +15,8 @@ const PORT = 9334;
 
 const ROUTES = [
   ["/learn", "dashboard"],
+  ["/learn/subject/mathematics", "subject browsing"],
+  ["/learn/subject/english", "subject browsing"],
   ["/learn/lesson/laws-of-indices", "lesson with maths and figures"],
   ["/learn/lesson/circle-theorems", "geometry lesson"],
   ["/learn/lesson/change-of-subject", "lesson without a figure"],

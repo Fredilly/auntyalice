@@ -23,6 +23,21 @@ export default async function Academy() {
         </p>
         <Link className="text-link" href="/learn/search">Search all lessons</Link>
       </header>
+      <nav className="subject-strip" aria-label="Subjects">
+        <a href="/learn/subject/mathematics">
+          <strong>Mathematics</strong>
+          <span>27 WAEC lessons</span>
+        </a>
+        <a href="/learn/subject/english">
+          <strong>English Language</strong>
+          <span>Reading, summary and more</span>
+        </a>
+        <a href="/learn/exam">
+          <strong>Mock exams</strong>
+          <span>Timed papers by subject</span>
+        </a>
+      </nav>
+
       <LearningDashboard lessons={lessons} />
     </main>
   );
