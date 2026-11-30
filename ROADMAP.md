@@ -69,3 +69,13 @@ Expected: `/api/staff/me` and `/staff/review` both refuse while the flag is fals
 - [ ] Timed CBT mode over original exam-style questions (no rights dependency, can proceed).
 - [ ] Diagnostic test, topic-level progress, targeted revision.
 - [ ] English expansion after Mathematics.
+
+## English Language (M3, in progress)
+
+- [x] Reading for the Main Idea
+- [x] Summary Writing
+- [ ] Comprehension: inference and vocabulary in context
+- [ ] Letter writing (formal and informal)
+- [ ] Essay: argumentative and narrative
+- [ ] Concord and tense
+- [ ] Idioms and figures of speech
