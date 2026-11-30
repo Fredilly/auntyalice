@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Prose } from "./math";
 import { scorePaper, clockState } from "../lib/cbt-score.mjs";
+import { paperKey, sanitizeSaved } from "../lib/cbt-paper.mjs";
 
 /**
  * Timed examination. Everything the student does is saved locally as they go, so a lost
@@ -12,14 +13,13 @@ import { scorePaper, clockState } from "../lib/cbt-score.mjs";
  * Questions are original practice items authored for the lessons, so no past-paper
  * licensing is involved. No registration is required or requested.
  */
-const KEY = "alice.cbt.v1";
 
 export type Question = {
   id: string; prompt: string; options: string[]; answer: number;
   explanation?: string; lesson: string; slug: string;
 };
 
-type Saved = { answers: Record<string, number>; flags: string[]; index: number; done?: boolean; savedAt?: number };
+type Saved = { answers: Record<string, number>; flags: string[]; index: number; left?: number; done?: boolean; savedAt?: number };
 type TopicRow = { slug: string; lesson: string; total: number; correct: number };
 
 export default function CbtExam({ questions, minutes = 30, subjectName, chooser }: { questions: Question[]; minutes?: number; subjectName?: string; chooser?: React.ReactNode }) {
@@ -35,6 +35,8 @@ export default function CbtExam({ questions, minutes = 30, subjectName, chooser 
   const [submittedAt, setSubmittedAt] = useState<Date | null>(null);
   const [reason, setReason] = useState("");
   const tick = useRef<ReturnType<typeof setInterval> | null>(null);
+  // one saved attempt per subject and question set, so papers never resume over each other
+  const KEY = paperKey(subjectName, questions);
 
   // restore an interrupted sitting
   useEffect(() => {
@@ -44,7 +46,9 @@ export default function CbtExam({ questions, minutes = 30, subjectName, chooser 
       const state: Saved = JSON.parse(raw);
       if (!state || state.done || !state.answers) return;
       if (Date.now() - (state.savedAt ?? 0) > 1000 * 60 * 60 * 12) return;
-      setSaved(state);
+      const clean = sanitizeSaved(state, questions, minutes * 60);
+      if (Object.keys(clean.answers).length === 0 && clean.flags.length === 0) return;
+      setSaved({ ...state, ...clean } as Saved);
     } catch {}
   }, []);
 
@@ -80,19 +84,19 @@ export default function CbtExam({ questions, minutes = 30, subjectName, chooser 
     if (done) return;
     const next = { ...answers, [current.id]: optionIndex };
     setAnswers(next);
-    persist({ answers: next, flags, index });
+    persist({ answers: next, flags, index, left });
   }
 
   function toggleFlag() {
     if (done) return;
     const next = flags.includes(current.id) ? flags.filter((f) => f !== current.id) : [...flags, current.id];
     setFlags(next);
-    persist({ answers, flags: next, index });
+    persist({ answers, flags: next, index, left });
   }
 
   function go(i: number) {
     setIndex(i);
-    persist({ answers, flags, index: i });
+    persist({ answers, flags, index: i, left });
   }
 
   function submit() {
@@ -109,7 +113,7 @@ export default function CbtExam({ questions, minutes = 30, subjectName, chooser 
           You answered {Object.keys(saved.answers).length} of {total} questions and have not submitted.
         </p>
         <div className="cbt-actions">
-          <button className="cbt-primary" onClick={() => { setAnswers(saved.answers); setFlags(saved.flags ?? []); setIndex(saved.index ?? 0); setSaved(null); setRunning(true); }}>
+          <button className="cbt-primary" onClick={() => { setAnswers(saved.answers); setFlags(saved.flags ?? []); setIndex(saved.index ?? 0); if (typeof saved.left === "number") setLeft(saved.left); setSaved(null); setRunning(true); }}>
             Continue where I stopped
           </button>
           <button className="cbt-ghost" onClick={() => { try { window.localStorage.removeItem(KEY); } catch {} setSaved(null); }}>
