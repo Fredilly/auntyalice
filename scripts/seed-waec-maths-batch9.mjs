@@ -176,17 +176,67 @@ const LESSONS = [
         { wrong: "Reporting the interquartile range as a single value", why: "It is a range: upper quartile minus lower quartile.", right: "$IQR = Q_{3} - Q_{1}$." },
       ]},
       { type: "practice", questions: [
-        { id: "q1", prompt: "Cumulative frequency for a class is…", options: ["its frequency", "the total up to and including that class", "the midpoint", "the mean"], answer: 1,
-          explanation: "It is a running total." },
-        { id: "q2", prompt: "The median is read at what position on the cumulative axis?", options: ["one quarter of the total", "half the total", "the total", "three quarters"], answer: 1,
-          explanation: "The median splits the data in half." },
-        { id: "q3", prompt: "The interquartile range is…", options: ["$Q_{3} - Q_{1}$", "$Q_{3} + Q_{1}$", "the median", "the range"], answer: 0,
-          explanation: "The spread of the middle half." },
-        { id: "q4", prompt: "An ogive plots cumulative frequency against…", options: ["midpoints", "upper class boundaries", "frequencies", "totals"], answer: 1,
-          explanation: "Upper boundaries." },
-        { id: "q5", prompt: "The last cumulative frequency equals…", options: ["the mean", "the total frequency", "the median", "zero"], answer: 1,
-          explanation: "All observations are counted by the end." },
-      ]},
+                  {
+                            "id": "q1",
+                            "prompt": "Cumulative frequency for a class is…",
+                            "options": [
+                                      "the total up to and including that class",
+                                      "its frequency",
+                                      "the midpoint",
+                                      "the mean"
+                            ],
+                            "answer": 0,
+                            "explanation": "It is a running total."
+                  },
+                  {
+                            "id": "q2",
+                            "prompt": "The median is read at what position on the cumulative axis?",
+                            "options": [
+                                      "one quarter of the total",
+                                      "half the total",
+                                      "the total",
+                                      "three quarters"
+                            ],
+                            "answer": 1,
+                            "explanation": "The median splits the data in half."
+                  },
+                  {
+                            "id": "q3",
+                            "prompt": "The interquartile range is…",
+                            "options": [
+                                      "$Q_{3} + Q_{1}$",
+                                      "the median",
+                                      "$Q_{3} - Q_{1}$",
+                                      "the range"
+                            ],
+                            "answer": 2,
+                            "explanation": "The spread of the middle half."
+                  },
+                  {
+                            "id": "q4",
+                            "prompt": "An ogive plots cumulative frequency against…",
+                            "options": [
+                                      "midpoints",
+                                      "frequencies",
+                                      "totals",
+                                      "upper class boundaries"
+                            ],
+                            "answer": 3,
+                            "explanation": "Upper boundaries."
+                  },
+                  {
+                            "id": "q5",
+                            "prompt": "The last cumulative frequency equals…",
+                            "options": [
+                                      "the total frequency",
+                                      "the mean",
+                                      "the median",
+                                      "zero"
+                            ],
+                            "answer": 0,
+                            "explanation": "All observations are counted by the end."
+                  }
+        ]},
     ],
   },
 

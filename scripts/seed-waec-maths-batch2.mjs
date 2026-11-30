@@ -95,17 +95,67 @@ const LESSONS = [
         { wrong: "Dividing by 100 twice", why: "The rate is already a percentage; one division by 100 is enough.", right: "Substitute the rate as a plain number, for example 8." },
       ]},
       { type: "practice", questions: [
-        { id: "q1", prompt: "Find the simple interest on ₦25,000 at 8% for 3 years.", options: ["₦2,000", "₦6,000", "₦31,000", "₦20,000"], answer: 1,
-          explanation: "$I = (25000 \\times 8 \\times 3) / 100 = 6000$." },
-        { id: "q2", prompt: "₦25,000 at 8% for 3 years — what is the total amount?", options: ["₦6,000", "₦25,000", "₦31,000", "₦56,000"], answer: 2,
-          explanation: "Amount $= P + I = 25000 + 6000 = 31000$." },
-        { id: "q3", prompt: "What is 6 months in years, for the formula?", options: ["$6$", "$0.5$", "$1.2$", "$2$"], answer: 1,
-          explanation: "Six months is half a year: $6/12 = 0.5$." },
-        { id: "q4", prompt: "₦40,000 earns ₦4,800 in 2 years. What is the rate?", options: ["$4\\%$", "$6\\%$", "$8\\%$", "$12\\%$"], answer: 1,
-          explanation: "$R = 100I / (PT) = (100 \\times 4800) / (40000 \\times 2) = 480000/80000 = 6\\%$." },
-        { id: "q5", prompt: "Same principal, same positive rate, interest compounded annually, five years. Which gives the larger amount?", options: ["Simple interest", "Compound interest", "They are equal", "Neither grows"], answer: 1,
-          explanation: "With the same principal and the same positive rate, annual compounding earns interest on the interest, so it ends higher. If the rate were zero, or compounding were not applied, they would be equal." },
-      ]},
+                  {
+                            "id": "q1",
+                            "prompt": "Find the simple interest on ₦25,000 at 8% for 3 years.",
+                            "options": [
+                                      "₦6,000",
+                                      "₦2,000",
+                                      "₦31,000",
+                                      "₦20,000"
+                            ],
+                            "answer": 0,
+                            "explanation": "$I = (25000 \\times 8 \\times 3) / 100 = 6000$."
+                  },
+                  {
+                            "id": "q2",
+                            "prompt": "₦25,000 at 8% for 3 years — what is the total amount?",
+                            "options": [
+                                      "₦6,000",
+                                      "₦31,000",
+                                      "₦25,000",
+                                      "₦56,000"
+                            ],
+                            "answer": 1,
+                            "explanation": "Amount $= P + I = 25000 + 6000 = 31000$."
+                  },
+                  {
+                            "id": "q3",
+                            "prompt": "What is 6 months in years, for the formula?",
+                            "options": [
+                                      "$6$",
+                                      "$1.2$",
+                                      "$0.5$",
+                                      "$2$"
+                            ],
+                            "answer": 2,
+                            "explanation": "Six months is half a year: $6/12 = 0.5$."
+                  },
+                  {
+                            "id": "q4",
+                            "prompt": "₦40,000 earns ₦4,800 in 2 years. What is the rate?",
+                            "options": [
+                                      "$4\\%$",
+                                      "$8\\%$",
+                                      "$12\\%$",
+                                      "$6\\%$"
+                            ],
+                            "answer": 3,
+                            "explanation": "$R = 100I / (PT) = (100 \\times 4800) / (40000 \\times 2) = 480000/80000 = 6\\%$."
+                  },
+                  {
+                            "id": "q5",
+                            "prompt": "Same principal, same positive rate, interest compounded annually, five years. Which gives the larger amount?",
+                            "options": [
+                                      "Compound interest",
+                                      "Simple interest",
+                                      "They are equal",
+                                      "Neither grows"
+                            ],
+                            "answer": 0,
+                            "explanation": "With the same principal and the same positive rate, annual compounding earns interest on the interest, so it ends higher. If the rate were zero, or compounding were not applied, they would be equal."
+                  }
+        ]},
     ],
   },
 

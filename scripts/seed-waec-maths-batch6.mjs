@@ -83,17 +83,67 @@ const LESSONS = [
         { wrong: "Giving an estimate as the final answer", why: "The question asks for the exact value in most cases; the estimate is a check.", right: "State both, and say which is which." },
       ]},
       { type: "practice", questions: [
-        { id: "q1", prompt: "Round 4.7382 to 2 decimal places.", options: ["4.73", "4.74", "4.7", "4.738"], answer: 1,
-          explanation: "The third decimal is 8, so 4.73 rounds up to 4.74." },
-        { id: "q2", prompt: "How many significant figures does 0.00452 have?", options: ["Two", "Three", "Five", "Six"], answer: 1,
-          explanation: "Leading zeros do not count; 4, 5 and 2 are significant." },
-        { id: "q3", prompt: "Write 45,000 in standard form.", options: ["$45 \\times 10^{3}$", "$4.5 \\times 10^{4}$", "$0.45 \\times 10^{5}$", "$4.5 \\times 10^{5}$"], answer: 1,
-          explanation: "The first part must be between 1 and 10." },
-        { id: "q4", prompt: "Estimate $19.8 \\times 4.9$ by rounding to one significant figure.", options: ["80", "100", "95", "120"], answer: 1,
-          explanation: "$20 \\times 5 = 100$." },
-        { id: "q5", prompt: "Round 3.5 to the nearest whole number.", options: ["3", "4", "3.5", "5"], answer: 1,
-          explanation: "A following 5 rounds up, so 4." },
-      ]},
+                  {
+                            "id": "q1",
+                            "prompt": "Round 4.7382 to 2 decimal places.",
+                            "options": [
+                                      "4.74",
+                                      "4.73",
+                                      "4.7",
+                                      "4.738"
+                            ],
+                            "answer": 0,
+                            "explanation": "The third decimal is 8, so 4.73 rounds up to 4.74."
+                  },
+                  {
+                            "id": "q2",
+                            "prompt": "How many significant figures does 0.00452 have?",
+                            "options": [
+                                      "Two",
+                                      "Three",
+                                      "Five",
+                                      "Six"
+                            ],
+                            "answer": 1,
+                            "explanation": "Leading zeros do not count; 4, 5 and 2 are significant."
+                  },
+                  {
+                            "id": "q3",
+                            "prompt": "Write 45,000 in standard form.",
+                            "options": [
+                                      "$45 \\times 10^{3}$",
+                                      "$0.45 \\times 10^{5}$",
+                                      "$4.5 \\times 10^{4}$",
+                                      "$4.5 \\times 10^{5}$"
+                            ],
+                            "answer": 2,
+                            "explanation": "The first part must be between 1 and 10."
+                  },
+                  {
+                            "id": "q4",
+                            "prompt": "Estimate $19.8 \\times 4.9$ by rounding to one significant figure.",
+                            "options": [
+                                      "80",
+                                      "95",
+                                      "120",
+                                      "100"
+                            ],
+                            "answer": 3,
+                            "explanation": "$20 \\times 5 = 100$."
+                  },
+                  {
+                            "id": "q5",
+                            "prompt": "Round 3.5 to the nearest whole number.",
+                            "options": [
+                                      "4",
+                                      "3",
+                                      "3.5",
+                                      "5"
+                            ],
+                            "answer": 0,
+                            "explanation": "A following 5 rounds up, so 4."
+                  }
+        ]},
     ],
   },
 ];
