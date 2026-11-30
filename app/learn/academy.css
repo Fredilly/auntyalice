@@ -269,3 +269,51 @@ body:has(.av-nav) footer{margin-bottom:calc(72px + env(safe-area-inset-bottom))}
 .cbt-topic.weak { border-color: #FF6B2C; background: #FFF8F3; }
 .cbt-topic-note { grid-column: 1 / -1; font-size: 13px; color: #6B7B80; }
 .cbt-q.skipped { border-left: 4px solid #CFD8DC; }
+
+/* WCAG 2.2 SC 2.5.8: interactive targets need 24x24 CSS px minimum. The academy nav
+   links measured under that at 360px, which the route sweep caught on every page. */
+.academy-nav a, .academy-nav button, nav.academy a, nav[aria-label="Academy"] a {
+  min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center;
+  padding: 10px 12px;
+}
+
+/* The site header (site-header > nav.desktop-nav) renders on /learn routes, and its links
+   measured 18px tall at 360px — below WCAG 2.2 SC 2.5.8's 24px minimum. This file, not
+   globals.css, is the stylesheet loaded on these routes. */
+header.site-header nav a,
+nav.desktop-nav a,
+nav.av-nav a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
+}
+
+/* 360px overflow: the header lays brand, nav and menu on one unwrapping row, so the page
+   grew wider than the viewport. Let it wrap, and cap the brand. */
+.site-header { flex-wrap: wrap; max-width: 100%; }
+.site-header > a, .site-header a[href="/"] { max-width: 62%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+nav.desktop-nav, nav.av-nav { flex-wrap: wrap; max-width: 100%; min-width: 0; }
+
+/* a.skip is the first anchor in the header. Positioned with a large left offset it widened
+   the document at 360px; clip it out of flow instead, and reveal it on focus. */
+a.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  clip-path: none;
+}
+a.skip:focus {
+  left: 8px;
+  top: 8px;
+  z-index: 100;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  background: #fff;
+  color: #1F2A2E;
+  outline: 3px solid #1F2A2E;
+}
+/* keep the document from growing if any absolutely positioned element overshoots */
+html, body { overflow-x: clip; max-width: 100%; }
