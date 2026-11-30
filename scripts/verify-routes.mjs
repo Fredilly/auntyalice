@@ -17,6 +17,8 @@ const ROUTES = [
   ["/learn", "dashboard"],
   ["/learn/subject/mathematics", "subject browsing"],
   ["/learn/subject/english", "subject browsing"],
+  ["/learn/subject/biology", "subject browsing"],
+  ["/learn/lesson/biology-cell-structure", "science lesson with diagram"],
   ["/learn/lesson/laws-of-indices", "lesson with maths and figures"],
   ["/learn/lesson/circle-theorems", "geometry lesson"],
   ["/learn/lesson/change-of-subject", "lesson without a figure"],
@@ -26,7 +28,7 @@ const ROUTES = [
   ["/offline", "offline page"],
 ];
 
-const WIDTHS = [[360, 800, "phone"], [1280, 900, "desktop"]];
+const WIDTHS = [[320, 720, "small"], [360, 800, "phone"], [390, 844, "large-phone"], [1280, 900, "desktop"]];
 
 const chrome = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${PORT}`, "--no-sandbox",
   "--disable-gpu", "--disable-dev-shm-usage", "--user-data-dir=/tmp/sweep-profile", "about:blank"],
