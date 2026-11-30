@@ -100,9 +100,24 @@ export function validateDraft(input, { requireComplete = true } = {}) {
     }
   }
 
+  // structured lesson body: objectives, sections, figures, worked examples, mistakes
+  const blocks = [];
+  if (input?.blocks != null) {
+    if (!Array.isArray(input.blocks)) {
+      field("blocks", "Lesson content must be a list of blocks.");
+    } else {
+      const allowed = new Set(["objectives", "section", "figure", "worked", "mistakes", "practice"]);
+      for (const [index, block] of input.blocks.entries()) {
+        if (!allowed.has(block?.type)) { field(`blocks.${index}`, "Unknown block type."); continue; }
+        if (block.type === "figure" && !cleanText(block.svg)) { field(`blocks.${index}.svg`, "Add a diagram."); continue; }
+        blocks.push(block);
+      }
+    }
+  }
+
   return Object.keys(errors).length
     ? { ok: false, errors }
-    : { ok: true, draft: { title, slug, subject, examTracks: tracks, videoId, notes, questions } };
+    : { ok: true, draft: { title, slug, subject, examTracks: tracks, videoId, notes, questions, blocks } };
 }
 
 export function validateSyllabusMappings(input, tracks) {

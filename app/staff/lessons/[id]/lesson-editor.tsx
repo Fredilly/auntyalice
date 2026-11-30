@@ -129,8 +129,10 @@ export default function LessonEditor({
             slug: form.get("slug"),
             examTracks: form.getAll("examTracks"),
             videoUrl,
+            subject: initialDraft.subject ?? undefined,
             notes: form.get("notes"),
             questions,
+            blocks: initialDraft.blocks ?? [],
           },
         }),
       });
