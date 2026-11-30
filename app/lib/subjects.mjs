@@ -9,6 +9,7 @@
 export const SUBJECTS = [
   { id: "mathematics", name: "Mathematics" },
   { id: "english", name: "English Language" },
+  { id: "biology", name: "Biology" },
 ];
 
 /**
