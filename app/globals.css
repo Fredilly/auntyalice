@@ -286,3 +286,8 @@ header nav a, header nav button {
 
 /* the site nav lives outside <header> on some routes, so scope by the nav element itself */
 nav a, nav button { min-height: 44px; display: inline-flex; align-items: center; }
+/* Sweep finding: the /school-life anchor measured 364px wide inside a container at 8px,
+   overflowing a 360px viewport by 12px. It is a flex child that refuses to shrink. */
+[href="/school-life"] { max-width: 100%; min-width: 0; }
+footer nav, .footer-inner nav { min-width: 0; flex-wrap: wrap; }
+footer a, .footer-inner a { max-width: 100%; overflow-wrap: anywhere; }

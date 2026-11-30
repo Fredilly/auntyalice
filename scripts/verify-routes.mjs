@@ -64,8 +64,8 @@ for (const [width, height, label] of WIDTHS) {
     const status = await js("document.title");
     note(!!status, `${name}: renders`);
 
-    const overflow = await js("(() => { const w = document.documentElement.clientWidth; const bad = [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > w + 1).map(e => e.className || e.tagName); return { w, worst: bad.slice(0, 3) }; })()");
-    note(overflow.worst.length === 0, `${name}: no horizontal overflow`, overflow.worst.join(", ") || `width ${overflow.w}`);
+    const overflow = await js("(() => { const w = document.documentElement.clientWidth; const bad = [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > w + 1).map(e => e.className || e.tagName); return { w, worst: bad.slice(0, 4).map(s => s), detail: [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > w + 1).slice(0,3).map(e => ({ t: e.tagName, c: (e.className||'').toString().slice(0,30), h: e.getAttribute('href'), r: Math.round(e.getBoundingClientRect().right), l: Math.round(e.getBoundingClientRect().left), wd: Math.round(e.getBoundingClientRect().width) })) }; })()");
+    note(overflow.worst.length === 0, `${name}: no horizontal overflow`, overflow.worst.length ? JSON.stringify(overflow.detail) : `width ${overflow.w}`);
 
     const rawTex = await js("(() => { const t = document.body.innerText || ''; const m = t.match(/\\[a-zA-Z]+(\\{|\\s|$)/g); return m ? m.slice(0,3) : []; })()");
     note(rawTex.length === 0, `${name}: no raw TeX`, rawTex.join(" "));
