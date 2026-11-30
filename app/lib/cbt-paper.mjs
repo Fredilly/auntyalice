@@ -8,7 +8,12 @@
  */
 
 export function paperKey(subject, questions) {
-  const ids = questions.map((q) => q.id).sort().join("|");
+  // identity is the question ids *and* their content: rewriting an option must not let an
+  // old attempt resume against text the student never saw
+  const ids = questions
+    .map((q) => `${q.id}:${q.prompt ?? ""}:${(q.options ?? []).join("\u0001")}:${q.answer ?? ""}`)
+    .sort()
+    .join("|");
   let h = 0;
   for (let i = 0; i < ids.length; i++) h = (h * 31 + ids.charCodeAt(i)) | 0;
   const set = Math.abs(h).toString(36).slice(0, 8);
