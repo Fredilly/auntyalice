@@ -38,20 +38,15 @@ const LESSONS = [
         { wrong: "Omitting the heading", why: "Without a heading the reader must infer the purpose from the body; examiners deduct for it.", right: "Write a short heading centred under the salutation." },
       ]},
       { type: "practice", questions: [
-        { id: "q1", prompt: "A letter beginning 'Dear Sir' should close with…", options: [
-          "Yours sincerely", "Yours faithfully", "Best regards", "Yours truly"], answer: 1,
+        { id: "q1", prompt: "A letter beginning 'Dear Sir' should close with…", options: ["Yours sincerely","Best regards","Yours faithfully","Yours truly"], answer: 2,
           explanation: "An unnamed recipient takes 'Yours faithfully'." },
-        { id: "q2", prompt: "Which comes immediately after the writer's address?", options: [
-          "The heading", "The date", "The salutation", "The recipient's address"], answer: 1,
+        { id: "q2", prompt: "Which comes immediately after the writer's address?", options: ["The date","The heading","The salutation","The recipient's address"], answer: 0,
           explanation: "Writer's address, then the date." },
-        { id: "q3", prompt: "The purpose of a formal letter should appear…", options: [
-          "in the last paragraph", "in the first sentence of the body", "in the heading only", "nowhere in particular"], answer: 1,
+        { id: "q3", prompt: "The purpose of a formal letter should appear…", options: ["in the last paragraph","in the heading only","nowhere in particular","in the first sentence of the body"], answer: 3,
           explanation: "State the reason for writing immediately." },
-        { id: "q4", prompt: "Which is unacceptable in a formal letter?", options: [
-          "I cannot attend.", "I can't attend.", "I am unable to attend.", "I regret that I cannot attend."], answer: 1,
+        { id: "q4", prompt: "Which is unacceptable in a formal letter?", options: ["I cannot attend.","I can't attend.","I am unable to attend.","I regret that I cannot attend."], answer: 1,
           explanation: "Contractions are informal." },
-        { id: "q5", prompt: "'Dear Madam' is used when…", options: [
-          "you know her name", "you do not know her name", "she is a teacher", "the letter is short"], answer: 1,
+        { id: "q5", prompt: "'Dear Madam' is used when…", options: ["you know her name","she is a teacher","you do not know her name","the letter is short"], answer: 2,
           explanation: "The generic salutation is for an unnamed recipient." },
       ]},
     ],
@@ -72,7 +67,7 @@ const LESSONS = [
         "Take a side in the introduction and keep it. A writer who argues both ways without deciding has not answered the question.",
       ]},
       { type: "section", heading: "Answer the other side", paras: [
-        "One paragraph that states the strongest objection and replies to it is worth more than three that repeat your own view. It shows you understand the issue, not just your position.",
+        "Addressing a strong objection and replying to it can strengthen your argument more than repeating your own view. It shows you understand the issue, not just your position.",
       ]},
       { type: "worked", title: "Structuring 'Boarding school is better than day school'", steps: [
         { text: "Introduction: state your position in one sentence and preview two reasons." },
@@ -80,28 +75,23 @@ const LESSONS = [
         { text: "Body 2: a second, different reason — not the first one restated." },
         { text: "Counter-argument: the strongest objection, then your reply." },
         { text: "Conclusion: restate the position without adding new arguments." },
-      ], answer: "A four-paragraph essay built this way answers the question; six paragraphs of assertion do not." },
+      ], answer: "A five-paragraph essay built this way presents a clear argument; repeating unsupported assertions does not strengthen it." },
       { type: "mistakes", items: [
-        { wrong: "Repeating the same reason in different words", why: "Two paragraphs on one point read as one paragraph and score as one.", right: "Each body paragraph needs a distinct reason." },
+        { wrong: "Repeating the same reason in different words", why: "Repeating a point does not develop a new argument.", right: "Each body paragraph needs a distinct reason." },
         { wrong: "Ignoring the opposing view", why: "The question usually invites argument; a one-sided essay looks unconsidered.", right: "Devote one paragraph to the strongest objection and answer it." },
         { wrong: "Introducing a new argument in the conclusion", why: "The conclusion closes the case already made.", right: "Restate the position and stop." },
       ]},
       { type: "practice", questions: [
-        { id: "q1", prompt: "Each body paragraph of an argumentative essay should contain…", options: [
-          "several unrelated points", "one reason, supported", "a quotation only", "a new topic"], answer: 1,
+        { id: "q1", prompt: "Each body paragraph of an argumentative essay should contain…", options: ["several unrelated points","a quotation only","a new topic","one reason, supported"], answer: 3,
           explanation: "One reason per paragraph, developed." },
-        { id: "q2", prompt: "The strongest essays answer the opposing view because…", options: [
-          "it fills space", "it shows understanding of the issue", "it is required by grammar", "it avoids examples"], answer: 1,
+        { id: "q2", prompt: "The strongest essays answer the opposing view because…", options: ["it shows understanding of the issue","it fills space","it is required by grammar","it avoids examples"], answer: 0,
           explanation: "Engaging the objection demonstrates judgement." },
-        { id: "q3", prompt: "Your position should be stated…", options: [
-          "in the conclusion only", "in the introduction", "never", "in the title"], answer: 1,
+        { id: "q3", prompt: "Your position should be stated…", options: ["in the conclusion only","never","in the introduction","in the title"], answer: 2,
           explanation: "Take a side early and keep it." },
-        { id: "q4", prompt: "A conclusion should…", options: [
-          "add a new argument", "restate the position", "introduce a second topic", "quote a dictionary"], answer: 1,
+        { id: "q4", prompt: "A conclusion should…", options: ["add a new argument","restate the position","introduce a second topic","quote a dictionary"], answer: 1,
           explanation: "It closes the case already made." },
-        { id: "q5", prompt: "Repeating one reason in two paragraphs is a weakness because…", options: [
-          "it is too short", "it reads as a single point", "it uses too many examples", "it lacks adjectives"], answer: 1,
-          explanation: "Two paragraphs on one point score as one." },
+        { id: "q5", prompt: "Repeating one reason in two paragraphs is a weakness because…", options: ["it is too short","it uses too many examples","it lacks adjectives","it reads as a single point"], answer: 3,
+          explanation: "Repeating a point adds little to the reasoning." },
       ]},
     ],
   },
