@@ -13,7 +13,7 @@ const CHECKLIST = JSON.stringify({ accuracy: true, answerKeys: true, rights: tru
 const SUBJECT = "biology";
 
 const CELL = `
-<svg viewBox="0 0 340 190" role="img" aria-label="A plant cell with cell wall, nucleus, chloroplasts and vacuole labelled">
+<svg viewBox="0 0 340 190" role="img" aria-label="A plant cell labelled with cell wall, cell membrane, nucleus, chloroplasts and vacuole">
   <rect x="20" y="20" width="300" height="150" rx="10" fill="#EAF6E8" stroke="#2F6B2A" stroke-width="4"/>
   <rect x="28" y="28" width="284" height="134" rx="8" fill="#F4FBF2" stroke="#4C8C3F" stroke-width="2"/>
   <circle cx="110" cy="95" r="26" fill="#FFE9C7" stroke="#8A6A2F" stroke-width="2"/>
@@ -25,6 +25,8 @@ const CELL = `
   <text x="186" y="126" font-size="11" font-family="sans-serif" fill="#31678A">vacuole</text>
   <text x="232" y="160" font-size="11" font-family="sans-serif" fill="#2F6B2A">chloroplast</text>
   <text x="150" y="42" font-size="11" font-family="sans-serif" fill="#4C8C3F">cell wall</text>
+  <text x="60" y="180" font-size="11" font-family="sans-serif" fill="#2F6B2A">cell membrane</text>
+  <line x1="86" y1="176" x2="92" y2="168" stroke="#2F6B2A" stroke-width="1"/>
 </svg>`;
 
 const LESSONS = [
@@ -52,7 +54,7 @@ const LESSONS = [
         "A plant cell has a **cellulose cell wall** for support, a **large permanent vacuole** of cell sap that keeps the cell turgid, and **chloroplasts** containing chlorophyll for photosynthesis. An animal cell has none of these; it may have small temporary vacuoles instead.",
       ]},
       { type: "worked", title: "A cell has a wall and chloroplasts but no visible nucleus. What can you say?", steps: [
-        { text: "A wall and chloroplasts place it outside the animal kingdom." },
+        { text: "A cellulose wall and chloroplasts mean it is not an animal cell." },
         { text: "No visible nucleus is expected in a prokaryote, but prokaryotes have no chloroplasts or cellulose wall." },
         { text: "Re-examine the image: the nucleus may simply be unstained or out of the plane of section." },
       ], answer: "The safe answer is that it is a plant cell with the nucleus not visible in this preparation — not a prokaryote, because a prokaryote would lack chloroplasts and a cellulose wall." },
