@@ -17,6 +17,8 @@ const ROUTES = [
   ["/learn", "dashboard"],
   ["/learn/subject/mathematics", "subject browsing"],
   ["/learn/subject/english", "subject browsing"],
+  ["/learn/subject/biology", "subject browsing"],
+  ["/learn/lesson/biology-cell-structure", "science lesson with diagram"],
   ["/learn/lesson/laws-of-indices", "lesson with maths and figures"],
   ["/learn/lesson/circle-theorems", "geometry lesson"],
   ["/learn/lesson/change-of-subject", "lesson without a figure"],
@@ -26,7 +28,7 @@ const ROUTES = [
   ["/offline", "offline page"],
 ];
 
-const WIDTHS = [[360, 800, "phone"], [1280, 900, "desktop"]];
+const WIDTHS = [[320, 720, "small"], [360, 800, "phone"], [390, 844, "large-phone"], [1280, 900, "desktop"]];
 
 const chrome = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${PORT}`, "--no-sandbox",
   "--disable-gpu", "--disable-dev-shm-usage", "--user-data-dir=/tmp/sweep-profile", "about:blank"],
@@ -68,6 +70,11 @@ for (const [width, height, label] of WIDTHS) {
 
     const overflow = await js("(() => { const w = document.documentElement.clientWidth; const bad = [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > w + 1).map(e => e.className || e.tagName); return { w, worst: bad.slice(0, 4).map(s => s), detail: [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > w + 1).slice(0,3).map(e => ({ t: e.tagName, c: (e.className||'').toString().slice(0,30), h: e.getAttribute('href'), r: Math.round(e.getBoundingClientRect().right), l: Math.round(e.getBoundingClientRect().left), wd: Math.round(e.getBoundingClientRect().width) })) }; })()");
     note(overflow.worst.length === 0, `${name}: no horizontal overflow`, overflow.worst.length ? JSON.stringify(overflow.detail) : `width ${overflow.w}`);
+
+    // visible text only: the serialized RSC payload repeats every source string, so a raw
+    // HTML grep reports Markdown that no reader ever sees
+    const markdown = await js("(() => { const t = document.body.innerText || ''; const hits = []; if (/\\*\\*[^*\\n]+\\*\\*/.test(t)) hits.push('**bold**'); if (/(^|[^*])\\*[^*\\n]+\\*(?!\\*)/.test(t)) hits.push('*italic*'); if (/^#{1,3} /m.test(t)) hits.push('#heading'); return hits; })()");
+    note(markdown.length === 0, `${name}: no visible Markdown`, markdown.join(", "));
 
     const rawTex = await js("(() => { const t = document.body.innerText || ''; const m = t.match(/\\[a-zA-Z]+(\\{|\\s|$)/g); return m ? m.slice(0,3) : []; })()");
     note(rawTex.length === 0, `${name}: no raw TeX`, rawTex.join(" "));

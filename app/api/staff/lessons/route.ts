@@ -16,7 +16,8 @@ export async function POST(request: Request) {
   }
 
   const body = await request.json().catch(() => null) as { draft?: { syllabusMappings?: unknown } } | null;
-  const validated = validateDraft(body?.draft);
+  // creation stores an incomplete draft; publication completeness is enforced on submit
+  const validated = validateDraft(body?.draft, { requireComplete: false });
   if (!validated.ok) return json({ errors: validated.errors }, 422);
   const mappingInput = body?.draft?.syllabusMappings;
   const mappings = mappingInput === undefined ? [] : validateSyllabusMappings(mappingInput, validated.draft.examTracks);

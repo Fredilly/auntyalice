@@ -93,7 +93,11 @@ ws.addEventListener("message", (event) => {
   if (m.id && pending.has(m.id)) { const p = pending.get(m.id); pending.delete(m.id); m.error ? p.reject(new Error(m.error.message)) : p.resolve(m.result); }
 });
 const send = (method, params = {}) => new Promise((resolve, reject) => { const i = id++; pending.set(i, { resolve, reject }); ws.send(JSON.stringify({ id: i, method, params })); });
-const js = async (expr) => (await send("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true })).result.value;
+const js = async (expr) => {
+  const evaluation = await send("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true });
+  if (evaluation.exceptionDetails) throw new Error(evaluation.exceptionDetails.exception?.description || evaluation.exceptionDetails.text || "Browser evaluation failed");
+  return evaluation.result.value;
+};
 
 let failures = 0;
 const check = (label, ok, detail = "") => {
@@ -132,7 +136,7 @@ try {
     }
     await sleep(400);
 
-    const report = await js(`(() => {
+    const report = await js(`(async () => {
       const text = document.body.innerText;
       const html = document.querySelector('main')?.innerHTML ?? '';
       const counts = {};
@@ -143,7 +147,21 @@ try {
       const objectives = document.querySelectorAll('.lx-objectives li').length;
       const reveals = document.querySelectorAll('.lx-reveal').length;
       const workedBlocks = document.querySelectorAll('.lx-worked').length;
-      const figures = document.querySelectorAll('.lx-figure-art svg').length;
+      // figures are isolated data: SVGs inside an <img>; a broken image would still be
+      // countable, so require a decoded bitmap and a rendered box larger than nothing
+      // data: SVGs decode asynchronously; measuring immediately reports every diagram as
+      // undecoded. Wait for settle, then require a real bitmap and a real box.
+      const figs = [...document.querySelectorAll('img.lx-figure-art, .lx-figure-art img')];
+      await Promise.all(figs.map((img) => new Promise((done) => {
+        if (img.complete) return done();
+        const finish = () => done();
+        img.addEventListener("load", finish, { once: true });
+        img.addEventListener("error", finish, { once: true });
+        setTimeout(finish, 3000);
+      })));
+      const figures = figs.filter((img) => img.complete && img.naturalWidth > 0
+        && img.getBoundingClientRect().width > 40 && img.getBoundingClientRect().height > 20).length;
+      const brokenFigures = figs.length - figures;
       const matches = [...text.matchAll(/\\\\([a-zA-Z]{2,})/g)];
       const rawTexMatches = matches.map((m) => m[1]);
       // the surrounding words identify which block leaked, not just which command
@@ -156,7 +174,7 @@ try {
           widest = { sel: el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : ''), w: Math.round(r.width) };
         }
       }
-      return { counts, figures, workedBlocks, widest, rawTex: rawTexMatches.length > 0, rawTexSample: rawTexMatches.slice(0, 3).join(","), rawTexContext, docWidth, viewWidth, mistakes, objectives, reveals, h1: document.querySelector('h1')?.textContent?.trim() ?? '' };
+      return { counts, figures, brokenFigures, workedBlocks, widest, rawTex: rawTexMatches.length > 0, rawTexSample: rawTexMatches.slice(0, 3).join(","), rawTexContext, docWidth, viewWidth, mistakes, objectives, reveals, h1: document.querySelector('h1')?.textContent?.trim() ?? '' };
     })()`);
 
     check(`${lesson.slug}: renders`, report.h1.length > 0, report.h1);
@@ -176,7 +194,8 @@ try {
       console.log(`NOTE ${lesson.slug}: no worked example on this lesson`);
     }
     if (lesson.minFigures) {
-      check(`${lesson.slug}: diagram present`, report.figures >= lesson.minFigures, `${report.figures} figure(s)`);
+      check(`${lesson.slug}: diagram present`, report.figures >= lesson.minFigures, `${report.figures} decoded figure(s)`);
+      if (report.brokenFigures) check(`${lesson.slug}: diagrams decode`, false, `${report.brokenFigures} undecoded`);
     }
     check(`${lesson.slug}: no horizontal overflow`, report.docWidth <= report.viewWidth + 1,
       `${report.docWidth}px vs ${report.viewWidth}px · widest ${report.widest.sel} ${report.widest.w}px`);

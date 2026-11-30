@@ -57,7 +57,12 @@ export default async function StaffHome() {
     <>
       <h1>Teacher workspace</h1>
       <p><span className="staff-role">Role</span> {actor.role}</p>
-      <p><Link className="staff-button" href="/staff/curriculum" prefetch={false}>Review curriculum and answer keys</Link></p>
+      <p>
+        <Link className="staff-button" href="/staff/curriculum" prefetch={false}>Review curriculum and answer keys</Link>
+        {actor.role === "teacher" && (
+          <> <Link className="staff-button" href="/staff/lessons/new" prefetch={false}>New lesson</Link></>
+        )}
+      </p>
       {result.ok ? <LessonGroups lessons={result.value} /> : (
         <p className="staff-panel">{result.error}</p>
       )}
