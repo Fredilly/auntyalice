@@ -10,7 +10,7 @@ import { readFileSync, readdirSync } from "node:fs";
  * read the authored seed scripts and the published distribution is checked separately.
  */
 const files = readdirSync("scripts")
-  .filter((f) => /^seed-waec-(maths|english)-batch\d+\.mjs$/.test(f))
+  .filter((f) => /^seed-waec-(maths|english|biology|chemistry|physics)-batch\d+\.mjs$/.test(f))
   .map((f) => `scripts/${f}`);
 
 function lessonsIn(file) {
