@@ -38,17 +38,67 @@ const LESSONS = [
         { wrong: "Forgetting the outside region", why: "Questions often ask for 'neither', which is the total minus the union.", right: "Always compare the union with the universal set." },
       ]},
       { type: "practice", questions: [
-        { id: "q1", prompt: "n(A) = 18, n(B) = 22, n(A ∩ B) = 7. Find n(A ∪ B).", options: ["40", "33", "47", "26"], answer: 1,
-          explanation: "$18 + 22 - 7 = 33$." },
-        { id: "q2", prompt: "With 40 students in total, how many study neither subject?", options: ["7", "11", "15", "33"], answer: 0,
-          explanation: "$40 - 33 = 7$." },
-        { id: "q3", prompt: "A ∩ B means…", options: ["everything in A or B", "only what is in both", "what is in neither", "everything outside A"], answer: 1,
-          explanation: "Intersection is the overlap." },
-        { id: "q4", prompt: "If A and B share no elements, n(A ∪ B) equals…", options: ["n(A) × n(B)", "n(A) + n(B)", "n(A) − n(B)", "0"], answer: 1,
-          explanation: "No overlap to double-count, so the sizes simply add." },
-        { id: "q5", prompt: "18 study Art, 7 of them also study Music. How many study Art only?", options: ["7", "11", "18", "25"], answer: 1,
-          explanation: "$18 - 7 = 11$." },
-      ]},
+                  {
+                            "id": "q1",
+                            "prompt": "n(A) = 18, n(B) = 22, n(A ∩ B) = 7. Find n(A ∪ B).",
+                            "options": [
+                                      "33",
+                                      "40",
+                                      "47",
+                                      "26"
+                            ],
+                            "answer": 0,
+                            "explanation": "$18 + 22 - 7 = 33$."
+                  },
+                  {
+                            "id": "q2",
+                            "prompt": "With 40 students in total, how many study neither subject?",
+                            "options": [
+                                      "11",
+                                      "7",
+                                      "15",
+                                      "33"
+                            ],
+                            "answer": 1,
+                            "explanation": "$40 - 33 = 7$."
+                  },
+                  {
+                            "id": "q3",
+                            "prompt": "A ∩ B means…",
+                            "options": [
+                                      "everything in A or B",
+                                      "what is in neither",
+                                      "only what is in both",
+                                      "everything outside A"
+                            ],
+                            "answer": 2,
+                            "explanation": "Intersection is the overlap."
+                  },
+                  {
+                            "id": "q4",
+                            "prompt": "If A and B share no elements, n(A ∪ B) equals…",
+                            "options": [
+                                      "n(A) × n(B)",
+                                      "n(A) − n(B)",
+                                      "0",
+                                      "n(A) + n(B)"
+                            ],
+                            "answer": 3,
+                            "explanation": "No overlap to double-count, so the sizes simply add."
+                  },
+                  {
+                            "id": "q5",
+                            "prompt": "18 study Art, 7 of them also study Music. How many study Art only?",
+                            "options": [
+                                      "11",
+                                      "7",
+                                      "18",
+                                      "25"
+                            ],
+                            "answer": 0,
+                            "explanation": "$18 - 7 = 11$."
+                  }
+        ]},
     ],
   },
 

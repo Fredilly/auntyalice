@@ -146,17 +146,67 @@ const LESSONS = [
         { wrong: "Forgetting to state the reason", why: "Marks are given for the reason, not only the number.", right: "Write 'alternate angles are equal' or 'co-interior angles sum to 180'." },
       ]},
       { type: "practice", questions: [
-        { id: "q1", prompt: "Co-interior angles are $3x$ and $2x + 30$. Find $x$.", options: ["$30$", "$36$", "$42$", "$150$"], answer: 0,
-          explanation: "$5x + 30 = 180$, so $5x = 150$ and $x = 30$." },
-        { id: "q2", prompt: "Alternate angles are…", options: ["equal", "supplementary", "complementary", "unrelated"], answer: 0,
-          explanation: "Alternate angles between parallel lines are equal." },
-        { id: "q3", prompt: "Two co-interior angles are $75$ and $y$. Find $y$.", options: ["$75$", "$105$", "$15$", "$285$"], answer: 1,
-          explanation: "They add to 180, so $y = 105$." },
-        { id: "q4", prompt: "Corresponding angles are…", options: ["equal", "sum to 90", "sum to 180", "always obtuse"], answer: 0,
-          explanation: "Corresponding angles sit in the same position at each crossing and are equal." },
-        { id: "q5", prompt: "With $x = 30$, the two co-interior angles are…", options: ["$90$ and $90$", "$30$ and $60$", "$60$ and $120$", "$30$ and $150$"], answer: 0,
-          explanation: "$3x = 90$ and $2x + 30 = 90$; they add to $180$, so the pair is consistent." },
-      ]},
+                  {
+                            "id": "q1",
+                            "prompt": "Co-interior angles are $3x$ and $2x + 30$. Find $x$.",
+                            "options": [
+                                      "$30$",
+                                      "$36$",
+                                      "$42$",
+                                      "$150$"
+                            ],
+                            "answer": 0,
+                            "explanation": "$5x + 30 = 180$, so $5x = 150$ and $x = 30$."
+                  },
+                  {
+                            "id": "q2",
+                            "prompt": "Alternate angles are…",
+                            "options": [
+                                      "supplementary",
+                                      "equal",
+                                      "complementary",
+                                      "unrelated"
+                            ],
+                            "answer": 1,
+                            "explanation": "Alternate angles between parallel lines are equal."
+                  },
+                  {
+                            "id": "q3",
+                            "prompt": "Two co-interior angles are $75$ and $y$. Find $y$.",
+                            "options": [
+                                      "$75$",
+                                      "$15$",
+                                      "$105$",
+                                      "$285$"
+                            ],
+                            "answer": 2,
+                            "explanation": "They add to 180, so $y = 105$."
+                  },
+                  {
+                            "id": "q4",
+                            "prompt": "Corresponding angles are…",
+                            "options": [
+                                      "sum to 90",
+                                      "sum to 180",
+                                      "always obtuse",
+                                      "equal"
+                            ],
+                            "answer": 3,
+                            "explanation": "Corresponding angles sit in the same position at each crossing and are equal."
+                  },
+                  {
+                            "id": "q5",
+                            "prompt": "With $x = 30$, the two co-interior angles are…",
+                            "options": [
+                                      "$90$ and $90$",
+                                      "$30$ and $60$",
+                                      "$60$ and $120$",
+                                      "$30$ and $150$"
+                            ],
+                            "answer": 0,
+                            "explanation": "$3x = 90$ and $2x + 30 = 90$; they add to $180$, so the pair is consistent."
+                  }
+        ]},
     ],
   },
 ];

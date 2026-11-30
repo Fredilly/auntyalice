@@ -183,17 +183,67 @@ const LESSONS = [
         { wrong: "Dividing by a sum without bracketing", why: "$3V/\\pi h$ is not $3V/\\pi \\times h$.", right: "Bracket the whole denominator." },
       ]},
       { type: "practice", questions: [
-        { id: "q1", prompt: "Make $x$ the subject of $y = 3x + 2$.", options: ["$x = \\frac{y-2}{3}$", "$x = \\frac{y}{3} - 2$", "$x = 3y - 2$", "$x = \\frac{y+2}{3}$"], answer: 0,
-          explanation: "Subtract 2, then divide by 3." },
-        { id: "q2", prompt: "Make $t$ the subject of $v = u + at$.", options: ["$t = \\frac{v-u}{a}$", "$t = v - u - a$", "$t = \\frac{v+u}{a}$", "$t = \\frac{a}{v-u}$"], answer: 0,
-          explanation: "Subtract $u$, then divide by $a$." },
-        { id: "q3", prompt: "Make $r$ the subject of $A = \\pi r^{2}$.", options: ["$r = \\sqrt{\\frac{A}{\\pi}}$", "$r = \\frac{A}{2\\pi}$", "$r = \\frac{A^{2}}{\\pi}$", "$r = \\pi A^{2}$"], answer: 0,
-          explanation: "Divide by $\\pi$, then square root." },
-        { id: "q4", prompt: "From $ax + bx = c$, $x$ equals…", options: ["$\\frac{c}{a+b}$", "$\\frac{c}{ab}$", "$c - a - b$", "$\\frac{a+b}{c}$"], answer: 0,
-          explanation: "Factor out $x$, then divide." },
-        { id: "q5", prompt: "Which operation undoes squaring?", options: ["halving", "square root", "doubling", "cubing"], answer: 1,
-          explanation: "The square root is the inverse of squaring." },
-      ]},
+                  {
+                            "id": "q1",
+                            "prompt": "Make $x$ the subject of $y = 3x + 2$.",
+                            "options": [
+                                      "$x = \\frac{y-2}{3}$",
+                                      "$x = \\frac{y}{3} - 2$",
+                                      "$x = 3y - 2$",
+                                      "$x = \\frac{y+2}{3}$"
+                            ],
+                            "answer": 0,
+                            "explanation": "Subtract 2, then divide by 3."
+                  },
+                  {
+                            "id": "q2",
+                            "prompt": "Make $t$ the subject of $v = u + at$.",
+                            "options": [
+                                      "$t = v - u - a$",
+                                      "$t = \\frac{v-u}{a}$",
+                                      "$t = \\frac{v+u}{a}$",
+                                      "$t = \\frac{a}{v-u}$"
+                            ],
+                            "answer": 1,
+                            "explanation": "Subtract $u$, then divide by $a$."
+                  },
+                  {
+                            "id": "q3",
+                            "prompt": "Make $r$ the subject of $A = \\pi r^{2}$.",
+                            "options": [
+                                      "$r = \\frac{A}{2\\pi}$",
+                                      "$r = \\frac{A^{2}}{\\pi}$",
+                                      "$r = \\sqrt{\\frac{A}{\\pi}}$",
+                                      "$r = \\pi A^{2}$"
+                            ],
+                            "answer": 2,
+                            "explanation": "Divide by $\\pi$, then square root."
+                  },
+                  {
+                            "id": "q4",
+                            "prompt": "From $ax + bx = c$, $x$ equals…",
+                            "options": [
+                                      "$\\frac{c}{ab}$",
+                                      "$c - a - b$",
+                                      "$\\frac{a+b}{c}$",
+                                      "$\\frac{c}{a+b}$"
+                            ],
+                            "answer": 3,
+                            "explanation": "Factor out $x$, then divide."
+                  },
+                  {
+                            "id": "q5",
+                            "prompt": "Which operation undoes squaring?",
+                            "options": [
+                                      "square root",
+                                      "halving",
+                                      "doubling",
+                                      "cubing"
+                            ],
+                            "answer": 0,
+                            "explanation": "The square root is the inverse of squaring."
+                  }
+        ]},
     ],
   },
 ];
