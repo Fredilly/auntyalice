@@ -317,3 +317,9 @@ a.skip:focus {
 }
 /* keep the document from growing if any absolutely positioned element overshoots */
 html, body { overflow-x: clip; max-width: 100%; }
+
+/* subject picker for papers: explicit subject selection, not a mixed exam */
+.subject-picker { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 12px; margin: 0 0 4px; }
+.subject-picker a { flex: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 14px;
+  border-radius: 100px; border: 1px solid #CFD8DC; background: #fff; color: #1F2A2E; text-decoration: none; font-size: 14px; }
+.subject-picker a.active { background: #0F7B6C; border-color: #0F7B6C; color: #fff; }

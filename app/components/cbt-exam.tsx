@@ -22,7 +22,7 @@ export type Question = {
 type Saved = { answers: Record<string, number>; flags: string[]; index: number; done?: boolean; savedAt?: number };
 type TopicRow = { slug: string; lesson: string; total: number; correct: number };
 
-export default function CbtExam({ questions, minutes = 30 }: { questions: Question[]; minutes?: number }) {
+export default function CbtExam({ questions, minutes = 30, subjectName, chooser }: { questions: Question[]; minutes?: number; subjectName?: string; chooser?: React.ReactNode }) {
   const total = questions.length;
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [flags, setFlags] = useState<string[]>([]);
@@ -123,7 +123,8 @@ export default function CbtExam({ questions, minutes = 30 }: { questions: Questi
   if (!running && !done) {
     return (
       <section className="cbt-shell">
-        <h1 className="cbt-title">Mathematics mock examination</h1>
+        {chooser}
+        <h1 className="cbt-title">{subjectName ?? "Mathematics"} mock examination</h1>
         <p className="cbt-note">{total} questions · {minutes} minutes · you may flag questions and return to them. Answers save as you go, so you can stop and come back.</p>
         <p className="cbt-note cbt-soft">Every question comes from a lesson in the Academy, and every answer is explained.</p>
         <button className="cbt-primary" onClick={() => { setRunning(true); persist({ answers: {}, flags: [], index: 0 }); }}>
@@ -227,7 +228,7 @@ export default function CbtExam({ questions, minutes = 30 }: { questions: Questi
       )}
 
       <article className="cbt-question">
-        <p className="cbt-kicker">Question {index + 1} of {total} · {current.lesson}</p>
+        <p className="cbt-kicker">Question {index + 1} of {total}{subjectName ? ` · ${subjectName}` : ""}</p>
         <h1 className="cbt-prompt"><Prose text={current.prompt} /></h1>
         <div className="cbt-options">
           {current.options.map((opt, i) => (

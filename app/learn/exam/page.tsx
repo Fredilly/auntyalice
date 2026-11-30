@@ -1,5 +1,6 @@
 import CbtExam from "../../components/cbt-exam";
 import { listPublishedQuestions } from "../../lib/public-lessons.mjs";
+import { SUBJECTS, subjectName, questionsForSubject } from "../../lib/subjects.mjs";
 
 export const dynamic = "force-dynamic";
 
@@ -14,7 +15,8 @@ export default async function ExamPage({ searchParams }: { searchParams?: Promis
   const limit = Math.min(Number(params?.n) || 20, 40);
   const minutes = Math.min(Number(params?.minutes) || Math.max(10, Math.ceil(limit * 1.5)), 90);
 
-  const all = await listPublishedQuestions();
+  const subject = typeof params?.subject === "string" ? params.subject : "";
+  const all = questionsForSubject(await listPublishedQuestions(), subject);
   // stable spread across topics rather than the first N of one lesson
   const byslug = new Map();
   for (const q of all) {
@@ -31,14 +33,26 @@ export default async function ExamPage({ searchParams }: { searchParams?: Promis
     round++;
   }
 
+  const chooser = (
+    <nav aria-label="Choose a subject" className="subject-picker">
+      <a className={!subject ? "active" : undefined} href="/learn/exam">All subjects</a>
+      {SUBJECTS.map((s) => (
+        <a key={s.id} className={subject === s.id ? "active" : undefined} href={`/learn/exam?subject=${s.id}`}>
+          {s.name}
+        </a>
+      ))}
+    </nav>
+  );
+
   if (picked.length === 0) {
     return (
       <section className="cbt-shell">
+        {chooser}
         <h1 className="cbt-title">No paper available yet</h1>
         <p className="cbt-note">The question bank is empty. Lessons marked as published supply the questions.</p>
       </section>
     );
   }
 
-  return <CbtExam questions={picked} minutes={minutes} />;
+  return <CbtExam questions={picked} minutes={minutes} subjectName={subjectName(subject)} chooser={chooser} />;
 }
