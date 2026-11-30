@@ -122,6 +122,11 @@ jobs:
         env:
           CI_FIXTURE: "1"
         run: node scripts/ci/seed-fixtures.mjs
+      - name: Generate isolated staff session secret
+        run: |
+          secret=$(openssl rand -hex 32)
+          echo "::add-mask::$secret"
+          echo "STAFF_SESSION_SECRET=$secret" >> "$GITHUB_ENV"
       - name: Build
         run: npm run build
       - name: Start server
@@ -140,9 +145,17 @@ jobs:
           BASE: http://localhost:3000
           CHROME_PATH: /usr/bin/google-chrome
         run: node scripts/verify-lessons-mobile.mjs
+      - name: Staff curriculum acceptance
+        env:
+          CI_FIXTURE: "1"
+          BASE: http://localhost:3000
+          CHROME_PATH: /usr/bin/google-chrome
+        run: node scripts/ci/verify-staff.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: mobile-screenshots
-          path: /tmp/mobile-*.png
+          path: |
+            /tmp/mobile-*.png
+            /tmp/staff-*.png
           if-no-files-found: warn

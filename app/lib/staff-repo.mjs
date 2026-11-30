@@ -6,6 +6,19 @@ export async function findStaffBySubject(subject) {
   if (!connectionString) throw new Error("Staff repository not configured");
 
   const database = URL.parse(connectionString);
+  // Local disposable PostgreSQL uses the same parameterized lookup as Neon.
+  // This is a transport choice, not an identity bypass.
+  if (database && ["postgres:", "postgresql:"].includes(database.protocol) &&
+      ["localhost", "127.0.0.1", "[::1]"].includes(database.hostname)) {
+    const { withDatabase } = await import("./db.mjs");
+    return withDatabase(async db => {
+      const { rows } = await db.query("SELECT id, auth_subject, role, active FROM academy.staff WHERE auth_subject = $1", [subject]);
+      if (!rows.length) return null;
+      if (rows.length !== 1) throw new Error("Invalid staff lookup response");
+      const row = rows[0];
+      return { id: row.id, subject: row.auth_subject, role: row.role, active: row.active === true };
+    });
+  }
   if (!database || !["postgres:", "postgresql:"].includes(database.protocol) ||
       !database.hostname.endsWith(".neon.tech")) {
     throw new Error("Staff repository requires a Neon connection string");

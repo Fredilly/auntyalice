@@ -265,3 +265,29 @@ body{font-family:var(--font-interface)}
 .lx-figure{margin:18px 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
 .lx-figure-art svg{width:100%;max-width:420px;height:auto}
 .lx-figure figcaption{font-size:.8rem;color:var(--muted);margin-top:8px;line-height:1.4}
+
+/* WCAG 2.2 SC 2.5.8 — interactive targets need 24x24 CSS px minimum. The header nav links
+   ("Primary", "Secondary", "Academy") measured 18px tall at 360px, on every page. */
+header nav a, header nav button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
+}
+
+/* WCAG 2.2 SC 2.5.8 — interactive targets need 24x24 CSS px minimum. The header nav links
+   ("Primary", "Secondary", "Academy") measured 18px tall at 360px, on every page. */
+header nav a, header nav button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
+}
+
+/* the site nav lives outside <header> on some routes, so scope by the nav element itself */
+nav a, nav button { min-height: 44px; display: inline-flex; align-items: center; }
+/* Sweep finding: the /school-life anchor measured 364px wide inside a container at 8px,
+   overflowing a 360px viewport by 12px. It is a flex child that refuses to shrink. */
+[href="/school-life"] { max-width: 100%; min-width: 0; }
+footer nav, .footer-inner nav { min-width: 0; flex-wrap: wrap; }
+footer a, .footer-inner a { max-width: 100%; overflow-wrap: anywhere; }
