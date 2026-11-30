@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { MathBlock, MathInline, Prose } from "./math";
 import { recordAnswers } from "../lib/progress";
+import { sanitizeSvg } from "../lib/sanitize-svg.mjs";
 import { IconCheck, IconTarget } from "./icons";
 
 export type Block =
@@ -108,7 +109,7 @@ export default function LessonExperience({ slug, blocks, preview = false }: { sl
         if (block.type === "figure") {
           return (
             <figure className="lx-figure" key={i}>
-              <div className="lx-figure-art" dangerouslySetInnerHTML={{ __html: block.svg }} />
+              <div className="lx-figure-art" dangerouslySetInnerHTML={{ __html: sanitizeSvg(block.svg) }} />
               {block.caption ? <figcaption>{block.caption}</figcaption> : null}
             </figure>
           );
