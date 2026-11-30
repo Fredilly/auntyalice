@@ -13,6 +13,7 @@ export interface PracticeQuestion {
 export interface LessonDraft {
   title: string;
   slug: string;
+  subject?: "mathematics" | "english" | "biology" | "chemistry" | "physics" | null;
   examTracks: ExamTrack[];
   videoId: string | null;
   notes: string;
@@ -20,7 +21,7 @@ export interface LessonDraft {
 }
 
 export function extractYouTubeId(value: unknown): string | null;
-export function validateDraft(input: unknown):
+export function validateDraft(input: unknown, options?: { requireComplete?: boolean }):
   | { ok: true; draft: LessonDraft }
   | { ok: false; errors: Record<string, string> };
 
