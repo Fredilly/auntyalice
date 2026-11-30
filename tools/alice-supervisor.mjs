@@ -67,9 +67,15 @@ function changedSince(sha) {
 }
 
 function pass(task) {
+  // A loop that cannot find its worker is not healthy: exiting makes systemd report the
+  // failure instead of the process sitting quiet forever and looking fine.
+  if (!existsSync(LOOP)) {
+    log("FATAL loop script missing — refusing to report healthy");
+    process.exit(3);
+  }
+
   for (const t of tasks()) {
     if (t.state === "accepted") continue;
-    if (!existsSync(LOOP)) { log("loop script missing"); return; }
 
     const sha = headSha();
     // UNRESOLVED means the reviewer never produced a judgment (missing binary, timeout,
@@ -113,11 +119,12 @@ function pass(task) {
 
 if (process.argv.includes("--once")) {
   pass();
+  heartbeat("once");
   process.exit(0);
 }
 
 log("supervisor started");
 for (;;) {
-  try { pass(); } catch (e) { log(`error: ${e.message}`); }
+  try { pass(); heartbeat("loop"); } catch (e) { log(`error: ${e.message}`); }
   await new Promise((r) => setTimeout(r, INTERVAL * 1000));
 }
