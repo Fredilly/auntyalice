@@ -73,6 +73,7 @@ const LESSONS = [
         "Write each point in your own words, in one sentence",
         "Keep to the word limit without losing meaning",
       ]},
+      { type: "section", heading: "The passage", paras: [PASSAGE] },
       { type: "section", heading: "What the examiner wants", paras: [
         "A summary is marked on two things: whether you found the right points, and whether you expressed them briefly in your own words. Copying the passage scores low even when the point is correct.",
         "Each point is one sentence. Do not add opinions, examples or introductions.",
