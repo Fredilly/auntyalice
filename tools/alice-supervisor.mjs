@@ -51,6 +51,12 @@ function ciForSha(sha) {
   }
 }
 
+function heartbeat(extra = "") {
+  writeFileSync(join(QUEUE, "heartbeat.json"), JSON.stringify({
+    at: new Date().toISOString(), pid: process.pid, head: headSha().slice(0, 8), note: extra,
+  }, null, 2));
+}
+
 function tasks() {
   return readdirSync(join(QUEUE, "tasks"))
     .filter((f) => f.endsWith(".json"))
