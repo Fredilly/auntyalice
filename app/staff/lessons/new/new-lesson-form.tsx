@@ -29,6 +29,7 @@ export default function NewLessonForm() {
       title: title.trim(),
       slug,
       summary: "",
+      subject,
       examTracks: ["waec"],
       content: {
         title: title.trim(),

@@ -145,7 +145,16 @@ try {
       const workedBlocks = document.querySelectorAll('.lx-worked').length;
       // figures are isolated data: SVGs inside an <img>; a broken image would still be
       // countable, so require a decoded bitmap and a rendered box larger than nothing
+      // data: SVGs decode asynchronously; measuring immediately reports every diagram as
+      // undecoded. Wait for settle, then require a real bitmap and a real box.
       const figs = [...document.querySelectorAll('img.lx-figure-art, .lx-figure-art img')];
+      await Promise.all(figs.map((img) => new Promise((done) => {
+        if (img.complete && img.naturalWidth > 0) return done();
+        const finish = () => done();
+        img.addEventListener("load", finish, { once: true });
+        img.addEventListener("error", finish, { once: true });
+        setTimeout(finish, 3000);
+      })));
       const figures = figs.filter((img) => img.complete && img.naturalWidth > 0
         && img.getBoundingClientRect().width > 40 && img.getBoundingClientRect().height > 20).length;
       const brokenFigures = figs.length - figures;
