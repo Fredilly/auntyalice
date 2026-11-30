@@ -38,14 +38,14 @@ const LESSONS = [
       ]},
       { type: "practice", questions: [
         { id: "q1", prompt: "What can be inferred about Ada from the passage?", options: [
-          "She expected rain and was cautious.", "She was forgetful.", "It rained in the afternoon.", "She disliked the umbrella."], answer: 0,
+          "She was forgetful.", "It rained in the afternoon.", "She expected rain and was cautious.", "She disliked the umbrella."], answer: 2,
           explanation: "The checking and the umbrella support caution; the other options are not in the passage." },
-        { id: "q2", prompt: "An inference must be supported by…", options: ["the passage", "general knowledge", "the title", "the writer's fame"], answer: 0,
+        { id: "q2", prompt: "An inference must be supported by…", options: ["general knowledge", "the passage", "the title", "the writer's fame"], answer: 1,
           explanation: "Inference is grounded in the text." },
         { id: "q3", prompt: "Which is stated rather than inferred?", options: [
-          "Ada carried an umbrella.", "Ada expected rain.", "Ada was worried.", "Ada is careful."], answer: 0,
+          "Ada expected rain.", "Ada was worried.", "Ada is careful.", "Ada carried an umbrella."], answer: 3,
           explanation: "The umbrella is written; the others are conclusions." },
-        { id: "q4", prompt: "'She checked the sky three times' suggests…", options: ["concern about the weather", "she was late", "she disliked the sun", "nothing at all"], answer: 0,
+        { id: "q4", prompt: "'She checked the sky three times' suggests…", options: ["she was late", "concern about the weather", "she disliked the sun", "nothing at all"], answer: 1,
           explanation: "Repeated checking signals concern." },
         { id: "q5", prompt: "An option that is plausible but unsupported should be…", options: ["chosen", "rejected", "partly credited", "assumed"], answer: 1,
           explanation: "Exam answers require textual support." },
@@ -64,7 +64,7 @@ const LESSONS = [
         "Recognise when a familiar word is used in an unfamiliar sense",
       ]},
       { type: "section", heading: "Context beats memory", paras: [
-        "A word means what it does in its sentence. 'The chairman's remarks were terse' is not an insult: terse means brief, and brevity from a chairman is often a virtue.",
+        "A word means what it does in its sentence. 'Terse' means using few words, and it usually carries a hint of abruptness — a terse reply is short in a way that suggests impatience. It is not simply a compliment for brevity.",
         "Read the sentence before and after. Ask what the word must mean for the sentence to make sense.",
       ]},
       { type: "worked", title: "\"Her objection was dismissed as pedantic.\" What does pedantic mean here?", steps: [
@@ -75,19 +75,19 @@ const LESSONS = [
       { type: "mistakes", items: [
         { wrong: "Choosing a synonym by memory without reading the sentence", why: "Many words shift meaning with context.", right: "Test the word inside the sentence." },
         { wrong: "Picking a word that is related but stronger", why: "'Furious' is not a synonym for 'annoyed'.", right: "Match intensity as well as idea." },
-        { wrong: "Assuming a negative word when the sentence is neutral", why: "'Terse' is neutral-to-positive; 'curt' is the rude version.", right: "Let the sentence set the tone." },
+        { wrong: "Treating 'terse' as praise for brevity", why: "It is short and abrupt; 'concise' is the neutral word.", right: "Let the sentence set the tone before choosing." },
       ]},
       { type: "practice", questions: [
-        { id: "q1", prompt: "\"The chairman's remarks were terse.\" Terse means…", options: ["brief", "rude", "confusing", "lengthy"], answer: 0,
-          explanation: "Terse means brief, often to the point; the sentence carries no rudeness." },
-        { id: "q2", prompt: "\"Pedantic\" describes an objection dismissed as…", options: ["overly concerned with small details", "insulting", "well researched", "irrelevant"], answer: 0,
+        { id: "q1", prompt: "\"The chairman's remarks were terse.\" Terse means…", options: ["rude", "confusing", "brief", "lengthy"], answer: 2,
+          explanation: "Terse means using very few words, with a suggestion of abruptness — short and slightly impatient, not merely concise." },
+        { id: "q2", prompt: "\"Pedantic\" describes an objection dismissed as…", options: ["insulting", "well researched", "overly concerned with small details", "irrelevant"], answer: 2,
           explanation: "Pedantry is excessive attention to detail and rules." },
-        { id: "q3", prompt: "The best clue to an unfamiliar word is…", options: ["its sentence", "its length", "its first letter", "the writer"], answer: 0,
+        { id: "q3", prompt: "The best clue to an unfamiliar word is…", options: ["its length", "its first letter", "the writer", "its sentence"], answer: 3,
           explanation: "Context supplies the meaning." },
-        { id: "q4", prompt: "A synonym must match…", options: ["meaning and intensity", "the first letter", "the same number of syllables", "nothing"], answer: 0,
+        { id: "q4", prompt: "A synonym must match…", options: ["the first letter", "meaning and intensity", "the same number of syllables", "nothing"], answer: 1,
           explanation: "Related but stronger words are wrong answers." },
         { id: "q5", prompt: "If a familiar word seems odd in a sentence, the safe assumption is…", options: [
-          "it is used in another sense", "the writer made a mistake", "it is a typo", "ignore it"], answer: 0,
+          "the writer made a mistake", "it is a typo", "ignore it", "it is used in another sense"], answer: 3,
           explanation: "Words shift sense; read for the sense the sentence requires." },
       ]},
     ],
@@ -102,6 +102,27 @@ if (process.env.SEED_TARGET !== "development") {
 const line = readFileSync(process.env.HOME + "/.config/auntyalice/dev.env", "utf8")
   .split("\n").find((x) => x.startsWith("DATABASE_URL="));
 const url = process.env.DATABASE_URL || line.slice("DATABASE_URL=".length).trim().replace(/^["']|["']$/g, "");
+
+// SEED_TARGET is a label; this proves the write lands on the development branch. A
+// mis-exported DATABASE_URL once pointed a "development" seed at whatever was in the shell.
+const host = new URL(url).hostname;
+if (!/neon\.tech$/.test(host) && !/^localhost$|^127\.0\.0\.1$/.test(host)) {
+  console.error(`REFUSING: ${host} is not a recognised development database`);
+  process.exit(1);
+}
+const branch = (await (async () => {
+  const probe = new pg.Client({ connectionString: url, ssl: { rejectUnauthorized: true } });
+  await probe.connect();
+  const row = (await probe.query("select current_database() as db, inet_server_addr()::text as addr")).rows[0];
+  const staff = (await probe.query("select count(*)::int n from academy.staff where auth_subject like 'dev:%'")).rows[0].n;
+  await probe.end();
+  return { ...row, devStaff: staff };
+})());
+if (!branch.devStaff) {
+  console.error("REFUSING: no development staff identities — this is not the development database");
+  process.exit(1);
+}
+console.log("target:", branch.db, "dev staff:", branch.devStaff);
 
 const c = new pg.Client({ connectionString: url, ssl: { rejectUnauthorized: true } });
 await c.connect();
