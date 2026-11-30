@@ -30,7 +30,7 @@ const LESSONS = [
       { type: "section", heading: "The passage", paras: [PASSAGE] },
       { type: "worked", title: "Finding the main idea in the Kagara passage", steps: [
         { text: "Ask what the passage is about." },
-        { text: "Ask what the writer claims about it — the last sentence usually states it." },
+        { text: "Ask what the writer claims about it — in this passage, the last sentence states it." },
         { text: "Choose the option that covers the whole passage, not one sentence of it." },
       ], answer: "The main idea is that collective action, not the late rains or outside help, restored the farms." },
       { type: "mistakes", items: [
@@ -48,11 +48,11 @@ const LESSONS = [
         { id: "q2", prompt: "The topic of the passage is…", options: [
           "the farmers of Kagara", "the need for foreign aid", "irrigation methods", "seed sharing"], answer: 0,
           explanation: "The topic is what the passage is about; the others are details or inferences beyond the text." },
-        { id: "q3", prompt: "Which statement is true but NOT the main idea?", options: [
+        { id: "q3", prompt: "Which statement is a specific example of carrying out the farmers’ collective effort?", options: [
           "Collective action restored the farms.",
           "They carried water in jerricans.",
-          "The rains failed for three years.",
-          "The plots were green the next season."], answer: 1,
+          "The rains arrived before the farmers acted.",
+          "The farmers waited for outside assistance."], answer: 1,
           explanation: "Carrying water is a supporting example." },
         { id: "q4", prompt: "A main-idea option must be supported by…", options: [
           "one vivid sentence", "the passage as a whole", "the title", "general knowledge"], answer: 1,
@@ -77,6 +77,7 @@ const LESSONS = [
         "A summary is marked on two things: whether you found the right points, and whether you expressed them briefly in your own words. Copying the passage scores low even when the point is correct.",
         "Each point is one sentence. Do not add opinions, examples or introductions.",
       ]},
+      { type: "section", heading: "The passage", paras: [PASSAGE] },
       { type: "worked", title: "Summarising the Kagara passage in one sentence", steps: [
         { text: "Underline the points the question asks for — here, what the farmers did." },
         { text: "Restate them in your own words, joining related actions." },
