@@ -93,7 +93,11 @@ ws.addEventListener("message", (event) => {
   if (m.id && pending.has(m.id)) { const p = pending.get(m.id); pending.delete(m.id); m.error ? p.reject(new Error(m.error.message)) : p.resolve(m.result); }
 });
 const send = (method, params = {}) => new Promise((resolve, reject) => { const i = id++; pending.set(i, { resolve, reject }); ws.send(JSON.stringify({ id: i, method, params })); });
-const js = async (expr) => (await send("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true })).result.value;
+const js = async (expr) => {
+  const evaluation = await send("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true });
+  if (evaluation.exceptionDetails) throw new Error(evaluation.exceptionDetails.exception?.description || evaluation.exceptionDetails.text || "Browser evaluation failed");
+  return evaluation.result.value;
+};
 
 let failures = 0;
 const check = (label, ok, detail = "") => {
@@ -132,7 +136,7 @@ try {
     }
     await sleep(400);
 
-    const report = await js(`(() => {
+    const report = await js(`(async () => {
       const text = document.body.innerText;
       const html = document.querySelector('main')?.innerHTML ?? '';
       const counts = {};
@@ -149,7 +153,7 @@ try {
       // undecoded. Wait for settle, then require a real bitmap and a real box.
       const figs = [...document.querySelectorAll('img.lx-figure-art, .lx-figure-art img')];
       await Promise.all(figs.map((img) => new Promise((done) => {
-        if (img.complete && img.naturalWidth > 0) return done();
+        if (img.complete) return done();
         const finish = () => done();
         img.addEventListener("load", finish, { once: true });
         img.addEventListener("error", finish, { once: true });
