@@ -27,7 +27,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ subjec
     <main id="main" className="shell">
       <p className="eyebrow">Alice Academy</p>
       <h1>{subjectName(subject)}</h1>
-      <p className="muted">{mine.length} lesson{mine.length === 1 ? "" : "s"} · <Link className="text-link" href={`/learn/exam?subject=${subject}`}>Sit a {subjectName(subject)} paper</Link></p>
+      <p className="muted">{mine.length} lesson{mine.length === 1 ? "" : "s"} · <Link className="text-link" href={`/learn/exam?subject=${subject}`}>Sit {subject === "english" ? "an" : "a"} {subjectName(subject)} paper</Link></p>
 
       <ul style={{ listStyle: "none", padding: 0, display: "grid", gap: 10, marginTop: 18 }}>
         {mine.map((l) => (
