@@ -143,7 +143,12 @@ try {
       const objectives = document.querySelectorAll('.lx-objectives li').length;
       const reveals = document.querySelectorAll('.lx-reveal').length;
       const workedBlocks = document.querySelectorAll('.lx-worked').length;
-      const figures = document.querySelectorAll('.lx-figure-art svg').length;
+      // figures are isolated data: SVGs inside an <img>; a broken image would still be
+      // countable, so require a decoded bitmap and a rendered box larger than nothing
+      const figs = [...document.querySelectorAll('img.lx-figure-art, .lx-figure-art img')];
+      const figures = figs.filter((img) => img.complete && img.naturalWidth > 0
+        && img.getBoundingClientRect().width > 40 && img.getBoundingClientRect().height > 20).length;
+      const brokenFigures = figs.length - figures;
       const matches = [...text.matchAll(/\\\\([a-zA-Z]{2,})/g)];
       const rawTexMatches = matches.map((m) => m[1]);
       // the surrounding words identify which block leaked, not just which command
@@ -156,7 +161,7 @@ try {
           widest = { sel: el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : ''), w: Math.round(r.width) };
         }
       }
-      return { counts, figures, workedBlocks, widest, rawTex: rawTexMatches.length > 0, rawTexSample: rawTexMatches.slice(0, 3).join(","), rawTexContext, docWidth, viewWidth, mistakes, objectives, reveals, h1: document.querySelector('h1')?.textContent?.trim() ?? '' };
+      return { counts, figures, brokenFigures, workedBlocks, widest, rawTex: rawTexMatches.length > 0, rawTexSample: rawTexMatches.slice(0, 3).join(","), rawTexContext, docWidth, viewWidth, mistakes, objectives, reveals, h1: document.querySelector('h1')?.textContent?.trim() ?? '' };
     })()`);
 
     check(`${lesson.slug}: renders`, report.h1.length > 0, report.h1);
@@ -176,7 +181,8 @@ try {
       console.log(`NOTE ${lesson.slug}: no worked example on this lesson`);
     }
     if (lesson.minFigures) {
-      check(`${lesson.slug}: diagram present`, report.figures >= lesson.minFigures, `${report.figures} figure(s)`);
+      check(`${lesson.slug}: diagram present`, report.figures >= lesson.minFigures, `${report.figures} decoded figure(s)`);
+      if (report.brokenFigures) check(`${lesson.slug}: diagrams decode`, false, `${report.brokenFigures} undecoded`);
     }
     check(`${lesson.slug}: no horizontal overflow`, report.docWidth <= report.viewWidth + 1,
       `${report.docWidth}px vs ${report.viewWidth}px · widest ${report.widest.sel} ${report.widest.w}px`);
