@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Prose } from "./math";
+import { InlineProse } from "./math";
 import { scorePaper, clockState } from "../lib/cbt-score.mjs";
 import { paperKey, sanitizeSaved } from "../lib/cbt-paper.mjs";
 
@@ -177,12 +177,12 @@ export default function CbtExam({ questions, minutes = 30, subjectName, chooser 
             const right = attempted && chosen === q.answer;
             return (
               <li key={q.id} className={!attempted ? "cbt-q skipped" : right ? "cbt-q right" : "cbt-q wrong"}>
-                <p className="cbt-q-prompt"><Prose text={q.prompt} /></p>
+                <p className="cbt-q-prompt"><InlineProse text={q.prompt} /></p>
                 <p className="cbt-q-line">
-                  {attempted ? <>Your answer: <strong>{q.options[chosen]}</strong></> : <em>Not attempted</em>}
-                  {!right && <> · Correct: <strong>{q.options[q.answer]}</strong></>}
+                  {attempted ? <>Your answer: <strong><InlineProse text={q.options[chosen]} /></strong></> : <em>Not attempted</em>}
+                  {!right && <> · Correct: <strong><InlineProse text={q.options[q.answer]} /></strong></>}
                 </p>
-                {q.explanation && <p className="cbt-q-why"><Prose text={q.explanation} /></p>}
+                {q.explanation && <p className="cbt-q-why"><InlineProse text={q.explanation} /></p>}
                 {!right && <a className="cbt-topic-link" href={`/learn/lesson/${q.slug}`}>Open the lesson →</a>}
               </li>
             );
@@ -233,7 +233,7 @@ export default function CbtExam({ questions, minutes = 30, subjectName, chooser 
 
       <article className="cbt-question">
         <p className="cbt-kicker">Question {index + 1} of {total}{subjectName ? ` · ${subjectName}` : ""}</p>
-        <h1 className="cbt-prompt"><Prose text={current.prompt} /></h1>
+        <h1 className="cbt-prompt"><InlineProse text={current.prompt} /></h1>
         <div className="cbt-options">
           {current.options.map((opt, i) => (
             <button
@@ -243,7 +243,7 @@ export default function CbtExam({ questions, minutes = 30, subjectName, chooser 
               aria-pressed={answers[current.id] === i}
             >
               <span className="cbt-letter">{"ABCD"[i]}</span>
-              <span><Prose text={opt} /></span>
+              <span><InlineProse text={opt} /></span>
             </button>
           ))}
         </div>
