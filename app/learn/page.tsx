@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import LearningDashboard from "../components/learning-dashboard";
 import { listPublishedLessons } from "../lib/public-lessons.mjs";
 
@@ -20,6 +21,7 @@ export default async function Academy() {
           Free lessons and practice for Nigerian examinations. No account, no payment — progress is stored on
           this device only.
         </p>
+        <Link className="text-link" href="/learn/search">Search all lessons</Link>
       </header>
       <LearningDashboard lessons={lessons} />
     </main>
