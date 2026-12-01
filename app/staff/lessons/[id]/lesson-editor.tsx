@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
-import { examTracks, workspaceUnavailable, type LessonDraft, type PracticeQuestion } from "../../../lib/staff-workspace.mjs";
+import { examTracks, workspaceUnavailable, type LessonBlock, type LessonDraft, type PracticeQuestion } from "../../../lib/staff-workspace.mjs";
+import BlocksEditor, { blockProblems } from "./blocks-editor";
 import VideoPreview from "./video-preview";
 
 const examLabels = {
@@ -86,6 +87,7 @@ export default function LessonEditor({
   editable: boolean;
 }) {
   const [questions, setQuestions] = useState(initialDraft.questions);
+  const [blocks, setBlocks] = useState<LessonBlock[]>(initialDraft.blocks ?? []);
   const [videoUrl, setVideoUrl] = useState(initialDraft.videoId
     ? `https://www.youtube.com/watch?v=${initialDraft.videoId}` : "");
   const [revision, setRevision] = useState(revisionId);
@@ -112,6 +114,20 @@ export default function LessonEditor({
 
     const submitter = (event.nativeEvent as SubmitEvent).submitter;
     const action = submitter?.getAttribute("value") === "submit" ? "submit" : "save";
+
+    // an incomplete block can be saved as a draft, never submitted for review
+    if (action === "submit") {
+      const problems: Record<string, string> = {};
+      blocks.forEach((block, index) => {
+        const found = blockProblems(block);
+        if (found.length) problems[`blocks.${index}`] = found.join(" ");
+      });
+      if (Object.keys(problems).length) {
+        showErrors(problems);
+        setPending(undefined);
+        return;
+      }
+    }
     const form = new FormData(event.currentTarget);
     setPending(action);
     setErrors({});
@@ -132,7 +148,7 @@ export default function LessonEditor({
             subject: initialDraft.subject ?? undefined,
             notes: form.get("notes"),
             questions,
-            blocks: initialDraft.blocks ?? [],
+            blocks,
           },
         }),
       });
@@ -212,6 +228,7 @@ export default function LessonEditor({
             <small id="staff-notes-help">Use plain text with headings, lists and blank lines.</small>
           </label>
         </section>
+        <BlocksEditor blocks={blocks} setBlocks={setBlocks} editable={canEdit} />
         <details className="staff-panel" ref={disclosure}>
           <summary>Practice questions ({questions.length})</summary>
           <div className="staff-fields staff-practice">
