@@ -100,9 +100,40 @@ export function validateDraft(input, { requireComplete = true } = {}) {
     }
   }
 
+  // structured lesson body: objectives, sections, figures, worked examples, mistakes
+  const blocks = [];
+  if (input?.blocks != null) {
+    if (!Array.isArray(input.blocks)) {
+      field("blocks", "Lesson content must be a list of blocks.");
+    } else {
+      const allowed = new Set(["objectives", "section", "figure", "worked", "mistakes", "practice"]);
+      for (const [index, block] of input.blocks.entries()) {
+        if (!allowed.has(block?.type)) { field(`blocks.${index}`, "Unknown block type."); continue; }
+        if (block.type === "figure" && !cleanText(block.svg)) { field(`blocks.${index}.svg`, "Add a diagram."); continue; }
+        const nonempty = value => typeof value === "string" && Boolean(value.trim());
+        const list = (value, check) => Array.isArray(value) && value.length > 0 && value.every(check);
+        const record = value => value !== null && typeof value === "object" && !Array.isArray(value);
+        const optionalText = value => value === undefined || typeof value === "string";
+        const checks = {
+          objectives: () => list(block.items, nonempty),
+          section: () => nonempty(block.heading) && list(block.paras, nonempty) && optionalText(block.math) && optionalText(block.note),
+          figure: () => nonempty(block.caption),
+          worked: () => nonempty(block.title) && nonempty(block.answer) && list(block.steps, step => record(step) && nonempty(step.text) && optionalText(step.math)),
+          mistakes: () => list(block.items, item => record(item) && nonempty(item.wrong) && nonempty(item.why) && nonempty(item.right)),
+          practice: () => list(block.questions, question => record(question) && nonempty(question.id) && nonempty(question.prompt) && nonempty(question.explanation) && list(question.options, nonempty) && question.options.length >= 2 && new Set(question.options.map(cleanText)).size === question.options.length && Number.isInteger(question.answer) && question.answer >= 0 && question.answer < question.options.length),
+        };
+        if (!checks[block.type]()) {
+          field(`blocks.${index}`, "Complete all required content fields with valid values.");
+          continue;
+        }
+        blocks.push(block);
+      }
+    }
+  }
+
   return Object.keys(errors).length
     ? { ok: false, errors }
-    : { ok: true, draft: { title, slug, subject, examTracks: tracks, videoId, notes, questions } };
+    : { ok: true, draft: { title, slug, subject, examTracks: tracks, videoId, notes, questions, blocks } };
 }
 
 export function validateSyllabusMappings(input, tracks) {

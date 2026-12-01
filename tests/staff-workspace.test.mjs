@@ -51,9 +51,9 @@ test("rejects non-YouTube hosts, redirect parameters and malformed IDs", () => {
 test("normalizes a valid draft and allows a lesson without a video", () => {
   const draft = { ...validDraft, title: "  Sample lesson  " };
   const { videoUrl, ...fields } = validDraft;
-  assert.deepEqual(validateDraft(draft), { ok: true, draft: { ...fields, videoId: id, subject: null } });
+  assert.deepEqual(validateDraft(draft), { ok: true, draft: { ...fields, videoId: id, subject: null, blocks: [] } });
   assert.deepEqual(validateDraft({ ...draft, videoUrl: "" }), {
-    ok: true, draft: { ...fields, videoId: null, subject: null },
+    ok: true, draft: { ...fields, videoId: null, subject: null, blocks: [] },
   });
 });
 
@@ -114,4 +114,36 @@ test("youtubeUrl is accepted as an alias for videoUrl", () => {
   assert.equal(a.ok, true); assert.equal(b.ok, true);
   assert.equal(b.draft.videoId, "dQw4w9WgXcQ");
   assert.equal(b.draft.videoId, a.draft.videoId);
+});
+
+test("rejects malformed nested structured content on save and submission", () => {
+  const invalid = [
+    { type: "objectives", items: [42] },
+    { type: "section", heading: "Heading", paras: [null] },
+    { type: "figure", svg: "<svg/>", caption: "" },
+    { type: "worked", title: "Example", steps: [null], answer: "2" },
+    { type: "mistakes", items: [{ wrong: "x", why: "", right: "y" }] },
+    { type: "practice", questions: [{ ...validDraft.questions[0], answer: 9 }] },
+  ];
+  for (const requireComplete of [false, true]) {
+    for (const block of invalid) {
+      const result = validateDraft({ ...validDraft, blocks: [block] }, { requireComplete });
+      assert.equal(result.ok, false, block.type);
+      assert.ok(result.errors["blocks.0"], block.type);
+    }
+  }
+});
+
+test("preserves complete structured content", () => {
+  const blocks = [
+    { type: "objectives", items: ["Explain addition"] },
+    { type: "section", heading: "Addition", paras: ["Combine two numbers."] },
+    { type: "figure", svg: "<svg/>", caption: "Diagram" },
+    { type: "worked", title: "Example", steps: [{ text: "Add", math: "1+1" }], answer: "2" },
+    { type: "mistakes", items: [{ wrong: "1", why: "Missing a term", right: "2" }] },
+    { type: "practice", questions: validDraft.questions },
+  ];
+  const result = validateDraft({ ...validDraft, blocks });
+  assert.equal(result.ok, true);
+  assert.deepEqual(result.draft.blocks, blocks);
 });
