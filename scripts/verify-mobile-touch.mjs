@@ -6,6 +6,7 @@ import { previewLessons } from "../app/lib/preview-library.mjs";
 const { webkit, chromium } = await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href);
 const base = process.env.BASE || "http://localhost:3000";
 const viewport = { width: 320, height: 568 };
+const screenshotDir = process.env.MOBILE_SCREENSHOT_DIR || "/tmp";
 
 async function tap(locator) {
   await locator.waitFor({ state: "visible" });
@@ -47,7 +48,7 @@ for (const [name,engine] of selected) {
           assert.match(await lab.locator('[role="status"]').innerText(),/Correct/);
         }
         assert.match(await lab.locator("small").innerText(),/5 of 5/);
-        await page.screenshot({path:"/tmp/mobile-"+name+"-indices-touch.png"});
+        await page.screenshot({path:screenshotDir+"/mobile-"+name+"-indices-touch.png"});
       }
       if (lesson.slug==="biology-cell-structure") {
         await page.locator('.cell-explorer[data-interactive-ready="true"]').waitFor();
@@ -70,7 +71,7 @@ for (const [name,engine] of selected) {
         assert.match(await cell.locator(".cell-progress").innerText(),/8 of 8/);
         await tap(cell.getByRole("group",{name:"Quick check answers"}).getByRole("button",{name:"Ribosomes",exact:true}));
         assert.match(await cell.locator(".cell-check [role=status]").innerText(),/Correct/);
-        await page.screenshot({path:"/tmp/mobile-"+name+"-cell-touch.png"});
+        await page.screenshot({path:screenshotDir+"/mobile-"+name+"-cell-touch.png"});
       }
       const practice = page.locator(".lx-practice");
       const count = Number((await practice.locator(".lx-count").innerText()).split("/")[1]);
@@ -119,7 +120,7 @@ for (const [name,engine] of selected) {
     await open(page,"/learn/exam?subject=biology");
     assert.match(await page.locator(".cbt-shell").innerText(),/5 questions · 5 minutes/i);
     assert.match(await page.locator(".preview-notice").innerText(),/awaiting independent academic review/i);
-    await page.screenshot({path:"/tmp/mobile-"+name+"-mock.png"});
+    await page.screenshot({path:screenshotDir+"/mobile-"+name+"-mock.png"});
     await open(page,"/learn/mock");
     await tap(page.getByRole("button",{name:"Start the mock"}));
     await tap(page.locator(".mock-option").first());
