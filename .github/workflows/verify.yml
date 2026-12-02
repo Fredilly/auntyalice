@@ -89,7 +89,7 @@ jobs:
   mobile-gate:
     # Renders a real lesson at 360px in Chromium. A page returning 200 proves nothing;
     # this asserts MathML, objectives, mistakes, revealed steps and no overflow.
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     services:
       postgres:
