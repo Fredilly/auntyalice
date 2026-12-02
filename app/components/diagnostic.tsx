@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { Prose } from "./math";
+import { InlineProse, Prose } from "./math";
 import { useMemo, useState } from "react";
 import type { MockQuestion } from "../lib/public-lessons.mjs";
 
@@ -84,7 +84,7 @@ export default function Diagnostic({ questions, preview = false }: { questions: 
                 <label key={oi} className={answers[q.id] === oi ? "mock-option chosen" : "mock-option"}>
                   <input type="radio" name={q.id} checked={answers[q.id] === oi}
                     onChange={() => setAnswers((prev) => ({ ...prev, [q.id]: oi }))} />
-                  <Prose text={option} />
+                  <InlineProse text={option} />
                 </label>
               ))}
             </div>
