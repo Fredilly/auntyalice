@@ -51,9 +51,9 @@ test("rejects non-YouTube hosts, redirect parameters and malformed IDs", () => {
 test("normalizes a valid draft and allows a lesson without a video", () => {
   const draft = { ...validDraft, title: "  Sample lesson  " };
   const { videoUrl, ...fields } = validDraft;
-  assert.deepEqual(validateDraft(draft), { ok: true, draft: { ...fields, videoId: id, subject: null } });
+  assert.deepEqual(validateDraft(draft), { ok: true, draft: { ...fields, videoId: id, subject: null, blocks: [] } });
   assert.deepEqual(validateDraft({ ...draft, videoUrl: "" }), {
-    ok: true, draft: { ...fields, videoId: null, subject: null },
+    ok: true, draft: { ...fields, videoId: null, subject: null, blocks: [] },
   });
 });
 

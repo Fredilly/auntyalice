@@ -291,3 +291,8 @@ nav a, nav button { min-height: 44px; display: inline-flex; align-items: center;
 [href="/school-life"] { max-width: 100%; min-width: 0; }
 footer nav, .footer-inner nav { min-width: 0; flex-wrap: wrap; }
 footer a, .footer-inner a { max-width: 100%; overflow-wrap: anywhere; }
+
+/* Contact channels */
+.contact-list { list-style: none; padding: 0; display: grid; gap: 12px; max-width: 520px; }
+.contact-list li { display: grid; gap: 4px; }
+.contact-list .muted { font-size: 14px; }

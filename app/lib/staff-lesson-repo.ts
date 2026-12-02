@@ -8,7 +8,7 @@ import {
   getLesson, getPublishedRevision, insertDraft, LessonWriteError, listLessonsForStaff,
   listReviewQueue, requireActiveTeacher, transitionLesson, withTransaction,
 } from "./lesson-storage.mjs";
-import { workspaceUnavailable, type ExamTrack, type LessonDraft, type SyllabusMapping } from "./staff-workspace.mjs";
+import { workspaceUnavailable, type ExamTrack, type LessonBlock, type LessonDraft, type SyllabusMapping } from "./staff-workspace.mjs";
 
 export { getLesson, listLessonsForStaff, renameLesson, saveDraft, transitionLesson } from "./lesson-storage.mjs";
 
@@ -41,7 +41,7 @@ export interface ReviewQueueLesson extends LessonSummary {
 export interface PublishedLesson extends LessonDraft {
   state: "published";
   version: number;
-  blocks?: unknown[];
+  blocks?: LessonBlock[];
 }
 
 export interface PublicLessonRepository {
@@ -117,7 +117,7 @@ function toDraft(content: Partial<Omit<LessonDraft, "slug" | "notes">> & { notes
     questions: content.questions ?? [],
     // V2 structured lessons travel as blocks; older revisions simply have none.
     ...(Array.isArray((content as { blocks?: unknown }).blocks)
-      ? { blocks: (content as { blocks: unknown[] }).blocks }
+      ? { blocks: (content as { blocks: LessonBlock[] }).blocks }
       : {}),
   };
 }

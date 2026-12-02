@@ -10,6 +10,23 @@ export interface PracticeQuestion {
   explanation: string;
 }
 
+/** Structured lesson body. Keys differ per block type; the renderer owns the detail. */
+export type LessonBlockType = "objectives" | "section" | "figure" | "worked" | "mistakes" | "practice";
+export interface LessonBlock {
+  type: LessonBlockType;
+  heading?: string;
+  title?: string;
+  items?: unknown[];
+  paras?: string[];
+  math?: string;
+  note?: string;
+  svg?: string;
+  caption?: string;
+  steps?: unknown[];
+  answer?: string;
+  questions?: PracticeQuestion[];
+}
+
 export interface LessonDraft {
   title: string;
   slug: string;
@@ -18,6 +35,7 @@ export interface LessonDraft {
   videoId: string | null;
   notes: string;
   questions: PracticeQuestion[];
+  blocks?: LessonBlock[];
 }
 
 export function extractYouTubeId(value: unknown): string | null;
