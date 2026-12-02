@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
 import CellExplorer from "./cell-explorer";
-import IndicesExplorer from "./indices-explorer";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { MathBlock, MathInline, InlineProse, Prose } from "./math";
 import { recordAnswers } from "../lib/progress";
@@ -13,7 +12,7 @@ export type Block =
   | { type: "section"; heading: string; paras?: string[]; math?: string; note?: string }
   | { type: "worked"; title: string; steps: { text?: string; math?: string }[]; answer?: string }
   | { type: "mistakes"; items: { wrong: string; why: string; right: string }[] }
-  | { type: "demo"; kind: "cell-parts" | "indices"; caption?: string }
+  | { type: "demo"; kind: "cell-parts"; caption?: string }
   | { type: "figure"; svg: string; caption?: string }
   | { type: "practice"; questions: { id: string; prompt: string; options: string[]; answer: number; explanation: string }[] };
 
@@ -23,8 +22,6 @@ export default function LessonExperience({ slug, blocks, preview = false }: { sl
     [blocks],
   );
 
-  const [interactive, setInteractive] = useState(false);
-  useEffect(() => setInteractive(true), []);
   const [index, setIndex] = useState(0);
   const [chosen, setChosen] = useState<number | null>(null);
   const [results, setResults] = useState<{ id: string; correct: boolean }[]>([]);
@@ -95,7 +92,6 @@ export default function LessonExperience({ slug, blocks, preview = false }: { sl
               {block.paras?.map((p) => <Prose key={p} text={p} />)}
               {block.math ? <MathBlock tex={block.math} /> : null}
               {block.note ? <Prose className="lx-note" text={block.note} /> : null}
-              {slug === "laws-of-indices" && block.heading === "The five laws" && !blocks.some(b => b.type === "demo" && b.kind === "indices") && <IndicesExplorer />}
             </section>
           );
         }
@@ -124,8 +120,6 @@ export default function LessonExperience({ slug, blocks, preview = false }: { sl
             </section>
           );
         }
-
-        if (block.type === "demo" && block.kind === "indices") return <IndicesExplorer key={i} />;
 
         if (block.type === "demo" && block.kind === "cell-parts") {
           return <CellExplorer key={i} />;
@@ -166,7 +160,7 @@ export default function LessonExperience({ slug, blocks, preview = false }: { sl
       })}
 
       {practice && (
-        <section className="lx-practice" data-interactive-ready={interactive ? "true" : "false"} aria-labelledby="practice-heading">
+        <section className="lx-practice" aria-labelledby="practice-heading">
           <div className="lx-practice-head">
             <h2 id="practice-heading">Practise</h2>
             <span className="lx-count">
@@ -174,11 +168,7 @@ export default function LessonExperience({ slug, blocks, preview = false }: { sl
             </span>
           </div>
 
-          {!interactive ? (
-            <div className="quiz-fallback"><p>While interactive practice loads, you can check your understanding using the expandable answers below. These checks do not record scores.</p>
-              {practice.questions.map((question, number) => <article key={question.id}><Prose text={`${number + 1}. ${question.prompt}`} /><ol type="A">{question.options.map((option, i) => <li key={i}><InlineProse text={option} /></li>)}</ol><details><summary>Show answer and explanation</summary><p><InlineProse text={question.options[question.answer]} /></p><Prose text={question.explanation} /></details></article>)}
-            </div>
-          ) : q ? (
+          {q ? (
             <>
               <div ref={promptRef} tabIndex={-1} className="quiz-focus"><Prose className="lx-prompt" text={q.prompt} /></div>
               <div className="lx-options">
