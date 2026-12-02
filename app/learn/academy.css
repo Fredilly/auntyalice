@@ -349,3 +349,20 @@ html, body { overflow-x: clip; max-width: 100%; }
   .cbt-foot button{min-height:44px}
   .cbt-option,.mock-option{padding:10px 12px;min-height:48px}
 }
+
+/* Native tap targets: keep scrolling and pinch zoom available. */
+.av-content button,.av-content label,.av-nav a{touch-action:manipulation}
+.av-content button{-webkit-appearance:none;appearance:none}
+.cell-tabs button,.cell-parts button{min-height:44px;position:relative}
+.cell-tabs button>span,.cell-parts button>span{pointer-events:none}
+.cell-explorer .cell-controls{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.cell-explorer .cell-progress{margin:0}
+.cell-detail{scroll-margin-block:16px 120px}
+@media(max-width:767px){
+  html,body{overflow-x:hidden}
+  .cell-explorer .cell-tabs{margin-bottom:12px}
+  .cell-explorer .cell-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .cell-explorer .cell-parts button{min-width:0;border-radius:14px;line-height:1.2;padding:8px;font-size:.8rem;text-align:left;justify-content:flex-start}
+  .cell-explorer .cell-parts button:last-child:nth-child(odd){grid-column:1/-1}
+  .cell-explorer .cell-check .cell-parts{grid-template-columns:1fr}
+}
