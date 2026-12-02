@@ -1,91 +1,28 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import EnquiryForm from "./enquiry-form";
+import { IconChevron } from "../components/icons";
 
 export const metadata: Metadata = {
   title: "Admissions",
-  description:
-    "Admissions at Aunty Alice Schools, Mararaba, Nasarawa State — primary and secondary. Start an enquiry and we will reply with verified requirements, fees and a visit time.",
+  description: "Explore primary and secondary admissions at Aunty Alice Schools in Mararaba, Nasarawa State. Prepare an enquiry about requirements, fees or a school visit.",
 };
-
-// Set NEXT_PUBLIC_ADMISSIONS_WHATSAPP once the school confirms its number.
-// With no number the form offers a copyable message instead of inventing one.
-const whatsapp = process.env.NEXT_PUBLIC_ADMISSIONS_WHATSAPP;
-
-const steps = [
-  { n: "01", title: "Tell us about your child", body: "Level, age and what you would like to know. It takes a minute." },
-  { n: "02", title: "We answer with facts", body: "Verified requirements, the current fee schedule and available places." },
-  { n: "03", title: "Visit the school", body: "See the classrooms, meet a teacher and ask the awkward questions." },
-  { n: "04", title: "Complete the application", body: "We confirm the documents needed before you come, so nothing is missed twice." },
+const whatsapp=process.env.NEXT_PUBLIC_ADMISSIONS_WHATSAPP;
+const questions=[
+  ["What are the admission requirements?","Ask the school which documents and entry requirements apply to the class you are considering."],
+  ["How much are the school fees?","The current fee schedule has not yet been confirmed for this website. Select School fees in your enquiry."],
+  ["Can I visit the school?","Select Arrange a school visit to ask the school about suitable times."],
+  ["Which class should my child join?","Select your preferred school level, or Not sure yet. The school can advise you about available classes."],
 ];
-
-export default function Admissions() {
-  return (
-    <main id="main" className="shell">
-      <section className="page-intro">
-        <p className="eyebrow">JOIN OUR COMMUNITY</p>
-        <h1>Admissions</h1>
-        <p>
-          Two schools in Mararaba, Nasarawa State. Start an enquiry and we will reply with the
-          verified requirements, the current fee schedule and a time to visit.
-        </p>
-      </section>
-
-      <section className="section">
-        <div className="admissions-grid">
-          <div>
-            <h2 className="display">Start an enquiry.</h2>
-            <EnquiryForm whatsapp={whatsapp} />
-          </div>
-
-          <aside className="admissions-aside">
-            <div className="tile">
-              <p className="eyebrow">CHOOSING A SCHOOL</p>
-              <h2>Primary</h2>
-              <p>Early years through primary, with a focus on reading, number sense and confidence in speaking.</p>
-              <Link prefetch={false} className="text-link" href="/primary">Explore primary</Link>
-            </div>
-            <div className="tile">
-              <p className="eyebrow">CHOOSING A SCHOOL</p>
-              <h2>Secondary</h2>
-              <p>Junior and senior secondary, building towards WAEC, NECO and JAMB with subject teaching and practical work.</p>
-              <Link prefetch={false} className="text-link" href="/secondary">Explore secondary</Link>
-            </div>
-            <div className="tile tile-muted">
-              <p className="eyebrow">NOT YET VERIFIED</p>
-              <p>
-                Fee schedule, term dates, uniform list, transport routes and the official contact number
-                are being confirmed with the school. They will be published here rather than guessed.
-              </p>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      <section className="section">
-        <p className="eyebrow">HOW IT WORKS</p>
-        <h2 className="display">Four steps, no mystery.</h2>
-        <div className="grid">
-          {steps.map((step) => (
-            <article className="tile" key={step.n}>
-              <span className="card-index">{step.n}</span>
-              <h3>{step.title}</h3>
-              <p>{step.body}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="tile">
-          <p className="eyebrow">BEFORE YOU APPLY</p>
-          <h2>What we will ask for</h2>
-          <p>
-            A birth certificate or age declaration, the last school report, and a transfer certificate if
-            your child is moving schools. We confirm the exact list before you visit so you are not asked twice.
-          </p>
-        </div>
-      </section>
-    </main>
-  );
+export default function Admissions(){
+  return <main id="main" className="admission-showcase">
+    <header className="admission-hero"><p className="eyebrow">AUNTY ALICE · MARARABA, NASARAWA</p><h1>Your child's next chapter starts here.</h1><p>Explore primary and secondary admissions. Ask about fees, available classes or visiting the school.</p></header>
+    <div className="admission-layout">
+      <section className="admission-panel" aria-labelledby="enquiry-heading"><h2 id="enquiry-heading">Start an enquiry</h2><p className="admission-hint">Prepare a message in three simple steps.</p><EnquiryForm whatsapp={whatsapp}/></section>
+      <aside className="admission-side">
+        <section className="admission-panel"><p className="eyebrow">YOUR NEXT STEP</p><h2>From enquiry to application</h2><ol className="admission-steps"><li><strong>Prepare your enquiry</strong><p>Choose the school and what you want to know.</p></li><li><strong>Speak with the school</strong><p>Confirm available places, fees and requirements.</p></li><li><strong>Plan a visit or application</strong><p>Agree the next steps directly with the school.</p></li></ol></section>
+        <section className="admission-panel"><h2>Choosing a school?</h2><a className="admission-school-link" href="/primary">Explore primary school <IconChevron/></a><a className="admission-school-link" href="/secondary">Explore secondary school <IconChevron/></a></section>
+        <section className="admission-panel admission-faq"><h2>Common questions</h2>{questions.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
+      </aside>
+    </div>
+  </main>;
 }
