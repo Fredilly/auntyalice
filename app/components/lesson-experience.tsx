@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import CellExplorer from "./cell-explorer";
 import { useMemo, useState } from "react";
 import { MathBlock, MathInline, Prose } from "./math";
 import { recordAnswers } from "../lib/progress";
@@ -11,6 +12,7 @@ export type Block =
   | { type: "section"; heading: string; paras?: string[]; math?: string; note?: string }
   | { type: "worked"; title: string; steps: { text?: string; math?: string }[]; answer?: string }
   | { type: "mistakes"; items: { wrong: string; why: string; right: string }[] }
+  | { type: "demo"; kind: "cell-parts"; caption?: string }
   | { type: "figure"; svg: string; caption?: string }
   | { type: "practice"; questions: { id: string; prompt: string; options: string[]; answer: number; explanation: string }[] };
 
@@ -104,6 +106,10 @@ export default function LessonExperience({ slug, blocks, preview = false }: { sl
               ) : null}
             </section>
           );
+        }
+
+        if (block.type === "demo" && block.kind === "cell-parts") {
+          return <CellExplorer key={i} />;
         }
 
         if (block.type === "figure") {
