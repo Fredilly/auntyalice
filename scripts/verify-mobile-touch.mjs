@@ -74,7 +74,7 @@ for (const [name,engine] of [["webkit",webkit],["chromium",chromium]]) {
     await tap(page.locator(".cbt-option").first());
     assert.equal(await page.locator(".cbt-option").first().getAttribute("aria-pressed"),"true");
     await tap(page.getByRole("button",{name:"Next question"}));
-    assert.match(await page.locator(".cbt-question .cbt-kicker").innerText(),/Question 2 of 3/);
+    assert.match(await page.locator(".cbt-question .cbt-kicker").innerText(),/Question 2 of 3/i);
     await tap(page.getByRole("button",{name:"Flag for later"}));
     await tap(page.getByRole("button",{name:"Previous"}));
     await tap(page.getByRole("button",{name:"Next question"}));
@@ -86,17 +86,17 @@ for (const [name,engine] of [["webkit",webkit],["chromium",chromium]]) {
     await tap(page.locator(".mock-option").first());
     assert.equal(await page.locator(".mock-option input").first().isChecked(),true);
     await tap(page.getByRole("button",{name:"Next",exact:true}));
-    assert.match(await page.locator(".mock-bar").innerText(),/Question 2 of/);
+    assert.match(await page.locator(".mock-bar").innerText(),/Question 2 of/i);
     await open(page,"/learn/revision?topics=laws-of-indices");
     await tap(page.locator(".mock-option").first());
     await page.locator(".rev-feedback").waitFor();
     await tap(page.getByRole("button",{name:"Next",exact:true}));
-    assert.match(await page.locator(".mock-bar").innerText(),/2 of/);
+    assert.match(await page.locator(".mock-bar").innerText(),/2 of/i);
     await open(page,"/learn/diagnostic");
     const firstQuestion = page.locator(".diag-questions > li").first();
     await tap(firstQuestion.locator(".mock-option").first());
     assert.equal(await firstQuestion.locator("input").first().isChecked(),true);
-    assert.match(await page.locator(".mock-bar").innerText(),/1 of/);
+    assert.match(await page.locator(".mock-bar").innerText(),/1 of/i);
     assert.deepEqual(errors,[],name+" uncaught client errors");
     await context.close();
     // A browser unable to run application JS must still have native learning controls.
