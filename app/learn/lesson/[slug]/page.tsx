@@ -82,7 +82,7 @@ export default async function LessonPage({ params }: {
         </section>
       )}
       {Array.isArray((published as { blocks?: unknown })?.blocks) ? (
-        <LessonExperience slug={slug} blocks={(published as unknown as { blocks: Block[] }).blocks} />
+        <LessonExperience slug={slug} preview={Boolean(preview)} blocks={(published as unknown as { blocks: Block[] }).blocks} />
       ) : (
         <Practice key={lessonKey} questions={lesson.questions} lessonKey={lessonKey} showAnswers={Boolean(published)} />
       )}
