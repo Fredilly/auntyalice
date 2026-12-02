@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata = { title: "Search lessons · Alice Academy" };
 
-type Lesson = { slug: string; title?: string; summary?: string; examTracks?: string[] };
+type Lesson = { slug: string; title?: string; preview?: boolean; summary?: string; examTracks?: string[] };
 
 /**
  * Server-rendered lesson search. No client JavaScript, so it works on a slow connection and
@@ -70,7 +70,7 @@ export default async function SearchPage({ searchParams }: { searchParams?: Prom
               href={`/learn/lesson/${lesson.slug}`}
               style={{ display: "block", padding: 16, background: "#fff", border: "1px solid #E6EDF0", borderRadius: 14 }}
             >
-              <strong>{lesson.title ?? lesson.slug}</strong>
+              <strong>{lesson.title ?? lesson.slug}</strong>{lesson.preview && <span className="muted"> · Learning preview</span>}
               {lesson.summary ? <span style={{ display: "block", color: "#4A5A5F", fontSize: 14, marginTop: 4 }}>{lesson.summary}</span> : null}
             </Link>
           </li>
