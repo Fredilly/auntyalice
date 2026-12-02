@@ -1,0 +1,104 @@
+// Touch-based browser acceptance, including WebKit (Safari engine).
+import assert from "node:assert/strict";
+import { pathToFileURL } from "node:url";
+import { previewLessons } from "../app/lib/preview-library.mjs";
+
+const { webkit, chromium } = await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href);
+const base = process.env.BASE || "http://localhost:3000";
+const viewport = { width: 320, height: 568 };
+
+async function tap(locator) {
+  await locator.waitFor({ state: "visible" });
+  await locator.scrollIntoViewIfNeeded();
+  await locator.tap({ timeout: 8000 });
+}
+async function open(page,path) {
+  const response = await page.goto(base+path,{ waitUntil:"domcontentloaded" });
+  assert.equal(response.status(),200,path);
+}
+
+for (const [name,engine] of [["webkit",webkit],["chromium",chromium]]) {
+  const browser = await engine.launch();
+  try {
+    const context = await browser.newContext({ viewport, screen: viewport, deviceScaleFactor: 2, hasTouch:true, isMobile:true, serviceWorkers:"block" });
+    const page = await context.newPage();
+    page.setDefaultTimeout(8000);
+    const errors = [];
+    page.on("pageerror",error=>errors.push(error.message));
+    for (const lesson of previewLessons) {
+      await open(page,"/learn/lesson/"+lesson.slug);
+      await page.locator('.lx-practice[data-interactive-ready="true"]').waitFor();
+      if (lesson.slug==="biology-cell-structure") {
+        await page.locator('.cell-explorer[data-interactive-ready="true"]').waitFor();
+        const cell = page.locator(".cell-explorer");
+        const animal = cell.getByRole("button",{name:"Animal cell",exact:true});
+        await tap(animal);
+        assert.equal(await animal.getAttribute("aria-pressed"),"true");
+        assert.equal(await cell.getByRole("button",{name:"Cell wall",exact:true}).count(),0);
+        const plant = cell.getByRole("button",{name:"Plant cell",exact:true});
+        await tap(plant);
+        assert.equal(await plant.getAttribute("aria-pressed"),"true");
+        const controls = cell.getByRole("group",{name:"Select cell structure"}).getByRole("button");
+        assert.equal(await controls.count(),8);
+        for (const button of await controls.all()) {
+          const label = (await button.innerText()).trim();
+          await tap(button);
+          assert.equal(await button.getAttribute("aria-pressed"),"true",label);
+          assert.equal(await cell.locator(".cell-detail h3").innerText(),label);
+        }
+        assert.match(await cell.locator(".cell-progress").innerText(),/8 of 8/);
+        await tap(cell.getByRole("group",{name:"Quick check answers"}).getByRole("button",{name:"Ribosomes",exact:true}));
+        assert.match(await cell.locator(".cell-check [role=status]").innerText(),/Correct/);
+        await page.screenshot({path:"/tmp/mobile-"+name+"-cell-touch.png"});
+      }
+      const practice = page.locator(".lx-practice");
+      const count = Number((await practice.locator(".lx-count").innerText()).split("/")[1]);
+      assert.ok(count>0,lesson.slug);
+      for(let n=0;n<count;n++) {
+        const next=practice.locator(".quiz-actions .lx-next");
+        assert.equal(await next.isEnabled(),false);
+        await tap(practice.locator(".lx-option").first());
+        await practice.locator(".lx-feedback").waitFor();
+        assert.equal(await next.isEnabled(),true);
+        await tap(next);
+        if(n+1<count) assert.match(await practice.locator(".lx-count").innerText(),new RegExp("^"+(n+2)+" /"));
+      }
+      await practice.locator(".lx-done-score").waitFor();
+      await tap(practice.getByRole("button",{name:"Practise again"}));
+      assert.match(await practice.locator(".lx-count").innerText(),/^1 \/ /);
+      console.log("PASS",name,lesson.slug,count+" questions");
+    }
+    // The same browser must also operate exam navigation, not just lessons.
+    await open(page,"/learn/exam?subject=mathematics&n=3&minutes=10");
+    await tap(page.getByRole("button",{name:"Start timed paper"}));
+    await tap(page.locator(".cbt-option").first());
+    assert.equal(await page.locator(".cbt-option").first().getAttribute("aria-pressed"),"true");
+    await tap(page.getByRole("button",{name:"Next question"}));
+    assert.match(await page.locator(".cbt-question .cbt-kicker").innerText(),/Question 2 of 3/);
+    await tap(page.getByRole("button",{name:"Flag for later"}));
+    await tap(page.getByRole("button",{name:"Previous"}));
+    await tap(page.getByRole("button",{name:"Next question"}));
+    await tap(page.getByRole("button",{name:"Next question"}));
+    await tap(page.getByRole("button",{name:"Submit paper"}));
+    await page.locator(".cbt-result-head").waitFor();
+    await open(page,"/learn/mock");
+    await tap(page.getByRole("button",{name:"Start the mock"}));
+    await tap(page.locator(".mock-option").first());
+    assert.equal(await page.locator(".mock-option input").first().isChecked(),true);
+    await tap(page.getByRole("button",{name:"Next",exact:true}));
+    assert.match(await page.locator(".mock-bar").innerText(),/Question 2 of/);
+    assert.deepEqual(errors,[],name+" uncaught client errors");
+    await context.close();
+    // A browser unable to run application JS must still have native learning controls.
+    const basic = await browser.newContext({viewport,hasTouch:true,isMobile:true,javaScriptEnabled:false,serviceWorkers:"block"});
+    const fallback = await basic.newPage();
+    await open(fallback,"/learn/lesson/biology-cell-structure");
+    await tap(fallback.locator(".cell-fallback > details").nth(1).locator(":scope > summary"));
+    assert.equal(await fallback.locator(".cell-fallback > details").nth(1).getAttribute("open"),"");
+    await tap(fallback.locator(".quiz-fallback summary").first());
+    assert.equal(await fallback.locator(".quiz-fallback details").first().getAttribute("open"),"");
+    await basic.close();
+  } finally {
+    await browser.close();
+  }
+}
