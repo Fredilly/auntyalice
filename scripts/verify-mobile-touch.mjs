@@ -87,6 +87,16 @@ for (const [name,engine] of [["webkit",webkit],["chromium",chromium]]) {
     assert.equal(await page.locator(".mock-option input").first().isChecked(),true);
     await tap(page.getByRole("button",{name:"Next",exact:true}));
     assert.match(await page.locator(".mock-bar").innerText(),/Question 2 of/);
+    await open(page,"/learn/revision?topics=laws-of-indices");
+    await tap(page.locator(".mock-option").first());
+    await page.locator(".rev-feedback").waitFor();
+    await tap(page.getByRole("button",{name:"Next",exact:true}));
+    assert.match(await page.locator(".mock-bar").innerText(),/2 of/);
+    await open(page,"/learn/diagnostic");
+    const firstQuestion = page.locator(".diag-questions > li").first();
+    await tap(firstQuestion.locator(".mock-option").first());
+    assert.equal(await firstQuestion.locator("input").first().isChecked(),true);
+    assert.match(await page.locator(".mock-bar").innerText(),/1 of/);
     assert.deepEqual(errors,[],name+" uncaught client errors");
     await context.close();
     // A browser unable to run application JS must still have native learning controls.
