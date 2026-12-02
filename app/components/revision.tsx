@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { Prose } from "./math";
+import { InlineProse, Prose } from "./math";
 import { useState } from "react";
 import { recordAnswers } from "../lib/progress";
 import type { MockQuestion } from "../lib/public-lessons.mjs";
@@ -64,7 +64,7 @@ export default function Revision({ questions, preview = false }: { questions: Mo
                   if (i === q.answer) setRight((n) => n + 1);
                   setResults((prev) => [...prev, { slug: q.slug, id: q.id, correct: i === q.answer }]);
                 }} />
-              <Prose text={option} />
+              <InlineProse text={option} />
             </label>
           );
         })}

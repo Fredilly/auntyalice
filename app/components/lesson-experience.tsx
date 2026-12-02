@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";
 import CellExplorer from "./cell-explorer";
-import { useMemo, useState } from "react";
-import { MathBlock, MathInline, Prose } from "./math";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { MathBlock, MathInline, InlineProse, Prose } from "./math";
 import { recordAnswers } from "../lib/progress";
 import { sanitizeSvg } from "../lib/sanitize-svg.mjs";
 import { IconCheck, IconTarget } from "./icons";
@@ -22,11 +22,25 @@ export default function LessonExperience({ slug, blocks, preview = false }: { sl
     [blocks],
   );
 
+  const [interactive, setInteractive] = useState(false);
+  useEffect(() => setInteractive(true), []);
   const [index, setIndex] = useState(0);
   const [chosen, setChosen] = useState<number | null>(null);
   const [results, setResults] = useState<{ id: string; correct: boolean }[]>([]);
   const [revealed, setRevealed] = useState<Record<number, number>>({});
 
+  const promptRef = useRef<HTMLDivElement>(null);
+  const feedbackRef = useRef<HTMLDivElement>(null);
+  const navigationPending = useRef(false);
+  useEffect(() => {
+    if (chosen !== null) feedbackRef.current?.scrollIntoView({ block: "nearest", behavior: "auto" });
+  }, [chosen]);
+  useEffect(() => {
+    if (!navigationPending.current) return;
+    navigationPending.current = false;
+    promptRef.current?.focus({ preventScroll: true });
+    promptRef.current?.scrollIntoView({ block: "start", behavior: "auto" });
+  }, [index]);
   const q = practice?.questions[index];
   const done = results.length;
   const correct = results.filter((r) => r.correct).length;
@@ -41,7 +55,8 @@ export default function LessonExperience({ slug, blocks, preview = false }: { sl
   }
 
   function advance() {
-    if (!practice) return;
+    if (!practice || chosen === null) return;
+    navigationPending.current = true;
     if (index + 1 >= practice.questions.length) {
       setIndex(practice.questions.length);
       setChosen(null);
@@ -147,7 +162,7 @@ export default function LessonExperience({ slug, blocks, preview = false }: { sl
       })}
 
       {practice && (
-        <section className="lx-practice" aria-labelledby="practice-heading">
+        <section className="lx-practice" data-interactive-ready={interactive ? "true" : "false"} aria-labelledby="practice-heading">
           <div className="lx-practice-head">
             <h2 id="practice-heading">Practise</h2>
             <span className="lx-count">
@@ -155,34 +170,37 @@ export default function LessonExperience({ slug, blocks, preview = false }: { sl
             </span>
           </div>
 
-          {q ? (
+          {!interactive ? (
+            <div className="quiz-fallback"><p>While interactive practice loads, you can check your understanding using the expandable answers below. These checks do not record scores.</p>
+              {practice.questions.map((question, number) => <article key={question.id}><Prose text={`${number + 1}. ${question.prompt}`} /><ol type="A">{question.options.map((option, i) => <li key={i}><InlineProse text={option} /></li>)}</ol><details><summary>Show answer and explanation</summary><p><InlineProse text={question.options[question.answer]} /></p><Prose text={question.explanation} /></details></article>)}
+            </div>
+          ) : q ? (
             <>
-              <Prose className="lx-prompt" text={q.prompt} />
+              <div ref={promptRef} tabIndex={-1} className="quiz-focus"><Prose className="lx-prompt" text={q.prompt} /></div>
               <div className="lx-options">
                 {q.options.map((option, oi) => {
                   const state =
                     chosen === null ? "" : oi === q.answer ? " correct" : oi === chosen ? " incorrect" : "";
                   return (
-                    <button key={oi} className={`lx-option${state}`} onClick={() => answer(oi)} disabled={chosen !== null}>
+                    <button key={oi} className={`lx-option${state}`} type="button" onClick={() => answer(oi)} disabled={chosen !== null} aria-pressed={chosen === oi}>
                       <span className="lx-key">{"ABCDE"[oi]}</span>
-                      <Prose className="lx-option-copy" text={option} />
+                      <InlineProse className="lx-option-copy" text={option} />
                     </button>
                   );
                 })}
               </div>
 
               {chosen !== null && (
-                <div className={chosen === q.answer ? "lx-feedback right" : "lx-feedback wrong"}>
+                <div ref={feedbackRef} role="status" className={chosen === q.answer ? "lx-feedback right" : "lx-feedback wrong"}>
                   <p className="lx-verdict">{chosen === q.answer ? "Correct" : "Not quite"}</p>
                   <Prose text={q.explanation} />
-                  <button className="lx-next" onClick={advance}>
-                    {index + 1 >= practice.questions.length ? "Finish" : "Next question"}
-                  </button>
+
                 </div>
               )}
+              <div className="quiz-actions"><button type="button" className="lx-next" disabled={chosen === null} onClick={advance}>{index + 1 >= practice.questions.length ? "See results" : "Next question"}</button><span className="quiz-action-hint">{chosen === null ? "Choose an answer to continue" : "Answer recorded"}</span></div>
             </>
           ) : (
-            <div className="lx-done">
+            <div className="lx-done quiz-focus" ref={promptRef} tabIndex={-1}>
               <p className="lx-done-score">{correct} of {practice.questions.length} correct</p>
               <p className="lx-note">
                 {preview ? "Draft practice complete. Results are not saved to your learning progress." : correct === practice.questions.length
@@ -190,7 +208,7 @@ export default function LessonExperience({ slug, blocks, preview = false }: { sl
                   : "Re-run this practice until it is clean, then try a timed mock."}
               </p>
               <div className="lx-done-actions">
-                <button className="lx-next" onClick={() => { setIndex(0); setChosen(null); setResults([]); }}>Practise again</button>
+                <button className="lx-next" onClick={() => { navigationPending.current = true; setIndex(0); setChosen(null); setResults([]); }}>Practise again</button>
                 <Link className="lx-link" href={preview ? "/learn/preview" : "/learn/mock"}>{preview ? "Other previews" : "Timed mock"}</Link>
               </div>
             </div>

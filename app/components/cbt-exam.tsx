@@ -254,7 +254,7 @@ export default function CbtExam({ questions, minutes = 30, subjectName, chooser 
         <button className={flags.includes(current.id) ? "cbt-flag on" : "cbt-flag"} onClick={toggleFlag}>
           {flags.includes(current.id) ? "Flagged" : "Flag for later"}
         </button>
-        <button className="cbt-primary" onClick={() => go(Math.min(total - 1, index + 1))} disabled={index === total - 1}>Next</button>
+        <button className="cbt-primary" onClick={() => index === total - 1 ? submit() : go(index + 1)}>{index === total - 1 ? "Submit paper" : "Next question"}</button>
       </footer>
     </section>
   );

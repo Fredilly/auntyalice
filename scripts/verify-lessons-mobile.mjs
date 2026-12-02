@@ -8,6 +8,7 @@
  *   BASE=http://localhost:3001 node scripts/verify-lessons-mobile.mjs
  */
 import { spawn } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { writeFileSync } from "node:fs";
 
 
@@ -65,19 +66,33 @@ if (selected.length === 0) {
 // that were already applied server-side.
 const PROFILE = `/tmp/cdp-mobile-${Date.now()}`;
 const chrome = spawn(CHROME, ["--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
-  "--disable-application-cache", `--remote-debugging-port=${PORT}`, `--user-data-dir=${PROFILE}`, "about:blank"], { stdio: "ignore" });
+  "--disable-dev-shm-usage", "--disable-application-cache",
+  // let Chrome choose the port and record it: a fixed port collides when a previous run
+  // has not released it, and the gate then reports "no debugging target" with no clue why
+  "--remote-debugging-port=0", `--user-data-dir=${PROFILE}`, "about:blank"], { stdio: "ignore" });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function target() {
+  // Chrome writes the port it actually bound to. Reading it is the only reliable way to
+  // find the endpoint when the port is not fixed.
+  let port = 0;
+  for (let i = 0; i < 80 && !port; i++) {
+    try {
+      const first = readFileSync(`${PROFILE}/DevToolsActivePort`, "utf8").split("\n")[0];
+      port = Number(first) || 0;
+    } catch {}
+    if (!port) await sleep(250);
+  }
+  if (!port) throw new Error(`no debugging target: Chrome never opened a DevTools port (${CHROME})`);
   for (let i = 0; i < 60; i++) {
     try {
-      const list = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json();
+      const list = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
       const page = list.find((t) => t.type === "page");
       if (page?.webSocketDebuggerUrl) return page.webSocketDebuggerUrl;
     } catch {}
     await sleep(250);
   }
-  throw new Error("no debugging target");
+  throw new Error(`no debugging target: port ${port} opened but no page target appeared`);
 }
 
 // Node 22 ships a global WebSocket — no dependency needed, which matters in CI
@@ -199,6 +214,28 @@ try {
     }
     check(`${lesson.slug}: no horizontal overflow`, report.docWidth <= report.viewWidth + 1,
       `${report.docWidth}px vs ${report.viewWidth}px · widest ${report.widest.sel} ${report.widest.w}px`);
+
+    // Real hit-testing, not DOM click(): a fixed nav covering the button must fail.
+    const count = await js("Number(document.querySelector('.lx-count')?.textContent.split('/')[1])");
+    check(`${lesson.slug}: practice questions available`, Number.isInteger(count) && count > 0);
+    for (let n = 0; n < count; n++) {
+      const tap = async (selector) => {
+        const point = await js(`(() => { const el=document.querySelector(${JSON.stringify(selector)}); if(!el || el.disabled) return null; el.scrollIntoView({block:'center',behavior:'instant'}); const r=el.getBoundingClientRect(); const x=r.left+r.width/2,y=r.top+r.height/2; const hit=document.elementFromPoint(x,y); return hit && el.contains(hit)?{x,y}:null; })()`);
+        if (!point) return false;
+        await send("Input.dispatchMouseEvent", {type:"mousePressed",button:"left",clickCount:1,...point});
+        await send("Input.dispatchMouseEvent", {type:"mouseReleased",button:"left",clickCount:1,...point});
+        await sleep(150);
+        return true;
+      };
+      const selectedAnswer = await tap(".lx-option:not(:disabled)");
+      check(`${lesson.slug}: question ${n+1} answer tappable`, selectedAnswer);
+      if (!selectedAnswer) break;
+      check(`${lesson.slug}: answer feedback`, await js("!!document.querySelector('.lx-feedback')"));
+      const advanced = await tap(".quiz-actions .lx-next");
+      check(`${lesson.slug}: question ${n+1} next tappable`, advanced);
+      if (!advanced) break;
+      check(`${lesson.slug}: progression`, await js(n+1===count ? "!!document.querySelector('.lx-done-score')" : `document.querySelector('.lx-count').textContent.trim().startsWith('${n+2} /')`));
+    }
 
     const { data } = await send("Page.captureScreenshot", { format: "png" });
     writeFileSync(`/tmp/mobile-${lesson.slug}.png`, Buffer.from(data, "base64"));

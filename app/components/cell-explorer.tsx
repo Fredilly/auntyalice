@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const parts = [
   { id: "membrane", name: "Cell membrane", colour: "#175b77", detail: "Controls the movement of substances into and out of the cell.", plant: true, animal: true },
@@ -15,6 +15,8 @@ type Part = typeof parts[number];
 type Kind = "plant" | "animal";
 
 export default function CellExplorer() {
+  const [interactive, setInteractive] = useState(false);
+  useEffect(() => setInteractive(true), []);
   const [kind, setKind] = useState<Kind>("plant");
   const [selected, setSelected] = useState<Part["id"]>("nucleus");
   const [seen, setSeen] = useState<Part["id"][]>(["nucleus"]);
@@ -27,7 +29,12 @@ export default function CellExplorer() {
   };
   const active = (id: Part["id"]) => current.id === id ? 3.5 : 1.6;
   const outline = (id: Part["id"]) => current.id === id ? "#141110" : "#688177";
-  return <section className="cell-explorer" aria-labelledby="cell-explorer-title">
+  if (!interactive) return <section className="cell-explorer cell-fallback" aria-labelledby="cell-explorer-title">
+    <header><p className="lx-eyebrow">CELL STRUCTURE</p><h2 id="cell-explorer-title">Explore a cell</h2><p>While the interactive lab loads, you can explore the structures using these expandable notes.</p></header>
+    {(["plant", "animal"] as const).map(type => <details key={type} open={type === "plant"}><summary>{type === "plant" ? "Plant cell" : "Animal cell"}</summary>{parts.filter(p => p[type]).map(p => <details key={p.id}><summary>{p.name}</summary><p>{p.detail}</p></details>)}</details>)}
+    <details><summary>Quick check: Which structure makes proteins?</summary><p>Ribosomes assemble amino acids into proteins.</p></details>
+  </section>;
+  return <section className="cell-explorer" data-interactive-ready="true" aria-labelledby="cell-explorer-title">
     <header><p className="lx-eyebrow">INTERACTIVE LAB</p><h2 id="cell-explorer-title">Explore a cell</h2><p>Switch cell type, then select a structure to discover its function.</p></header>
     <div className="cell-tabs" role="group" aria-label="Cell type">
       {(["plant","animal"] as const).map(type => <button type="button" key={type} aria-pressed={kind === type} onClick={() => { setKind(type); choose("nucleus"); }}>{type === "plant" ? "Plant cell" : "Animal cell"}</button>)}
@@ -50,6 +57,12 @@ export default function CellExplorer() {
         </svg>
         <small>Illustration, not to scale · typical cells</small>
       </div>
+      <div className="cell-controls">
+    <div className="cell-parts" role="group" aria-label="Select cell structure">
+      {available.map(p => <button type="button" key={p.id} aria-pressed={current.id===p.id} onClick={()=>choose(p.id)}><span style={{background:p.colour}} aria-hidden="true"/>{p.name}</button>)}
+    </div>
+    <p className="cell-progress">{seen.length} of {parts.length} structures explored across both cell types.</p>
+      </div>
       <div className="cell-detail" aria-live="polite">
         <span className="cell-detail-label">SELECTED STRUCTURE</span>
         <h3 style={{color:current.colour}}>{current.name}</h3>
@@ -57,10 +70,7 @@ export default function CellExplorer() {
         <span className="cell-shared">{current.animal ? "Found in typical plant and animal cells" : "Plant-cell feature in this comparison"}</span>
       </div>
     </div>
-    <div className="cell-parts" role="group" aria-label="Select cell structure">
-      {available.map(p => <button type="button" key={p.id} aria-pressed={current.id===p.id} onClick={()=>choose(p.id)}><span style={{background:p.colour}} aria-hidden="true"/>{p.name}</button>)}
-    </div>
-    <p className="cell-progress">{seen.length} of {parts.length} structures explored across both cell types.</p>
+
     <div className="cell-check">
       <h3>Quick check</h3><p>Which structure makes proteins?</p>
       <div className="cell-parts" role="group" aria-label="Quick check answers">{["Nucleus","Ribosomes","Cell membrane"].map(option=><button type="button" key={option} aria-pressed={answer===option} onClick={()=>setAnswer(option)}>{option}</button>)}</div>
