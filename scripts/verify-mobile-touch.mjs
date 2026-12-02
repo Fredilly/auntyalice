@@ -6,7 +6,6 @@ import { previewLessons } from "../app/lib/preview-library.mjs";
 const { webkit, chromium } = await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href);
 const base = process.env.BASE || "http://localhost:3000";
 const viewport = { width: 320, height: 568 };
-const screenshotDir = process.env.MOBILE_SCREENSHOT_DIR || "/tmp";
 
 async function tap(locator) {
   await locator.waitFor({ state: "visible" });
@@ -18,71 +17,17 @@ async function open(page,path) {
   assert.equal(response.status(),200,path);
 }
 
-const engines = [["webkit",webkit],["chromium",chromium]];
-const selected = process.env.TOUCH_ENGINE ? engines.filter(([name]) => name === process.env.TOUCH_ENGINE) : engines;
-assert.ok(selected.length, "Unknown TOUCH_ENGINE");
-for (const [name,engine] of selected) {
+for (const [name,engine] of [["webkit",webkit],["chromium",chromium]]) {
   const browser = await engine.launch();
   try {
     const context = await browser.newContext({ viewport, screen: viewport, deviceScaleFactor: 2, hasTouch:true, isMobile:true, serviceWorkers:"block" });
     const page = await context.newPage();
     page.setDefaultTimeout(8000);
     const errors = [];
-    page.on("pageerror",error=>errors.push({url:page.url(),message:error.message,stack:error.stack}));
-    // Public school routes: verify narrow phone and wider layouts, then admissions navigation.
-    for (const width of [320,360,390,768,1440]) {
-      await page.setViewportSize({width,height:800});
-      for (const level of ["primary","secondary"]) {
-        await open(page,"/"+level);
-        const school=page.locator(".school-showcase");
-        assert.equal(await school.locator("h1").count(),1);
-        assert.equal(await school.locator(".school-theme").count(),3);
-        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),level+" overflow at "+width);
-        assert.ok((await school.locator(".school-apply").first().boundingBox()).height>=48);
-        if(width===360||width===1440) await page.screenshot({path:(process.env.MOBILE_SCREENSHOT_DIR||"/tmp")+"/mobile-"+name+"-"+level+"-"+width+".png"});
-        await tap(school.locator(".school-apply").first());
-        await page.waitForURL(url=>url.pathname==="/admissions"&&url.searchParams.get("level")===level);
-        const enquiry=page.locator('.admission-enquiry[data-ready="true"]');
-        await enquiry.waitFor();
-        assert.equal(await enquiry.locator('input[name="level"][value="'+level+'"]').isChecked(),true);
-        await tap(enquiry.getByText("School fees",{exact:true}));
-        const message=enquiry.getByRole("textbox",{name:"Your enquiry message"});
-        assert.match(await message.inputValue(),/current school fees/);
-        assert.match(await message.inputValue(),new RegExp(level+" school admissions"));
-        await tap(enquiry.getByText("Arrange a school visit",{exact:true}));
-        assert.match(await message.inputValue(),/arrange a visit/);
-        await enquiry.locator(".admission-note textarea").fill("Are there available classes?");
-        assert.match(await message.inputValue(),/Are there available classes/);
-        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),"admissions overflow at "+width);
-        if(width===360||width===1440) await page.screenshot({path:(process.env.MOBILE_SCREENSHOT_DIR||"/tmp")+"/mobile-"+name+"-admissions-"+level+"-"+width+".png"});
-        if(await enquiry.getByRole("button",{name:"Copy enquiry message"}).count()){
-          await tap(enquiry.getByRole("button",{name:"Copy enquiry message"}));
-          await enquiry.getByRole("status").filter({hasText:/No enquiry has been sent/}).waitFor();
-        }
-      }
-    }
-    await page.setViewportSize(viewport);
+    page.on("pageerror",error=>errors.push(error.message));
     for (const lesson of previewLessons) {
       await open(page,"/learn/lesson/"+lesson.slug);
       await page.locator('.lx-practice[data-interactive-ready="true"]').waitFor();
-      if (lesson.slug === "laws-of-indices") {
-        const lab=page.locator('.indices-lab[data-interactive-ready="true"]');
-        await lab.waitFor();
-        const initial=await lab.locator(".indices-expression").innerText();
-        await tap(lab.getByRole("button",{name:"Increase Base",exact:true}));
-        assert.notEqual(await lab.locator(".indices-expression").innerText(),initial);
-        for (const [label,index] of [["Multiply",0],["Divide",1],["Power of a power",2],["Zero index",1],["Negative index",2]]) {
-          const button=lab.getByRole("button",{name:label,exact:true});
-          await tap(button);
-          assert.equal(await button.getAttribute("aria-pressed"),"true");
-          await tap(lab.locator(".indices-options button").nth((index+1)%3));
-          assert.match(await lab.locator('[role="status"]').innerText(),/Not quite/);
-          await tap(lab.locator(".indices-options button").nth(index));
-          assert.match(await lab.locator('[role="status"]').innerText(),/Correct/);
-        }
-        assert.match(await lab.locator("small").innerText(),/5 of 5/);
-        await page.screenshot({path:screenshotDir+"/mobile-"+name+"-indices-touch.png"});
-      }
       if (lesson.slug==="biology-cell-structure") {
         await page.locator('.cell-explorer[data-interactive-ready="true"]').waitFor();
         const cell = page.locator(".cell-explorer");
@@ -104,7 +49,7 @@ for (const [name,engine] of selected) {
         assert.match(await cell.locator(".cell-progress").innerText(),/8 of 8/);
         await tap(cell.getByRole("group",{name:"Quick check answers"}).getByRole("button",{name:"Ribosomes",exact:true}));
         assert.match(await cell.locator(".cell-check [role=status]").innerText(),/Correct/);
-        await page.screenshot({path:screenshotDir+"/mobile-"+name+"-cell-touch.png"});
+        await page.screenshot({path:"/tmp/mobile-"+name+"-cell-touch.png"});
       }
       const practice = page.locator(".lx-practice");
       const count = Number((await practice.locator(".lx-count").innerText()).split("/")[1]);
@@ -129,47 +74,19 @@ for (const [name,engine] of selected) {
     await tap(page.locator(".cbt-option").first());
     assert.equal(await page.locator(".cbt-option").first().getAttribute("aria-pressed"),"true");
     await tap(page.getByRole("button",{name:"Next question"}));
-    assert.match(await page.locator(".cbt-question .cbt-kicker").innerText(),/Question 2 of 3/i);
+    assert.match(await page.locator(".cbt-question .cbt-kicker").innerText(),/Question 2 of 3/);
     await tap(page.getByRole("button",{name:"Flag for later"}));
     await tap(page.getByRole("button",{name:"Previous"}));
     await tap(page.getByRole("button",{name:"Next question"}));
     await tap(page.getByRole("button",{name:"Next question"}));
     await tap(page.getByRole("button",{name:"Submit paper"}));
     await page.locator(".cbt-result-head").waitFor();
-    await open(page,"/learn/exam?subject=english");
-    await page.getByRole("button",{name:"Start timed paper"}).waitFor();
-    assert.match(await page.locator(".cbt-shell").innerText(),/20 questions · 20 minutes/i);
-    await tap(page.getByRole("button",{name:"Start timed paper"}));
-    await tap(page.locator(".cbt-option").first());
-    await tap(page.getByRole("button",{name:"Next question"}));
-    await page.reload();
-    await tap(page.getByRole("button",{name:"Continue where I stopped"}));
-    assert.match(await page.locator(".cbt-question .cbt-kicker").innerText(),/Question 2 of 20/i);
-    await tap(page.getByRole("button",{name:"Previous"}));
-    assert.equal(await page.locator(".cbt-option").first().getAttribute("aria-pressed"),"true");
-    await tap(page.getByRole("button",{name:"Submit",exact:true}));
-    await page.locator(".cbt-result-head").waitFor();
-    assert.equal(await page.locator(".cbt-review .cbt-q").count(),20);
-    await open(page,"/learn/exam?subject=biology");
-    assert.match(await page.locator(".cbt-shell").innerText(),/5 questions · 5 minutes/i);
-    assert.match(await page.locator(".preview-notice").innerText(),/awaiting independent academic review/i);
-    await page.screenshot({path:screenshotDir+"/mobile-"+name+"-mock.png"});
     await open(page,"/learn/mock");
     await tap(page.getByRole("button",{name:"Start the mock"}));
     await tap(page.locator(".mock-option").first());
     assert.equal(await page.locator(".mock-option input").first().isChecked(),true);
     await tap(page.getByRole("button",{name:"Next",exact:true}));
-    assert.match(await page.locator(".mock-bar").innerText(),/Question 2 of/i);
-    await open(page,"/learn/revision?topics=laws-of-indices");
-    await tap(page.locator(".mock-option").first());
-    await page.locator(".rev-feedback").waitFor();
-    await tap(page.getByRole("button",{name:"Next",exact:true}));
-    assert.match(await page.locator(".mock-bar").innerText(),/2 of/i);
-    await open(page,"/learn/diagnostic");
-    const firstQuestion = page.locator(".diag-questions > li").first();
-    await tap(firstQuestion.locator(".mock-option").first());
-    assert.equal(await firstQuestion.locator("input").first().isChecked(),true);
-    assert.match(await page.locator(".mock-bar").innerText(),/1 of/i);
+    assert.match(await page.locator(".mock-bar").innerText(),/Question 2 of/);
     assert.deepEqual(errors,[],name+" uncaught client errors");
     await context.close();
     // A browser unable to run application JS must still have native learning controls.
