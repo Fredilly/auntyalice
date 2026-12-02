@@ -43,14 +43,18 @@ const isFixture = (slug) => FIXTURES.has(slug) || /^(m2-|isolation-|test-|fixtur
  *   --publish  publish revisions that carry an approval event from a staff member
  *              who is not the author
  */
+const DRY = process.argv.includes("--dry");
 const MODE = process.argv.includes("--publish") ? "publish" : process.argv.includes("--stage") ? "stage" : null;
-if (!MODE) fail("pass --stage (submit for review) or --publish (publish approved revisions)");
+if (!MODE) fail("pass --stage (submit for review), --publish (publish approved revisions) or --dry (read-only plan)");
+if (DRY && process.argv.includes("--publish")) fail("--dry cannot be combined with --publish");
 
 function envUrl(name) {
   const value = process.env[name];
   if (!value) fail(`${name} is not set`);
   return value;
 }
+
+const DRY_PLAN = "[dry] would stage:";
 
 function fail(message) {
   console.error("REFUSING:", message);
@@ -68,13 +72,36 @@ const prod = new pg.Client({ connectionString: prodUrl, ssl: { rejectUnauthorize
 await dev.connect();
 await prod.connect();
 
+// Prove the two connections are different databases by identity, not by string matching.
+const identity = async (client) => (await client.query(
+  "select current_database() as db, (select system_identifier::text from pg_control_system()) as sys",
+)).rows[0];
+const devId = await identity(dev);
+const prodId = await identity(prod);
+console.log("dev  cluster:", devId.sys, "db:", devId.db);
+console.log("prod cluster:", prodId.sys, "db:", prodId.db);
+if (devId.sys === prodId.sys && devId.db === prodId.db) fail("DATABASE_URL and DEV_DATABASE_URL are the same database");
+if (DRY) console.log("MODE: dry run — nothing will be written");
+
 const teacher = (await prod.query("select id, auth_subject from academy.staff where role='teacher' and active limit 1")).rows[0];
 const reviewer = (await prod.query("select auth_subject from academy.staff where role='reviewer' and active limit 1")).rows[0]?.auth_subject;
 if (!teacher || !reviewer) fail("production needs one active teacher and one active reviewer (run db/production/20_staff.sql)");
 if (teacher.auth_subject === reviewer) fail("author and reviewer are the same identity");
 
+// Every lesson published on development is a candidate; PUBLISH only supplies syllabus
+// metadata, with a safe default where it has none. A hand-written list silently became the
+// whole universe of content and published six lessons out of thirty-six.
+const devLessons = (await dev.query(
+  "select slug from academy.public_lessons order by slug",
+)).rows.map((r) => r.slug);
+const TARGETS = devLessons.map((slug) => {
+  const meta = PUBLISH.find((item) => item.slug === slug);
+  return meta ?? { slug, exam: "waec", edition: "2021-2025", objective: slug };
+});
+console.log("candidates:", TARGETS.length, "development lessons");
+
 let published = 0;
-for (const item of PUBLISH) {
+for (const item of TARGETS) {
   if (isFixture(item.slug)) { console.warn("skip fixture:", item.slug); continue; }
 
   if (MODE === "publish") {
@@ -107,10 +134,26 @@ for (const item of PUBLISH) {
   if (existing.rows[0]?.is_fixture) fail(`production lesson ${item.slug} is flagged as a fixture`);
 
   const lessonId = existing.rows[0]?.id ?? randomUUID();
+  if (DRY) {
+    console.log(DRY_PLAN, item.slug, existing.rows[0] ? "(existing lesson)" : "(new lesson)");
+    continue;
+  }
   if (!existing.rows[0]) {
     await prod.query("begin");
     await prod.query("insert into academy.lessons(id, slug, owner_id) values ($1,$2,$3)", [lessonId, item.slug, teacher.id]);
     await prod.query("commit");
+  }
+
+  // A re-run must not stack duplicate revisions. If production already holds this exact
+  // content, say so and move on.
+  const { rows: [latest] } = await prod.query(
+    `select r.version, r.content::text as content
+     from academy.revisions r where r.lesson_id=$1 order by r.version desc limit 1`,
+    [lessonId],
+  );
+  if (latest && latest.content === JSON.stringify(source.content)) {
+    console.log("already current:", item.slug, "v" + latest.version);
+    continue;
   }
 
   const version = (await prod.query("select coalesce(max(version),0)+1 as v from academy.revisions where lesson_id=$1", [lessonId])).rows[0].v;
