@@ -1,5 +1,5 @@
 "use client";
-import { Prose } from "./math";
+import { InlineProse, Prose } from "./math";
 import { useEffect, useMemo, useState } from "react";
 import { recordAnswers } from "../lib/progress";
 
@@ -101,7 +101,7 @@ export default function TimedMock({ questions, minutes, title, preview = false }
           <label key={i} className={answers[q.id] === i ? "mock-option chosen" : "mock-option"}>
             <input type="radio" name={q.id} checked={answers[q.id] === i}
               onChange={() => setAnswers((prev) => ({ ...prev, [q.id]: i }))} />
-            <Prose text={option} />
+            <InlineProse text={option} />
           </label>
         ))}
       </div>
