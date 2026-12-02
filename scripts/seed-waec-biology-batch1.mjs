@@ -42,6 +42,7 @@ const LESSONS = [
         "Explain why a structure is present in one cell type and absent in the other",
       ]},
       { type: "figure", svg: CELL, caption: "A plant cell. The cell wall, a large vacuole and chloroplasts are the three structures an animal cell never has." },
+      { type: "demo", kind: "cell-parts", caption: "Tap each part to find out what it does before you are asked about it." },
       { type: "section", heading: "Definitions that earn marks", paras: [
         "A **cell** is the smallest unit of an organism that can carry out all the processes of life. A **eukaryotic** cell has its genetic material enclosed in a nucleus; a **prokaryotic** cell, such as a bacterium, does not.",
         "Definitions in examinations are marked word by word. 'The basic unit of life' scores less than naming what the unit can do.",
