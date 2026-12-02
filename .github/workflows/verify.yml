@@ -90,7 +90,7 @@ jobs:
     # Renders a real lesson at 360px in Chromium. A page returning 200 proves nothing;
     # this asserts MathML, objectives, mistakes, revealed steps and no overflow.
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     services:
       postgres:
         image: postgres:16
@@ -145,6 +145,15 @@ jobs:
           BASE: http://localhost:3000
           CHROME_PATH: /usr/bin/google-chrome
         run: node scripts/verify-lessons-mobile.mjs
+      - name: Install isolated browser test runner
+        run: |
+          npm install --prefix /tmp/alice-browser --no-audit --no-fund playwright@1.56.1
+          /tmp/alice-browser/node_modules/.bin/playwright install --with-deps webkit chromium
+      - name: Mobile touch acceptance (WebKit and Chromium)
+        env:
+          BASE: http://localhost:3000
+          PLAYWRIGHT_MODULE: /tmp/alice-browser/node_modules/playwright/index.mjs
+        run: node scripts/verify-mobile-touch.mjs
       - name: Staff curriculum acceptance
         env:
           CI_FIXTURE: "1"
