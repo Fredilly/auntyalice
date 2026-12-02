@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LearningDashboard from "../components/learning-dashboard";
-import { listPublishedLessons } from "../lib/public-lessons.mjs";
+import { listLearningLessons } from "../lib/public-lessons.mjs";
 import { SUBJECTS, subjectOfLesson } from "../lib/subjects.mjs";
 
 export const metadata: Metadata = {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function Academy() {
-  const lessons = await listPublishedLessons();
+  const lessons = await listLearningLessons();
   const counts = new Map<string, number>();
   for (const lesson of lessons) {
     const subject = subjectOfLesson(lesson);
@@ -45,6 +45,7 @@ export default async function Academy() {
         </a>
       </nav>
 
+      <p className="preview-notice">Learning previews are available while independent academic review is pending. Preview lessons are not verified against official exam syllabuses.</p>
       <LearningDashboard lessons={lessons} />
     </main>
   );

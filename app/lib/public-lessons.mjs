@@ -1,4 +1,5 @@
 import { withDatabase } from "./db.mjs";
+import { previewLessons } from "./preview-library.mjs";
 
 /**
  * Acceptance-test artefacts live in the same table as real lessons. They must never
@@ -69,4 +70,11 @@ export async function listPublishedQuestions() {
     }
   }
   return out;
+}
+
+/** Explicit preview catalogue; never changes the published-only API. */
+export async function listLearningLessons() {
+  const approved = await listPublishedLessons();
+  const existing = new Set(approved.map(row => row.slug));
+  return [...approved, ...previewLessons.filter(row => !existing.has(row.slug)).map(({slug,content}) => ({slug, subject: content.subject ?? null, title: content.title ?? slug, questions: Array.isArray(content.questions) ? content.questions.length : 0, exam: "Learning preview", preview: true}))];
 }

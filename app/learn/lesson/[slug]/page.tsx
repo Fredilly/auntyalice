@@ -8,6 +8,8 @@ import { exams } from "../../../lib/catalog";
 import { getLesson } from "../../../lib/lessons";
 import { getPublishedLesson } from "../../../lib/review-flow.mjs";
 import { publicLessons } from "../../../lib/staff-lesson-repo";
+import { previewLessons } from "../../../lib/preview-library.mjs";
+import type { PublishedLesson } from "../../../lib/staff-lesson-repo";
 import { databaseReachable } from "../../../lib/public-lessons.mjs";
 
 export const dynamic = "force-dynamic";
@@ -16,7 +18,9 @@ export default async function LessonPage({ params }: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const published = await getPublishedLesson(publicLessons, slug);
+  const approved = await getPublishedLesson(publicLessons, slug);
+  const preview = !approved ? previewLessons.find(row => row.slug === slug) : undefined;
+  const published = approved ?? (preview ? { ...preview.content, slug, version: 1 } as unknown as PublishedLesson : null);
   const sample = !published ? getLesson(slug) : undefined;
   const lesson = published ?? sample;
 
@@ -40,7 +44,7 @@ export default async function LessonPage({ params }: {
 
   const tracks = published && exams.filter(exam => published.examTracks.includes(exam.slug)).map(exam => exam.name);
   const lessonKey = published
-    ? `published:${slug}:v${published.version}`
+    ? `${approved ? "published" : "preview"}:${slug}:v${published.version}`
     : `${slug}:v${sample?.version}`;
 
   return (
@@ -50,7 +54,8 @@ export default async function LessonPage({ params }: {
       <section className="page-intro">
         {sample && <p className="eyebrow">MATHEMATICS / {sample.topic}</p>}
         <h1>{lesson.title}</h1>
-        {tracks && <p>{tracks.join(", ") || "No exam tracks selected"}</p>}
+        {approved && tracks && <p>{tracks.join(", ") || "No exam tracks selected"}</p>}
+        {preview && <p className="preview-notice">Learning preview · awaiting independent academic review. Not verified against an official exam syllabus.</p>}
         {sample?.status === "preview" && (
           <p className="preview-notice">Development sample · awaiting academic review. Not verified against any official exam syllabus.</p>
         )}
