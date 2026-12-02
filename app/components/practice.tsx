@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Question } from "../lib/lessons";
 
 type Answers = Record<string, number>;
@@ -13,6 +13,8 @@ export default function Practice({ questions, lessonKey, showAnswers = false }: 
   const key = "alice-practice:" + lessonKey;
   const [answers, setAnswers] = useState<Answers>({});
   const [ready, setReady] = useState(false);
+  const questionRefs = useRef<Record<string, HTMLFieldSetElement | null>>({});
+  const resultRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const valid: Answers = Object.create(null);
@@ -60,7 +62,7 @@ export default function Practice({ questions, lessonKey, showAnswers = false }: 
         const answered = Object.hasOwn(answers, question.id);
         const selected = answers[question.id];
         return (
-          <fieldset className="question" key={question.id}>
+          <fieldset className="question quiz-focus" key={question.id} tabIndex={-1} ref={el => { questionRefs.current[question.id] = el; }}>
             <legend>{index + 1}. {question.prompt}</legend>
             <div className="answers">
               {question.options.map((option, optionIndex) => {
@@ -85,13 +87,14 @@ export default function Practice({ questions, lessonKey, showAnswers = false }: 
             {answered && (
               <div role="status" className="feedback">
                 <strong>{selected === question.answer ? "Correct." : "Not quite."}</strong> {question.explanation}
+                <div className="quiz-actions"><button type="button" className="lx-next" onClick={() => { const next = questions[index + 1]; const unanswered = questions.find(q => !Object.hasOwn(answers, q.id)); const target = next ? questionRefs.current[next.id] : unanswered ? questionRefs.current[unanswered.id] : resultRef.current; target?.focus({ preventScroll: true }); target?.scrollIntoView({ block: "start", behavior: "auto" }); }}>{index + 1 < questions.length ? "Next question" : done === questions.length ? "See results" : "Review unanswered questions"}</button></div>
               </div>
             )}
           </fieldset>
         );
       })}
       {done === questions.length && (
-        <div className="tile" role="status">
+        <div className="tile quiz-focus" role="status" tabIndex={-1} ref={resultRef}>
           <h3>Practice complete</h3>
           <p>You answered {correct} of {questions.length} correctly. Revisit the {showAnswers ? "notes" : "examples"} before trying again.</p>
         </div>
