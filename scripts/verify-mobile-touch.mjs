@@ -28,6 +28,24 @@ for (const [name,engine] of [["webkit",webkit],["chromium",chromium]]) {
     for (const lesson of previewLessons) {
       await open(page,"/learn/lesson/"+lesson.slug);
       await page.locator('.lx-practice[data-interactive-ready="true"]').waitFor();
+      if (lesson.slug === "laws-of-indices") {
+        const lab=page.locator('.indices-lab[data-interactive-ready="true"]');
+        await lab.waitFor();
+        const initial=await lab.locator(".indices-expression").innerText();
+        await tap(lab.getByRole("button",{name:"Increase Base",exact:true}));
+        assert.notEqual(await lab.locator(".indices-expression").innerText(),initial);
+        for (const [label,index] of [["Multiply",0],["Divide",1],["Power of a power",2],["Zero index",1],["Negative index",2]]) {
+          const button=lab.getByRole("button",{name:label,exact:true});
+          await tap(button);
+          assert.equal(await button.getAttribute("aria-pressed"),"true");
+          await tap(lab.locator(".indices-options button").nth((index+1)%3));
+          assert.match(await lab.locator('[role="status"]').innerText(),/Not quite/);
+          await tap(lab.locator(".indices-options button").nth(index));
+          assert.match(await lab.locator('[role="status"]').innerText(),/Correct/);
+        }
+        assert.match(await lab.locator("small").innerText(),/5 of 5/);
+        await page.screenshot({path:"/tmp/mobile-"+name+"-indices-touch.png"});
+      }
       if (lesson.slug==="biology-cell-structure") {
         await page.locator('.cell-explorer[data-interactive-ready="true"]').waitFor();
         const cell = page.locator(".cell-explorer");
