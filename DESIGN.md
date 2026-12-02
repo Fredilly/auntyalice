@@ -69,3 +69,16 @@ Group compact rows within a single restrained surface, with hairline dividers in
 
 ## Approved school illustration direction (2026-12-02)
 Minimal editorial line art depicting Nigerian pupils and teachers, with simple expressive faces, African hairstyles, clean black outlines and flat restrained colour. Blue uniforms for primary and secondary pupils; yellow clothing for adult teachers. Avoid heavy shading, photorealism, generic oversized academic symbols and invented official uniform details. Generated illustrations are decorative, not documentary photographs.
+
+## Character illustrations (approved artwork)
+
+The school's own drawings are the only illustrations on the public site; they are never
+regenerated, recoloured or redrawn.
+
+- pupils in blue uniforms, adults in yellow, black line art, warm ivory ground
+- `campus/pupils-v1.webp`, `campus/adults-v1.webp` — 1280×640 plus a 640 variant, 61–63 KB
+- placements: homepage parent and student doors, Primary banner, Secondary banner and family
+  section, Admissions V2 welcome panel
+- every image declares intrinsic width/height and sits in a 2:1 box with `object-fit: contain`:
+  faces are never cropped and nothing shifts while loading
+- `tests/artwork.test.mjs` pins the exact bytes and asserts format, ratio, budget and guards

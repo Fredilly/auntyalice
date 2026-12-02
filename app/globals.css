@@ -448,3 +448,12 @@ footer a, .footer-inner a { max-width: 100%; overflow-wrap: anywhere; }
 .admission-faq details p{margin:0 0 16px;color:#655d55;line-height:1.55;font-size:.9rem}
 @media(min-width:620px){.admission-levels{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:900px){.admission-layout{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start;gap:24px}}
+
+/* Approved character illustrations: ivory ground, 2:1 box, faces never cropped, no shift. */
+.door-art-panel { margin: -8px -8px 14px; border-radius: 14px; overflow: hidden; background: #FAF3E6; }
+.door-art-panel img,
+.school-banner-art img,
+.school-family-art img,
+.admission-welcome-art img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: contain; }
+.school-banner-art, .school-family-art, .admission-welcome-art { margin: 0 0 12px; border-radius: 18px; overflow: hidden; background: #FAF3E6; }
+@media (min-width: 860px) { .admission-welcome { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; } }
