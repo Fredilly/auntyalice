@@ -69,3 +69,6 @@ Cookie-based workspace, lesson mutation, video preview, review decision and sess
 
 ## 2026-12-02 — Public Showcase school pages (proposed)
 Primary and Secondary use a shared editorial layout with distinct warm and academic palettes, original decorative learning illustrations, useful family enquiry prompts, and working admissions and school-life links. Repetitive empty cards removed. No new school facts, pupil photographs, services or infrastructure assumed. Browser acceptance covers 320/360/390/768/1440px on both engines; CI, screenshots, transfer measurements and live deployment remain pending. Next: admissions refinement and verified school media/contact details.
+
+## 2026-12-03 — Admissions V2 (proposed)
+Privacy-first enquiry composer with school-level handoff, multiple topic selections, optional note, visible message and explicit WhatsApp handoff or clipboard fallback. Removes pupil names, ages and contact fields. No backend, storage or fabricated contact details. Official WhatsApp number and school admission facts remain unconfirmed. Mobile and wider acceptance assertions added; CI, screenshots, transfer measurements and production verification pending. Artwork integration is a separate workstream.
