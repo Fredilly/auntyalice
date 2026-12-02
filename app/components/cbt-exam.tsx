@@ -22,7 +22,7 @@ export type Question = {
 type Saved = { answers: Record<string, number>; flags: string[]; index: number; left?: number; done?: boolean; savedAt?: number };
 type TopicRow = { slug: string; lesson: string; total: number; correct: number };
 
-export default function CbtExam({ questions, minutes = 30, subjectName, chooser }: { questions: Question[]; minutes?: number; subjectName?: string; chooser?: React.ReactNode }) {
+export default function CbtExam({ questions, minutes = 30, subjectName, chooser, preview = false }: { questions: Question[]; minutes?: number; subjectName?: string; chooser?: React.ReactNode; preview?: boolean }) {
   const total = questions.length;
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [flags, setFlags] = useState<string[]>([]);
@@ -36,7 +36,7 @@ export default function CbtExam({ questions, minutes = 30, subjectName, chooser 
   const [reason, setReason] = useState("");
   const tick = useRef<ReturnType<typeof setInterval> | null>(null);
   // one saved attempt per subject and question set, so papers never resume over each other
-  const KEY = paperKey(subjectName, questions);
+  const KEY = paperKey((preview ? "preview:" : "approved:") + (subjectName ?? "all") + ":" + minutes, questions);
 
   // restore an interrupted sitting
   useEffect(() => {
@@ -128,7 +128,7 @@ export default function CbtExam({ questions, minutes = 30, subjectName, chooser 
     return (
       <section className="cbt-shell">
         {chooser}
-        <h1 className="cbt-title">{subjectName ?? "Mathematics"} mock examination</h1>
+        <h1 className="cbt-title">{subjectName ?? "Mathematics"} {total < 20 ? "topic practice" : "mock examination"}</h1>
         <p className="cbt-note">{total} questions · {minutes} minutes · you may flag questions and return to them. Answers save as you go, so you can stop and come back.</p>
         <p className="cbt-note cbt-soft">Every question comes from a lesson in the Academy, and every answer is explained.</p>
         <button className="cbt-primary" onClick={() => { setRunning(true); persist({ answers: {}, flags: [], index: 0 }); }}>
@@ -145,6 +145,7 @@ export default function CbtExam({ questions, minutes = 30, subjectName, chooser 
           <div>
             <p className="cbt-kicker">{reason}</p>
             <h1 className="cbt-title">{result.correct} / {result.total}</h1>
+            {preview && <p className="cbt-note">Preview result · not an official grade</p>}
             <p className="cbt-note">{result.percent}% · {submittedAt?.toLocaleTimeString?.() ?? ""}</p>
           </div>
           <a className="cbt-primary" href="/learn">Back to lessons</a>
