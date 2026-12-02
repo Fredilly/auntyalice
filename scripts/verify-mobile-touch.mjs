@@ -29,6 +29,22 @@ for (const [name,engine] of selected) {
     page.setDefaultTimeout(8000);
     const errors = [];
     page.on("pageerror",error=>errors.push({url:page.url(),message:error.message,stack:error.stack}));
+    // Public school routes: verify narrow phone and wider layouts, then admissions navigation.
+    for (const width of [320,360,390,768,1440]) {
+      await page.setViewportSize({width,height:800});
+      for (const level of ["primary","secondary"]) {
+        await open(page,"/"+level);
+        const school=page.locator(".school-showcase");
+        assert.equal(await school.locator("h1").count(),1);
+        assert.equal(await school.locator(".school-theme").count(),3);
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),level+" overflow at "+width);
+        assert.ok((await school.locator(".school-apply").first().boundingBox()).height>=48);
+        if(width===360||width===1440) await page.screenshot({path:(process.env.MOBILE_SCREENSHOT_DIR||"/tmp")+"/mobile-"+name+"-"+level+"-"+width+".png"});
+        await tap(school.locator(".school-apply").first());
+        await page.waitForURL("**/admissions");
+      }
+    }
+    await page.setViewportSize(viewport);
     for (const lesson of previewLessons) {
       await open(page,"/learn/lesson/"+lesson.slug);
       await page.locator('.lx-practice[data-interactive-ready="true"]').waitFor();
