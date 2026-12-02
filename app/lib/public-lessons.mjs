@@ -1,4 +1,5 @@
 import { withDatabase } from "./db.mjs";
+import { previewLessons } from "./preview-library.mjs";
 
 /**
  * Acceptance-test artefacts live in the same table as real lessons. They must never
@@ -24,9 +25,14 @@ export async function databaseReachable() {
 
 /** Published lessons with their metadata, for the learning dashboard. */
 export async function listPublishedLessons() {
-  if (!process.env.DATABASE_URL) return [];
-  try {
-    const { rows } = await query("select slug, content from academy.public_lessons order by slug");
+  let rows = [];
+  if (process.env.DATABASE_URL) {
+    try { ({ rows } = await query("select slug, content from academy.public_lessons order by slug")); }
+    catch (error) { if (error?.code !== "42P01") throw error; }
+  }
+  const approved = new Set(rows.map(row => row.slug));
+  rows = [...rows, ...previewLessons.filter(row => !approved.has(row.slug))];
+  {
     return rows.filter((row) => !isFixture(row.slug)).map((row) => {
       const content = row.content ?? {};
       // explicit metadata travels with the lesson; the slug is a legacy fallback only
@@ -34,15 +40,13 @@ export async function listPublishedLessons() {
       const exams = Array.isArray(content.examTracks) && content.examTracks.length ? content.examTracks : [];
       return {
         slug: row.slug,
+        preview: !approved.has(row.slug),
         subject,
         title: content.title ?? row.slug,
         questions: Array.isArray(content.questions) ? content.questions.length : 0,
         exam: exams.length ? exams.map((e) => String(e).toUpperCase()).join(", ") : "Academy",
       };
     });
-  } catch (error) {
-    if (error?.code === "42P01") return [];
-    throw error;
   }
 }
 
