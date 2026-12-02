@@ -14,8 +14,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: npm
       # npm ci installs exactly the committed lockfile and fails if it is out of sync
-      - run: npm ci --no-audit --no-fund
+      - name: Install locked dependencies
+        timeout-minutes: 4
+        run: npm ci --no-audit --no-fund --prefer-offline --fetch-retries=2 --fetch-retry-mintimeout=2000 --fetch-retry-maxtimeout=10000 --fetch-timeout=45000
       - run: node --test tests/practice-paper.test.mjs
       - run: npm run typecheck
       - run: npm run build:worker
@@ -70,7 +73,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm ci --no-audit --no-fund
+          cache: npm
+      - name: Install locked dependencies
+        timeout-minutes: 4
+        run: npm ci --no-audit --no-fund --prefer-offline --fetch-retries=2 --fetch-retry-mintimeout=2000 --fetch-retry-maxtimeout=10000 --fetch-timeout=45000
       - name: Rehearsal - first run
         env:
           REHEARSAL_CONFIRM: throwaway
@@ -116,7 +122,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm ci --no-audit --no-fund
+          cache: npm
+      - name: Install locked dependencies
+        timeout-minutes: 4
+        run: npm ci --no-audit --no-fund --prefer-offline --fetch-retries=2 --fetch-retry-mintimeout=2000 --fetch-retry-maxtimeout=10000 --fetch-timeout=45000
       - name: Apply migrations
         run: |
           for f in 001_publishing 002_publishing_security 003_past_papers; do
@@ -152,9 +161,10 @@ jobs:
           CHROME_PATH: /usr/bin/google-chrome
         run: node scripts/verify-lessons-mobile.mjs
       - name: Install isolated browser test runner
+        timeout-minutes: 5
         if: matrix.suite != 'render-and-staff'
         run: |
-          npm install --prefix /tmp/alice-browser --no-audit --no-fund playwright@1.56.1
+          npm install --prefix /tmp/alice-browser --no-audit --no-fund --prefer-offline --fetch-retries=2 --fetch-retry-mintimeout=2000 --fetch-retry-maxtimeout=10000 --fetch-timeout=45000 playwright@1.56.1
           /tmp/alice-browser/node_modules/.bin/playwright install --with-deps ${{ matrix.suite }}
       - name: Mobile touch acceptance
         if: matrix.suite != 'render-and-staff'
