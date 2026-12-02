@@ -91,7 +91,11 @@ jobs:
     # Renders a real lesson at 360px in Chromium. A page returning 200 proves nothing;
     # this asserts MathML, objectives, mistakes, revealed steps and no overflow.
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [render-and-staff, webkit, chromium]
     services:
       postgres:
         image: postgres:16
@@ -142,20 +146,25 @@ jobs:
       # step failed to publish returns 404 and fails this step, so a missing lesson can
       # never be skipped quietly.
       - name: 360px rendering gate
+        if: matrix.suite == 'render-and-staff'
         env:
           BASE: http://localhost:3000
           CHROME_PATH: /usr/bin/google-chrome
         run: node scripts/verify-lessons-mobile.mjs
       - name: Install isolated browser test runner
+        if: matrix.suite != 'render-and-staff'
         run: |
           npm install --prefix /tmp/alice-browser --no-audit --no-fund playwright@1.56.1
-          /tmp/alice-browser/node_modules/.bin/playwright install --with-deps webkit chromium
-      - name: Mobile touch acceptance (WebKit and Chromium)
+          /tmp/alice-browser/node_modules/.bin/playwright install --with-deps ${{ matrix.suite }}
+      - name: Mobile touch acceptance
+        if: matrix.suite != 'render-and-staff'
         env:
           BASE: http://localhost:3000
           PLAYWRIGHT_MODULE: /tmp/alice-browser/node_modules/playwright/index.mjs
+          TOUCH_ENGINE: ${{ matrix.suite }}
         run: node scripts/verify-mobile-touch.mjs
       - name: Staff curriculum acceptance
+        if: matrix.suite == 'render-and-staff'
         env:
           CI_FIXTURE: "1"
           BASE: http://localhost:3000
@@ -164,7 +173,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: mobile-screenshots
+          name: mobile-screenshots-${{ matrix.suite }}
           path: |
             /tmp/mobile-*.png
             /tmp/staff-*.png
