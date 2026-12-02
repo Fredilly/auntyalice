@@ -155,9 +155,49 @@ export default function BlocksEditor({ blocks, setBlocks, editable }: {
                   )}
 
                   {block.type === "mistakes" && (
-                    <textarea rows={6} disabled={!editable} value={JSON.stringify(block.items ?? [], null, 2)}
-                      onChange={(e) => { try { update(index, { items: JSON.parse(e.target.value) }); } catch { /* keep typing */ } }}
-                      aria-label="Common mistakes" />
+                    <div className="mistake-list">
+                      {((block.items ?? []) as { wrong?: string; why?: string; right?: string }[]).map((item, m) => (
+                        <fieldset key={m} className="mistake-item">
+                          <legend>Mistake {m + 1}</legend>
+                          <label>The wrong idea
+                            <input disabled={!editable} value={item.wrong ?? ""}
+                              onChange={(e) => {
+                                const items = [...((block.items ?? []) as object[])];
+                                items[m] = { ...item, wrong: e.target.value };
+                                update(index, { items });
+                              }} />
+                          </label>
+                          <label>Why it fails
+                            <input disabled={!editable} value={item.why ?? ""}
+                              onChange={(e) => {
+                                const items = [...((block.items ?? []) as object[])];
+                                items[m] = { ...item, why: e.target.value };
+                                update(index, { items });
+                              }} />
+                          </label>
+                          <label>What to write instead
+                            <input disabled={!editable} value={item.right ?? ""}
+                              onChange={(e) => {
+                                const items = [...((block.items ?? []) as object[])];
+                                items[m] = { ...item, right: e.target.value };
+                                update(index, { items });
+                              }} />
+                          </label>
+                          {editable && (
+                            <button type="button" className="staff-secondary"
+                              onClick={() => update(index, { items: ((block.items ?? []) as object[]).filter((_, i) => i !== m) })}>
+                              Remove mistake
+                            </button>
+                          )}
+                        </fieldset>
+                      ))}
+                      {editable && (
+                        <button type="button" className="staff-secondary"
+                          onClick={() => update(index, { items: [...((block.items ?? []) as object[]), { wrong: "", why: "", right: "" }] })}>
+                          + Add mistake
+                        </button>
+                      )}
+                    </div>
                   )}
 
                   {problems.length > 0 && (

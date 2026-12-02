@@ -3,6 +3,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import { examTracks, workspaceUnavailable, type LessonBlock, type LessonDraft, type PracticeQuestion } from "../../../lib/staff-workspace.mjs";
 import BlocksEditor, { blockProblems } from "./blocks-editor";
+import BlocksPreview from "./blocks-preview";
 import VideoPreview from "./video-preview";
 
 const examLabels = {
@@ -88,6 +89,12 @@ export default function LessonEditor({
 }) {
   const [questions, setQuestions] = useState(initialDraft.questions);
   const [blocks, setBlocks] = useState<LessonBlock[]>(initialDraft.blocks ?? []);
+  type Mapping = { exam: string; syllabusEdition: string; objectiveReference: string; sourceUrl: string };
+  const [mappings, setMappings] = useState<Mapping[]>(
+    ((initialDraft as { syllabusMappings?: Mapping[] }).syllabusMappings ?? []).length
+      ? (initialDraft as { syllabusMappings?: Mapping[] }).syllabusMappings as Mapping[]
+      : [{ exam: "waec", syllabusEdition: "", objectiveReference: "", sourceUrl: "" }],
+  );
   const [videoUrl, setVideoUrl] = useState(initialDraft.videoId
     ? `https://www.youtube.com/watch?v=${initialDraft.videoId}` : "");
   const [revision, setRevision] = useState(revisionId);
@@ -149,6 +156,7 @@ export default function LessonEditor({
             notes: form.get("notes"),
             questions,
             blocks,
+            syllabusMappings: mappings.filter((m) => m.objectiveReference.trim() && m.sourceUrl.trim() && m.syllabusEdition.trim()),
           },
         }),
       });
@@ -229,6 +237,51 @@ export default function LessonEditor({
           </label>
         </section>
         <BlocksEditor blocks={blocks} setBlocks={setBlocks} editable={canEdit} />
+
+        <details className="staff-panel">
+          <summary>Preview as a student sees it</summary>
+          <div className="staff-fields">
+            <BlocksPreview blocks={blocks} />
+          </div>
+        </details>
+
+        <section className="staff-panel">
+          <h2>Syllabus mapping</h2>
+          <p className="muted">Reviewers check the lesson against these objectives. Submission is refused without at least one complete mapping.</p>
+          {mappings.map((mapping, index) => (
+            <fieldset key={index} className="mapping-row">
+              <legend>Mapping {index + 1}</legend>
+              <label>Exam
+                <select disabled={!editable} value={mapping.exam}
+                  onChange={(e) => setMappings((all) => all.map((m, i) => i === index ? { ...m, exam: e.target.value } : m))}>
+                  {examTracks.map((exam) => <option key={exam} value={exam}>{examLabels[exam]}</option>)}
+                </select>
+              </label>
+              <label>Syllabus edition
+                <input disabled={!editable} value={mapping.syllabusEdition} placeholder="2021-2025"
+                  onChange={(e) => setMappings((all) => all.map((m, i) => i === index ? { ...m, syllabusEdition: e.target.value } : m))} />
+              </label>
+              <label>Objective reference
+                <input disabled={!editable} value={mapping.objectiveReference} placeholder="e.g. Number and numeration"
+                  onChange={(e) => setMappings((all) => all.map((m, i) => i === index ? { ...m, objectiveReference: e.target.value } : m))} />
+              </label>
+              <label>Source (HTTPS)
+                <input disabled={!editable} type="url" value={mapping.sourceUrl} placeholder="https://www.waecnigeria.org/"
+                  onChange={(e) => setMappings((all) => all.map((m, i) => i === index ? { ...m, sourceUrl: e.target.value } : m))} />
+              </label>
+              {editable && mappings.length > 1 && (
+                <button type="button" className="staff-secondary"
+                  onClick={() => setMappings((all) => all.filter((_, i) => i !== index))}>Remove mapping</button>
+              )}
+            </fieldset>
+          ))}
+          {editable && (
+            <button type="button" className="staff-secondary"
+              onClick={() => setMappings((all) => [...all, { exam: "waec", syllabusEdition: "", objectiveReference: "", sourceUrl: "" }])}>
+              + Add mapping
+            </button>
+          )}
+        </section>
         <details className="staff-panel" ref={disclosure}>
           <summary>Practice questions ({questions.length})</summary>
           <div className="staff-fields staff-practice">

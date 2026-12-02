@@ -364,3 +364,14 @@ ul.staff-alert {
 .block-body input, .block-body textarea { width: 100%; padding: 10px; border: 1px solid #CFD8DC; border-radius: 10px; font: inherit; }
 .block-problems { margin: 0; padding-left: 18px; color: #B2450C; font-size: 14px; }
 .block-add { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Syllabus mapping and student preview */
+.mapping-row, .mistake-item { border: 1px solid #E6EDF0; border-radius: 12px; padding: 12px 14px; margin: 0 0 10px; display: grid; gap: 8px; }
+.mapping-row label, .mistake-item label { display: grid; gap: 6px; font-size: 14px; }
+.mapping-row input, .mapping-row select, .mistake-item input { width: 100%; min-height: 44px; padding: 10px; border: 1px solid #CFD8DC; border-radius: 10px; font: inherit; }
+.mistake-list { display: grid; gap: 10px; }
+.lesson-preview { max-width: 62ch; }
+.lesson-preview h2 { font-size: 20px; margin: 18px 0 8px; }
+.lesson-preview h3 { font-size: 17px; margin: 16px 0 6px; }
+.lesson-preview .lx-mistake { border-left: 4px solid #FF6B2C; padding: 6px 12px; margin: 8px 0; background: #FFF8F3; }
+.lesson-preview .lx-answer { background: #F4FBF9; border-left: 4px solid #0F7B6C; padding: 8px 12px; }
