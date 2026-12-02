@@ -41,7 +41,24 @@ for (const [name,engine] of selected) {
         assert.ok((await school.locator(".school-apply").first().boundingBox()).height>=48);
         if(width===360||width===1440) await page.screenshot({path:(process.env.MOBILE_SCREENSHOT_DIR||"/tmp")+"/mobile-"+name+"-"+level+"-"+width+".png"});
         await tap(school.locator(".school-apply").first());
-        await page.waitForURL("**/admissions");
+        await page.waitForURL(url=>url.pathname==="/admissions"&&url.searchParams.get("level")===level);
+        const enquiry=page.locator('.admission-enquiry[data-ready="true"]');
+        await enquiry.waitFor();
+        assert.equal(await enquiry.locator('input[name="level"][value="'+level+'"]').isChecked(),true);
+        await tap(enquiry.getByText("School fees",{exact:true}));
+        const message=enquiry.getByRole("textbox",{name:"Your enquiry message"});
+        assert.match(await message.inputValue(),/current school fees/);
+        assert.match(await message.inputValue(),new RegExp(level+" school admissions"));
+        await tap(enquiry.getByText("Arrange a school visit",{exact:true}));
+        assert.match(await message.inputValue(),/arrange a visit/);
+        await enquiry.locator(".admission-note textarea").fill("Are there available classes?");
+        assert.match(await message.inputValue(),/Are there available classes/);
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),"admissions overflow at "+width);
+        if(width===360||width===1440) await page.screenshot({path:(process.env.MOBILE_SCREENSHOT_DIR||"/tmp")+"/mobile-"+name+"-admissions-"+level+"-"+width+".png"});
+        if(await enquiry.getByRole("button",{name:"Copy enquiry message"}).count()){
+          await tap(enquiry.getByRole("button",{name:"Copy enquiry message"}));
+          await enquiry.getByRole("status").filter({hasText:/No enquiry has been sent/}).waitFor();
+        }
       }
     }
     await page.setViewportSize(viewport);
