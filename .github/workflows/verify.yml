@@ -16,6 +16,7 @@ jobs:
           node-version: '22'
       # npm ci installs exactly the committed lockfile and fails if it is out of sync
       - run: npm ci --no-audit --no-fund
+      - run: node --test tests/practice-paper.test.mjs
       - run: npm run typecheck
       - run: npm run build:worker
       - name: Smoke test Workers runtime
