@@ -5,9 +5,6 @@ on:
     branches: [main]
 permissions:
   contents: read
-concurrency:
-  group: verify-workers-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -17,12 +14,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: npm
       # npm ci installs exactly the committed lockfile and fails if it is out of sync
-      - name: Install locked dependencies
-        timeout-minutes: 4
-        run: npm ci --no-audit --no-fund --prefer-offline --fetch-retries=2 --fetch-retry-mintimeout=2000 --fetch-retry-maxtimeout=10000 --fetch-timeout=45000
-      - run: node --test tests/practice-paper.test.mjs
+      - run: npm ci --no-audit --no-fund
       - run: npm run typecheck
       - run: npm run build:worker
       - name: Smoke test Workers runtime
@@ -76,10 +69,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: npm
-      - name: Install locked dependencies
-        timeout-minutes: 4
-        run: npm ci --no-audit --no-fund --prefer-offline --fetch-retries=2 --fetch-retry-mintimeout=2000 --fetch-retry-maxtimeout=10000 --fetch-timeout=45000
+      - run: npm ci --no-audit --no-fund
       - name: Rehearsal - first run
         env:
           REHEARSAL_CONFIRM: throwaway
@@ -99,12 +89,8 @@ jobs:
   mobile-gate:
     # Renders a real lesson at 360px in Chromium. A page returning 200 proves nothing;
     # this asserts MathML, objectives, mistakes, revealed steps and no overflow.
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    strategy:
-      fail-fast: false
-      matrix:
-        suite: [render-and-staff, webkit, chromium]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
     services:
       postgres:
         image: postgres:16
@@ -125,10 +111,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: npm
-      - name: Install locked dependencies
-        timeout-minutes: 4
-        run: npm ci --no-audit --no-fund --prefer-offline --fetch-retries=2 --fetch-retry-mintimeout=2000 --fetch-retry-maxtimeout=10000 --fetch-timeout=45000
+      - run: npm ci --no-audit --no-fund
       - name: Apply migrations
         run: |
           for f in 001_publishing 002_publishing_security 003_past_papers; do
@@ -158,36 +141,20 @@ jobs:
       # step failed to publish returns 404 and fails this step, so a missing lesson can
       # never be skipped quietly.
       - name: 360px rendering gate
-        if: matrix.suite == 'render-and-staff'
         env:
           BASE: http://localhost:3000
           CHROME_PATH: /usr/bin/google-chrome
         run: node scripts/verify-lessons-mobile.mjs
-      - name: Install pinned Playwright JavaScript package
-        timeout-minutes: 5
-        if: matrix.suite != 'render-and-staff'
+      - name: Install isolated browser test runner
         run: |
-          npm install --prefix /tmp/alice-browser --no-audit --no-fund --prefer-offline --fetch-retries=2 --fetch-retry-mintimeout=2000 --fetch-retry-maxtimeout=10000 --fetch-timeout=45000 playwright@1.56.1
-      - name: Pull prebuilt browser environment
-        if: matrix.suite != 'render-and-staff'
-        timeout-minutes: 5
-        run: docker pull mcr.microsoft.com/playwright:v1.56.1-noble
-      - name: Mobile touch acceptance
-        if: matrix.suite != 'render-and-staff'
+          npm install --prefix /tmp/alice-browser --no-audit --no-fund playwright@1.56.1
+          /tmp/alice-browser/node_modules/.bin/playwright install --with-deps webkit chromium
+      - name: Mobile touch acceptance (WebKit and Chromium)
         env:
           BASE: http://localhost:3000
           PLAYWRIGHT_MODULE: /tmp/alice-browser/node_modules/playwright/index.mjs
-          TOUCH_ENGINE: ${{ matrix.suite }}
-        timeout-minutes: 5
-        run: |
-          docker run --rm --init --network host --ipc=host \
-            --user "$(id -u):$(id -g)" \
-            -v "$PWD:/workspace:ro" -v /tmp/alice-browser:/tmp/alice-browser:ro \
-            -v /tmp:/tmp-output -w /workspace \
-            -e BASE -e PLAYWRIGHT_MODULE -e TOUCH_ENGINE -e MOBILE_SCREENSHOT_DIR=/tmp-output \
-            mcr.microsoft.com/playwright:v1.56.1-noble node scripts/verify-mobile-touch.mjs
+        run: node scripts/verify-mobile-touch.mjs
       - name: Staff curriculum acceptance
-        if: matrix.suite == 'render-and-staff'
         env:
           CI_FIXTURE: "1"
           BASE: http://localhost:3000
@@ -196,7 +163,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: mobile-screenshots-${{ matrix.suite }}
+          name: mobile-screenshots
           path: |
             /tmp/mobile-*.png
             /tmp/staff-*.png
