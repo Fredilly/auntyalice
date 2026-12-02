@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { listPublishedLessons } from "../../lib/public-lessons.mjs";
+import { listLearningLessons } from "../../lib/public-lessons.mjs";
 import { readQuery, matchLessons } from "../../lib/lesson-search.mjs";
 
 export const dynamic = "force-dynamic";
@@ -22,7 +22,7 @@ export default async function SearchPage({ searchParams }: { searchParams?: Prom
   let lessons: Lesson[] = [];
   let failed = false;
   try {
-    lessons = (await listPublishedLessons()) as Lesson[];
+    lessons = (await listLearningLessons()) as Lesson[];
   } catch {
     failed = true;
   }
