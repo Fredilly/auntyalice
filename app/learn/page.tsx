@@ -45,6 +45,7 @@ export default async function Academy() {
         </a>
       </nav>
 
+      <p className="preview-notice">Learning previews are available while independent academic review is pending. Preview lessons are not verified against official exam syllabuses.</p>
       <LearningDashboard lessons={lessons} />
     </main>
   );
