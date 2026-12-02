@@ -14,8 +14,8 @@ export default function Contact() {
         <p className="eyebrow">Contact</p>
         <h1>Talk to the school.</h1>
         <p>
-          {school.name}, {school.location}. For admissions questions, the enquiry form reaches the
-          school office directly and is the quickest way to get a reply.
+          {school.name}, {school.location}. Admissions questions are best sent through the
+          enquiry form, which opens a message you send straight from your own phone.
         </p>
       </section>
 
