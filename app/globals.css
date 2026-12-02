@@ -371,6 +371,17 @@ footer a, .footer-inner a { max-width: 100%; overflow-wrap: anywhere; }
 .door-art-panel { margin: -8px -8px 14px; border-radius: 14px; overflow: hidden; background: #FAF3E6; }
 .door-art-panel img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: contain; }
 
+/* Approved artwork on the school pages: side-by-side on desktop, stacked on mobile. */
+.school-banner-split { display: grid; gap: 22px; align-items: center; }
+.school-banner-art { margin: 0; border-radius: 18px; overflow: hidden; background: #FAF3E6; }
+.school-banner-art img, .school-family-art img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: contain; }
+.school-family { display: grid; gap: 20px; align-items: center; }
+.school-family-art { margin: 0; border-radius: 18px; overflow: hidden; background: #FAF3E6; }
+@media (min-width: 860px) {
+  .school-banner-split { grid-template-columns: 1.05fr 1fr; }
+  .school-family { grid-template-columns: 1fr 1fr; }
+}
+
 /* Approved character illustrations: ivory ground, 2:1 box, faces never cropped. */
 .door-art-panel { margin: -8px -8px 14px; border-radius: 14px; overflow: hidden; background: #FAF3E6; }
 .door-art-panel img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: contain; }
