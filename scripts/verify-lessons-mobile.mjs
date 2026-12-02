@@ -205,7 +205,7 @@ try {
     check(`${lesson.slug}: practice questions available`, Number.isInteger(count) && count > 0);
     for (let n = 0; n < count; n++) {
       const tap = async (selector) => {
-        const point = await js(`(() => { const el=document.querySelector(${JSON.stringify(selector)}); if(!el || el.disabled) return null; el.scrollIntoView({block:'center'}); const r=el.getBoundingClientRect(); const x=r.left+r.width/2,y=r.top+r.height/2; const hit=document.elementFromPoint(x,y); return hit && el.contains(hit)?{x,y}:null; })()`);
+        const point = await js(`(() => { const el=document.querySelector(${JSON.stringify(selector)}); if(!el || el.disabled) return null; el.scrollIntoView({block:'center',behavior:'instant'}); const r=el.getBoundingClientRect(); const x=r.left+r.width/2,y=r.top+r.height/2; const hit=document.elementFromPoint(x,y); return hit && el.contains(hit)?{x,y}:null; })()`);
         if (!point) return false;
         await send("Input.dispatchMouseEvent", {type:"mousePressed",button:"left",clickCount:1,...point});
         await send("Input.dispatchMouseEvent", {type:"mouseReleased",button:"left",clickCount:1,...point});
