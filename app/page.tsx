@@ -45,11 +45,18 @@ export default function Home() {
           <p>Primary and secondary school, plus a free academy for the exams that decide what comes next.</p>
           <div className="actions">
             <Link className="cta" href="/admissions">Start an enquiry</Link>
-            <Link className="outline-cta" href="/learn">Study for exams</Link>
+            <Link className="outline-cta" href="/learn">Open the Academy</Link>
           </div>
         </div>
-        <span className="hero-note">01 / THE AUNTY ALICE EXPERIENCE</span>
       </section>
+
+      <div className="shell">
+        <ul className="proof-band" aria-label="At a glance">
+          <li><strong>WAEC · NECO · JAMB</strong><span>Exam preparation</span></li>
+          <li><strong>BECE · Common Entrance</strong><span>Junior and primary</span></li>
+          <li><strong>36 lessons, free</strong><span>No account needed</span></li>
+        </ul>
+      </div>
 
       <div className="shell">
         <section className="section door-section">

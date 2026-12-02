@@ -296,3 +296,28 @@ footer a, .footer-inner a { max-width: 100%; overflow-wrap: anywhere; }
 .contact-list { list-style: none; padding: 0; display: grid; gap: 12px; max-width: 520px; }
 .contact-list li { display: grid; gap: 4px; }
 .contact-list .muted { font-size: 14px; }
+
+/* Presentation pass: the page a school owner shows to a parent. Facts we can stand behind,
+   an editorial hero, and school doors that read as destinations rather than cards. */
+.hero { padding: clamp(46px, 11vw, 96px) 0 clamp(40px, 9vw, 72px) !important; }
+.hero h1 { font-size: clamp(2.9rem, 8.4vw, 6.4rem) !important; line-height: .98 !important; letter-spacing: -.06em !important; }
+.hero h1 em { font-style: italic; }
+.hero p:not(.eyebrow) { font-size: clamp(1.05rem, 1.9vw, 1.28rem) !important; max-width: 34ch !important; }
+.proof-band { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin: -28px 0 0; padding: 0;
+  background: #E6EDF0; border-radius: 16px; overflow: hidden; position: relative; z-index: 2; }
+.proof-band li { background: #fff; padding: 18px 16px; display: grid; gap: 4px; }
+.proof-band strong { font-size: 15px; color: #1F2A2E; line-height: 1.3; }
+.proof-band span { font-size: 12px; color: #6B7B80; }
+@media (max-width: 620px) {
+  .proof-band { grid-template-columns: 1fr; margin-top: -20px; }
+}
+.door-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+.door { border-radius: 20px; padding: 26px 24px; min-height: 240px; display: flex; flex-direction: column; gap: 10px;
+  text-decoration: none; transition: transform .18s ease, box-shadow .18s ease; }
+.door:hover, .door:focus-visible { transform: translateY(-3px); box-shadow: 0 18px 40px #1411101f; }
+.door h2 { font-size: clamp(1.35rem, 2.6vw, 1.7rem); line-height: 1.15; margin: 4px 0 2px; }
+.door p { margin: 0; font-size: 15px; line-height: 1.5; opacity: .92; }
+.door-action { margin-top: auto; font-weight: 700; font-size: 14px; }
+.door-primary { background: #FFF1E2; color: #4A2A12; }
+.door-secondary { background: #16302E; color: #EAF4F1; }
+.door-academy { background: #0F7B6C; color: #F2FBF8; }
