@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import CellExplorer from "./cell-explorer";
+import IndicesExplorer from "./indices-explorer";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { MathBlock, MathInline, InlineProse, Prose } from "./math";
 import { recordAnswers } from "../lib/progress";
@@ -12,7 +13,7 @@ export type Block =
   | { type: "section"; heading: string; paras?: string[]; math?: string; note?: string }
   | { type: "worked"; title: string; steps: { text?: string; math?: string }[]; answer?: string }
   | { type: "mistakes"; items: { wrong: string; why: string; right: string }[] }
-  | { type: "demo"; kind: "cell-parts"; caption?: string }
+  | { type: "demo"; kind: "cell-parts" | "indices"; caption?: string }
   | { type: "figure"; svg: string; caption?: string }
   | { type: "practice"; questions: { id: string; prompt: string; options: string[]; answer: number; explanation: string }[] };
 
@@ -94,6 +95,7 @@ export default function LessonExperience({ slug, blocks, preview = false }: { sl
               {block.paras?.map((p) => <Prose key={p} text={p} />)}
               {block.math ? <MathBlock tex={block.math} /> : null}
               {block.note ? <Prose className="lx-note" text={block.note} /> : null}
+              {slug === "laws-of-indices" && block.heading === "The five laws" && !blocks.some(b => b.type === "demo" && b.kind === "indices") && <IndicesExplorer />}
             </section>
           );
         }
@@ -122,6 +124,8 @@ export default function LessonExperience({ slug, blocks, preview = false }: { sl
             </section>
           );
         }
+
+        if (block.type === "demo" && block.kind === "indices") return <IndicesExplorer key={i} />;
 
         if (block.type === "demo" && block.kind === "cell-parts") {
           return <CellExplorer key={i} />;
