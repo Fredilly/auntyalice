@@ -200,6 +200,28 @@ try {
     check(`${lesson.slug}: no horizontal overflow`, report.docWidth <= report.viewWidth + 1,
       `${report.docWidth}px vs ${report.viewWidth}px · widest ${report.widest.sel} ${report.widest.w}px`);
 
+    // Real hit-testing, not DOM click(): a fixed nav covering the button must fail.
+    const count = await js("Number(document.querySelector('.lx-count')?.textContent.split('/')[1])");
+    check(`${lesson.slug}: practice questions available`, Number.isInteger(count) && count > 0);
+    for (let n = 0; n < count; n++) {
+      const tap = async (selector) => {
+        const point = await js(`(() => { const el=document.querySelector(${JSON.stringify(selector)}); if(!el || el.disabled) return null; el.scrollIntoView({block:'center'}); const r=el.getBoundingClientRect(); const x=r.left+r.width/2,y=r.top+r.height/2; const hit=document.elementFromPoint(x,y); return hit && el.contains(hit)?{x,y}:null; })()`);
+        if (!point) return false;
+        await send("Input.dispatchMouseEvent", {type:"mousePressed",button:"left",clickCount:1,...point});
+        await send("Input.dispatchMouseEvent", {type:"mouseReleased",button:"left",clickCount:1,...point});
+        await sleep(150);
+        return true;
+      };
+      const selectedAnswer = await tap(".lx-option:not(:disabled)");
+      check(`${lesson.slug}: question ${n+1} answer tappable`, selectedAnswer);
+      if (!selectedAnswer) break;
+      check(`${lesson.slug}: answer feedback`, await js("!!document.querySelector('.lx-feedback')"));
+      const advanced = await tap(".quiz-actions .lx-next");
+      check(`${lesson.slug}: question ${n+1} next tappable`, advanced);
+      if (!advanced) break;
+      check(`${lesson.slug}: progression`, await js(n+1===count ? "!!document.querySelector('.lx-done-score')" : `document.querySelector('.lx-count').textContent.trim().startsWith('${n+2} /')`));
+    }
+
     const { data } = await send("Page.captureScreenshot", { format: "png" });
     writeFileSync(`/tmp/mobile-${lesson.slug}.png`, Buffer.from(data, "base64"));
   }
