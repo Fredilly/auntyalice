@@ -61,7 +61,7 @@ export default function SchoolPage({level}:{level:"primary"|"secondary"}) {
       <div className="school-showcase-copy">
         <p className="eyebrow">AUNTY ALICE · {c.label.toUpperCase()}</p>
         <h1>{c.title}</h1><p>{c.lead}</p>
-        <Link className="cta school-apply" href="/admissions">Explore admissions <IconArrow/></Link>
+        <Link className="cta school-apply" prefetch={false} href={`/admissions?level=${level}`}>Explore admissions <IconArrow/></Link>
         <Link className="school-quiet" href="/school-life">Discover school life <IconChevron/></Link>
       </div>
       <div className="school-showcase-art"><SchoolIllustration primary={primary}/></div>
@@ -72,12 +72,12 @@ export default function SchoolPage({level}:{level:"primary"|"secondary"}) {
     </section>
     <section className="school-showcase-section school-family" aria-labelledby="school-family-title">
       <div><p className="eyebrow">FOR FAMILIES</p><h2 id="school-family-title">Make an informed choice.</h2><p>Ask the school about the things that matter most to your child. Official class details, fees and term dates are being confirmed.</p></div>
-      <div className="school-family-questions"><h3>Questions to bring to your enquiry</h3><ul>{c.questions.map(q=><li key={q}><IconChevron/><span>{q}</span></li>)}</ul><Link className="school-quiet" href="/admissions">Start an enquiry <IconArrow/></Link></div>
+      <div className="school-family-questions"><h3>Questions to bring to your enquiry</h3><ul>{c.questions.map(q=><li key={q}><IconChevron/><span>{q}</span></li>)}</ul><Link className="school-quiet" prefetch={false} href={`/admissions?level=${level}`}>Start an enquiry <IconArrow/></Link></div>
     </section>
     <section className="school-showcase-section school-next" aria-label="Next steps">
       <Link className="school-next-card" href={`/${c.other}`}><div><h3>{c.next}</h3><p>Explore {c.other} school</p></div><IconChevron/></Link>
       <Link className="school-next-card" href="/learn"><div><h3>Keep learning with Alice Academy.</h3><p>Free lessons and examination practice</p></div><IconChevron/></Link>
     </section>
-    <section className="school-showcase-end"><h2>Find your child's next step.</h2><p>Explore admissions and ask about the right class for your child.</p><Link className="cta school-apply" href="/admissions">Explore admissions <IconArrow/></Link></section>
+    <section className="school-showcase-end"><h2>Find your child's next step.</h2><p>Explore admissions and ask about the right class for your child.</p><Link className="cta school-apply" prefetch={false} href={`/admissions?level=${level}`}>Explore admissions <IconArrow/></Link></section>
   </main>;
 }
