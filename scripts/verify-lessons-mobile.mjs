@@ -8,7 +8,6 @@
  *   BASE=http://localhost:3001 node scripts/verify-lessons-mobile.mjs
  */
 import { spawn } from "node:child_process";
-import { readFileSync } from "node:fs";
 import { writeFileSync } from "node:fs";
 
 
@@ -66,33 +65,19 @@ if (selected.length === 0) {
 // that were already applied server-side.
 const PROFILE = `/tmp/cdp-mobile-${Date.now()}`;
 const chrome = spawn(CHROME, ["--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
-  "--disable-dev-shm-usage", "--disable-application-cache",
-  // let Chrome choose the port and record it: a fixed port collides when a previous run
-  // has not released it, and the gate then reports "no debugging target" with no clue why
-  "--remote-debugging-port=0", `--user-data-dir=${PROFILE}`, "about:blank"], { stdio: "ignore" });
+  "--disable-application-cache", `--remote-debugging-port=${PORT}`, `--user-data-dir=${PROFILE}`, "about:blank"], { stdio: "ignore" });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function target() {
-  // Chrome writes the port it actually bound to. Reading it is the only reliable way to
-  // find the endpoint when the port is not fixed.
-  let port = 0;
-  for (let i = 0; i < 80 && !port; i++) {
-    try {
-      const first = readFileSync(`${PROFILE}/DevToolsActivePort`, "utf8").split("\n")[0];
-      port = Number(first) || 0;
-    } catch {}
-    if (!port) await sleep(250);
-  }
-  if (!port) throw new Error(`no debugging target: Chrome never opened a DevTools port (${CHROME})`);
   for (let i = 0; i < 60; i++) {
     try {
-      const list = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
+      const list = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json();
       const page = list.find((t) => t.type === "page");
       if (page?.webSocketDebuggerUrl) return page.webSocketDebuggerUrl;
     } catch {}
     await sleep(250);
   }
-  throw new Error(`no debugging target: port ${port} opened but no page target appeared`);
+  throw new Error("no debugging target");
 }
 
 // Node 22 ships a global WebSocket — no dependency needed, which matters in CI
@@ -220,7 +205,7 @@ try {
     check(`${lesson.slug}: practice questions available`, Number.isInteger(count) && count > 0);
     for (let n = 0; n < count; n++) {
       const tap = async (selector) => {
-        const point = await js(`(() => { const el=document.querySelector(${JSON.stringify(selector)}); if(!el || el.disabled) return null; el.scrollIntoView({block:'center',behavior:'instant'}); const r=el.getBoundingClientRect(); const x=r.left+r.width/2,y=r.top+r.height/2; const hit=document.elementFromPoint(x,y); return hit && el.contains(hit)?{x,y}:null; })()`);
+        const point = await js(`(() => { const el=document.querySelector(${JSON.stringify(selector)}); if(!el || el.disabled) return null; el.scrollIntoView({block:'center'}); const r=el.getBoundingClientRect(); const x=r.left+r.width/2,y=r.top+r.height/2; const hit=document.elementFromPoint(x,y); return hit && el.contains(hit)?{x,y}:null; })()`);
         if (!point) return false;
         await send("Input.dispatchMouseEvent", {type:"mousePressed",button:"left",clickCount:1,...point});
         await send("Input.dispatchMouseEvent", {type:"mouseReleased",button:"left",clickCount:1,...point});
