@@ -13,5 +13,5 @@ export default function AcademyAction({ href, title, description, icon, external
   const className = "av-action-row" + (secondary ? " av-action-secondary" : "");
   return external
     ? <a className={className} data-tone={tone} href={href} target="_blank" rel="noopener noreferrer" aria-label={title + " (opens in a new tab)"}>{content}</a>
-    : <Link className={className} data-tone={tone} href={href}>{content}</Link>;
+    : <Link prefetch={false} className={className} data-tone={tone} href={href}>{content}</Link>;
 }
