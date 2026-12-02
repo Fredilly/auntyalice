@@ -19,7 +19,7 @@ export type Question = {
   explanation?: string; lesson: string; slug: string;
 };
 
-type Saved = { answers: Record<string, number>; flags: string[]; index: number; left?: number; done?: boolean; savedAt?: number };
+type Saved = { answers: Record<string, number>; flags: string[]; index: number; left?: number; deadline?: number; done?: boolean; savedAt?: number };
 type TopicRow = { slug: string; lesson: string; total: number; correct: number };
 
 export default function CbtExam({ questions, minutes = 30, subjectName, chooser, preview = false }: { questions: Question[]; minutes?: number; subjectName?: string; chooser?: React.ReactNode; preview?: boolean }) {
@@ -48,13 +48,13 @@ export default function CbtExam({ questions, minutes = 30, subjectName, chooser,
       if (!state || state.done || !state.answers) return;
       if (Date.now() - (state.savedAt ?? 0) > 1000 * 60 * 60 * 12) return;
       const clean = sanitizeSaved(state, questions, minutes * 60);
-      if (clean.left <= 0) { window.localStorage.removeItem(KEY); return; }
+      if (typeof state.deadline === "number" && Number.isFinite(state.deadline)) clean.left = Math.max(0, Math.min(clean.left, Math.ceil((state.deadline - Date.now()) / 1000)));
       setSaved({ ...state, ...clean } as Saved);
     } catch {}
   }, []);
 
   const persist = useCallback((next: Partial<Saved>) => {
-    try { window.localStorage.setItem(KEY, JSON.stringify({ ...next, left: Math.max(0, Math.ceil((deadline.current - Date.now()) / 1000)), savedAt: Date.now() })); } catch {}
+    try { window.localStorage.setItem(KEY, JSON.stringify({ ...next, deadline: deadline.current, left: Math.max(0, Math.ceil((deadline.current - Date.now()) / 1000)), savedAt: Date.now() })); } catch {}
   }, []);
 
   const finish = useCallback((why: string) => {
@@ -74,8 +74,8 @@ export default function CbtExam({ questions, minutes = 30, subjectName, chooser,
       setLeft(seconds);
       if (seconds === 0) finish("Time is up — the paper was submitted automatically.");
     };
-    update();
     tick.current = setInterval(update, 250);
+    update();
     return () => { if (tick.current) clearInterval(tick.current); };
   }, [running, done, finish]);
 
@@ -115,7 +115,7 @@ export default function CbtExam({ questions, minutes = 30, subjectName, chooser,
           You answered {Object.keys(saved.answers).length} of {total} questions and have not submitted.
         </p>
         <div className="cbt-actions">
-          <button className="cbt-primary" onClick={() => { setAnswers(saved.answers); setFlags(saved.flags ?? []); setIndex(saved.index ?? 0); const remaining = saved.left ?? minutes * 60; deadline.current = Date.now() + remaining * 1000; setLeft(remaining); setSaved(null); setRunning(true); }}>
+          <button className="cbt-primary" onClick={() => { setAnswers(saved.answers); setFlags(saved.flags ?? []); setIndex(saved.index ?? 0); const remaining = Math.max(0, Math.min(saved.left ?? minutes * 60, typeof saved.deadline === "number" ? Math.ceil((saved.deadline - Date.now()) / 1000) : minutes * 60)); deadline.current = Date.now() + remaining * 1000; setLeft(remaining); setSaved(null); setRunning(true); }}>
             Continue where I stopped
           </button>
           <button className="cbt-ghost" onClick={() => { try { window.localStorage.removeItem(KEY); } catch {} setSaved(null); }}>
@@ -131,7 +131,7 @@ export default function CbtExam({ questions, minutes = 30, subjectName, chooser,
       <section className="cbt-shell">
         {chooser}
         <h1 className="cbt-title">{subjectName ?? "Mathematics"} {total < 20 ? "topic practice" : "mock examination"}</h1>
-        <p className="cbt-note">{total} questions · {minutes} minutes · you may flag questions and return to them. Answers save as you go, so you can stop and come back.</p>
+        <p className="cbt-note">{total} questions · {minutes} minutes · you may flag questions and return to them. Answers save on this device. You can resume an interrupted paper, but the timer keeps running.</p>
         <p className="cbt-note cbt-soft">Every question comes from a lesson in the Academy, and every answer is explained.</p>
         <button className="cbt-primary" onClick={() => { deadline.current = Date.now() + minutes * 60000; setRunning(true); persist({ answers: {}, flags: [], index: 0 }); }}>
           Start timed paper
