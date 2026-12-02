@@ -12,7 +12,7 @@ const doors = [
     href: "/admissions",
     kicker: "FOR PARENTS",
     title: "Is this the right school for my child?",
-    body: "Two schools in Mararaba. Start an enquiry and we answer with verified requirements, fees and a visit time.",
+    body: "Explore admissions for our primary and secondary schools in Mararaba.",
     action: "Admissions",
     tone: "door-primary",
   },
@@ -28,7 +28,7 @@ const doors = [
     href: "/primary",
     kicker: "OUR SCHOOL",
     title: "What is the school actually like?",
-    body: "Primary, secondary, clubs and the school farm — with what is confirmed and what is still being verified stated plainly.",
+    body: "Explore our primary and secondary school experiences.",
     action: "Explore the school",
     tone: "door-neutral",
   },
@@ -37,18 +37,17 @@ const doors = [
 export default function Home() {
   return (
     <main id="main">
-      <section className="hero">
-        <HeroMedia poster="/media/campus/texture-16x9.svg" />
+      <section className="hero campus-hero">
+        <HeroMedia poster="/media/campus/courtyard-v1.webp" />
         <div className="hero-content">
           <p className="eyebrow">MARARABA, NASARAWA · NIGERIA</p>
           <h1>Growing minds.<br /><em>Opening futures.</em></h1>
           <p>Primary and secondary school, plus a free academy for the exams that decide what comes next.</p>
           <div className="actions">
-            <Link className="cta" href="/admissions">Start an enquiry</Link>
-            <Link className="outline-cta" href="/learn">Study for exams</Link>
+            <Link className="cta" href="/admissions">Explore admissions</Link>
+            <Link className="outline-cta" href="/learn">Explore Alice Academy</Link>
           </div>
         </div>
-        <span className="hero-note">01 / THE AUNTY ALICE EXPERIENCE</span>
       </section>
 
       <div className="shell">
