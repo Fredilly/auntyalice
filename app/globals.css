@@ -309,3 +309,36 @@ footer a, .footer-inner a { max-width: 100%; overflow-wrap: anywhere; }
 .campus-hero .actions{margin-top:24px;gap:8px}
 .campus-hero .outline-cta{border:0;color:var(--blue);padding-left:0;text-decoration:underline;text-underline-offset:4px}
 @media(min-width:850px){.campus-hero{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);min-height:440px}.campus-hero .hero-content{align-self:center}.campus-hero .hero-media{height:100%;aspect-ratio:auto;min-height:440px}}
+
+/* Homepage only: quiet editorial typography and three illustrated product cards. */
+.home-page .campus-hero{max-width:1376px;margin-inline:auto;width:calc(100% - clamp(24px,5vw,64px));background:#fffdf9;border-color:#ece6de;border-radius:28px}
+.home-page .campus-hero h1{font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:-.065em;line-height:1.05;font-size:clamp(2.3rem,4.9vw,4.8rem)}
+.home-page .campus-hero h1 em{font-family:inherit;font-style:normal;font-weight:700;color:#b64b13}
+.home-page .campus-hero .hero-content{padding:clamp(24px,5vw,64px)}
+.home-page .campus-hero .hero-content>p:not(.eyebrow){color:#514c47;line-height:1.65}
+.home-page .campus-hero .cta{border-radius:100px;background:#f26b0f;color:#141110}
+.home-page .campus-hero .outline-cta{border:1px solid #d8e0e4;border-radius:100px;padding:13px 20px;text-decoration:none;background:#fff}
+.home-page .shell{width:min(1376px,100%);padding:0 clamp(12px,2.5vw,32px)}
+.home-page .door-section{padding:clamp(44px,6vw,88px) 0}
+.home-page .door-heading{text-align:center;max-width:600px;margin:0 auto 28px}
+.home-page .door-heading .eyebrow{color:#655d55;margin:0 0 8px;font-size:.69rem;letter-spacing:.12em}
+.home-page .door-heading h2{font-size:clamp(1.8rem,4vw,3rem);font-weight:700;letter-spacing:-.05em;line-height:1.12;margin:0 0 10px}
+.home-page .door-heading>p:last-child{margin:0;color:#655d55;font-size:1rem}
+.home-page .door-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,24px);margin-top:0}
+.home-page .door{display:flex;flex-direction:column;min-height:0;gap:0;background:#fff;color:#141110;border:1px solid #e5e1dc;border-radius:24px;padding:clamp(16px,2vw,24px);box-shadow:0 2px 8px #14111006;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.home-page .door-art-panel{display:grid;place-items:center;border-radius:16px;background:#fffbf7;min-height:112px;overflow:hidden;margin-bottom:22px}
+.home-page .door-dark .door-art-panel{background:#f4f8fd}
+.home-page .door-neutral .door-art-panel{background:#f5f9f4}
+.home-page .door-art{display:block;width:min(100%,260px);height:auto}
+.home-page .door .card-index{align-self:flex-start;color:#91400f;background:#fce8d9;border-radius:100px;padding:5px 11px;font-weight:700;font-size:.75rem;letter-spacing:0;text-transform:none;margin-bottom:12px}
+.home-page .door-dark .card-index{color:#175b77;background:#e3f0fa}
+.home-page .door-neutral .card-index{color:#315e3c;background:#e4f0e5}
+.home-page .door h3{font-size:clamp(1.3rem,2.1vw,1.65rem);font-weight:700;letter-spacing:-.045em;line-height:1.25;margin:0 0 10px}
+.home-page .door p{color:#655d55;font-size:.95rem;line-height:1.6;margin:0 0 24px}
+.home-page .door .door-action{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;color:#175b77;font-weight:700;font-size:.9rem}
+.home-page .door-arrow{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid #e2e6e9;font-size:1.25rem;line-height:1;flex-shrink:0}
+@media(hover:hover){.home-page .door:hover{transform:translateY(-3px);box-shadow:0 10px 28px #14111012;border-color:#c8c3bc}.home-page .door:hover .door-arrow{background:#e3f0fa}}
+.home-page .door:focus-visible{outline:3px solid #175b77;outline-offset:4px}
+@media(max-width:850px){.home-page .door-grid{grid-template-columns:1fr;max-width:560px;margin-inline:auto}.home-page .door-art-panel{min-height:104px;margin-bottom:18px}.home-page .door h3{font-size:1.5rem}.home-page .door-section{padding-inline:4px}}
+@media(max-width:620px){.home-page .campus-hero .actions{align-items:stretch;flex-direction:column;gap:10px}.home-page .campus-hero .actions a{justify-content:center}.home-page .campus-hero{border-radius:20px}.home-page .door{border-radius:20px}.home-page .door-heading{margin-bottom:24px}}
+@media(prefers-reduced-motion:reduce){.home-page .door{transition:none}.home-page .door:hover{transform:none}}
