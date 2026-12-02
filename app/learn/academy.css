@@ -377,3 +377,7 @@ html, body { overflow-x: clip; max-width: 100%; }
   .cell-lab-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"diagram" "controls" "detail"}
   .cell-explorer .cell-controls{margin-bottom:0}
 }
+
+.quiz-fallback article{border-top:1px solid #e9e3dd;padding:14px 0}
+.quiz-fallback summary{cursor:pointer;min-height:44px;padding:10px 0;color:#175b77;font-weight:600}
+.quiz-fallback li{margin:5px 0}
