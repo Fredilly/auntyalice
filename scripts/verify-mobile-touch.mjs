@@ -17,14 +17,17 @@ async function open(page,path) {
   assert.equal(response.status(),200,path);
 }
 
-for (const [name,engine] of [["webkit",webkit],["chromium",chromium]]) {
+const engines = [["webkit",webkit],["chromium",chromium]];
+const selected = process.env.TOUCH_ENGINE ? engines.filter(([name]) => name === process.env.TOUCH_ENGINE) : engines;
+assert.ok(selected.length, "Unknown TOUCH_ENGINE");
+for (const [name,engine] of selected) {
   const browser = await engine.launch();
   try {
     const context = await browser.newContext({ viewport, screen: viewport, deviceScaleFactor: 2, hasTouch:true, isMobile:true, serviceWorkers:"block" });
     const page = await context.newPage();
     page.setDefaultTimeout(8000);
     const errors = [];
-    page.on("pageerror",error=>errors.push(error.message));
+    page.on("pageerror",error=>errors.push({url:page.url(),message:error.message,stack:error.stack}));
     for (const lesson of previewLessons) {
       await open(page,"/learn/lesson/"+lesson.slug);
       await page.locator('.lx-practice[data-interactive-ready="true"]').waitFor();
@@ -99,6 +102,24 @@ for (const [name,engine] of [["webkit",webkit],["chromium",chromium]]) {
     await tap(page.getByRole("button",{name:"Next question"}));
     await tap(page.getByRole("button",{name:"Submit paper"}));
     await page.locator(".cbt-result-head").waitFor();
+    await open(page,"/learn/exam?subject=english");
+    await page.getByRole("button",{name:"Start timed paper"}).waitFor();
+    assert.match(await page.locator(".cbt-shell").innerText(),/20 questions · 20 minutes/i);
+    await tap(page.getByRole("button",{name:"Start timed paper"}));
+    await tap(page.locator(".cbt-option").first());
+    await tap(page.getByRole("button",{name:"Next question"}));
+    await page.reload();
+    await tap(page.getByRole("button",{name:"Continue where I stopped"}));
+    assert.match(await page.locator(".cbt-question .cbt-kicker").innerText(),/Question 2 of 20/i);
+    await tap(page.getByRole("button",{name:"Previous"}));
+    assert.equal(await page.locator(".cbt-option").first().getAttribute("aria-pressed"),"true");
+    await tap(page.getByRole("button",{name:"Submit",exact:true}));
+    await page.locator(".cbt-result-head").waitFor();
+    assert.equal(await page.locator(".cbt-review .cbt-q").count(),20);
+    await open(page,"/learn/exam?subject=biology");
+    assert.match(await page.locator(".cbt-shell").innerText(),/5 questions · 5 minutes/i);
+    assert.match(await page.locator(".preview-notice").innerText(),/awaiting independent academic review/i);
+    await page.screenshot({path:"/tmp/mobile-"+name+"-mock.png"});
     await open(page,"/learn/mock");
     await tap(page.getByRole("button",{name:"Start the mock"}));
     await tap(page.locator(".mock-option").first());

@@ -73,7 +73,7 @@ export default function LearningDashboard({ lessons }: Props) {
           <>
             <h2>{last.title}</h2>
             <p className="dash-muted">{last.exam} · {Math.min(summarise(state.lessons[last.slug]).answered, last.questions)} of {last.questions} {last.questions === 1 ? "question" : "questions"} answered</p>
-            <Link className="dash-btn" href={`/learn/lesson/${last.slug}`} onClick={() => recordVisit(last.slug)}>
+            <Link prefetch={false} className="dash-btn" href={`/learn/lesson/${last.slug}`} onClick={() => recordVisit(last.slug)}>
               Resume lesson <IconArrow className="dash-ico" />
             </Link>
           </>
@@ -81,7 +81,7 @@ export default function LearningDashboard({ lessons }: Props) {
           <>
             <h2>Find your gaps first.</h2>
             <p className="dash-muted">Ten minutes of diagnostic tells you what to study. No account needed.</p>
-            <Link className="dash-btn" href="/learn/diagnostic">Take the diagnostic <IconArrow className="dash-ico" /></Link>
+            <Link prefetch={false} className="dash-btn" href="/learn/diagnostic">Take the diagnostic <IconArrow className="dash-ico" /></Link>
           </>
         )}
       </section>
@@ -95,16 +95,16 @@ export default function LearningDashboard({ lessons }: Props) {
 
       {/* tools */}
       <section className="dash-tools" aria-label="Study tools">
-        <Link className="tool" href="/learn/diagnostic">
+        <Link prefetch={false} className="tool" href="/learn/diagnostic">
           <IconPulse className="tool-ico" /><span className="tool-name">Diagnostic</span><span className="tool-sub">Find weak topics</span>
         </Link>
-        <Link className="tool" href="/learn/revision">
+        <Link prefetch={false} className="tool" href="/learn/revision">
           <IconTarget className="tool-ico" /><span className="tool-name">Revision</span><span className="tool-sub">Drill one topic</span>
         </Link>
-        <Link className="tool" href="/learn/mock">
+        <Link prefetch={false} className="tool" href="/learn/mock">
           <IconClock className="tool-ico" /><span className="tool-name">Timed mock</span><span className="tool-sub">Exam conditions</span>
         </Link>
-        <Link className="tool" href="/learn/past-papers">
+        <Link prefetch={false} className="tool" href="/learn/past-papers">
           <IconDoc className="tool-ico" /><span className="tool-name">Past questions</span><span className="tool-sub">By exam &amp; year</span>
         </Link>
       </section>
@@ -126,7 +126,7 @@ export default function LearningDashboard({ lessons }: Props) {
             const pct = lesson.questions ? Math.round((done / lesson.questions) * 100) : 0;
             return (
               <li key={lesson.slug}>
-                <Link href={`/learn/lesson/${lesson.slug}`} className="lesson-row" onClick={() => recordVisit(lesson.slug)}>
+                <Link prefetch={false} href={`/learn/lesson/${lesson.slug}`} className="lesson-row" onClick={() => recordVisit(lesson.slug)}>
                   <span className={pct === 100 ? "lesson-state done" : "lesson-state"}>
                     {pct === 100 ? <IconCheck className="dash-ico" /> : pct > 0 ? <IconPlay className="dash-ico" /> : <IconBook className="dash-ico" />}
                   </span>

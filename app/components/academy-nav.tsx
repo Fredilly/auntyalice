@@ -33,7 +33,7 @@ export default function AcademyNav() {
       {items.map(({ href, label, Icon, match }) => {
         const active = match(path);
         return (
-          <Link key={href} href={href} aria-current={active ? "page" : undefined}>
+          <Link prefetch={false} key={href} href={href} aria-current={active ? "page" : undefined}>
             <span className="av-nav-icon">
               <Icon className="av-nav-glyph" />
             </span>
