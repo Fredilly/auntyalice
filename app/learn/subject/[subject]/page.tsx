@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { listPublishedLessons } from "../../../lib/public-lessons.mjs";
+import { listLearningLessons } from "../../../lib/public-lessons.mjs";
 import { SUBJECTS, subjectOfLesson, subjectName } from "../../../lib/subjects.mjs";
 
 export const dynamic = "force-dynamic";
@@ -17,7 +17,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ subjec
 
   let lessons: Lesson[] = [];
   try {
-    lessons = (await listPublishedLessons()) as Lesson[];
+    lessons = (await listLearningLessons()) as Lesson[];
   } catch {
     lessons = [];
   }
