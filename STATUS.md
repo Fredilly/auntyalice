@@ -66,3 +66,6 @@ Cookie-based workspace, lesson mutation, video preview, review decision and sess
   `laws-of-indices`, `percentages-and-profit`, plus the earlier `simultaneous-equations` and `m2-acceptance`.
 - Content is original, syllabus-tagged, with worked examples, five explained questions per lesson and a stated commonest-mistake line.
 - Verified: `/learn/lesson/laws-of-indices` 200 with notes and practice; `/learn/waec/mathematics` 200.
+
+## 2026-12-02 — Public Showcase school pages (proposed)
+Primary and Secondary use a shared editorial layout with distinct warm and academic palettes, original decorative learning illustrations, useful family enquiry prompts, and working admissions and school-life links. Repetitive empty cards removed. No new school facts, pupil photographs, services or infrastructure assumed. Browser acceptance covers 320/360/390/768/1440px on both engines; CI, screenshots, transfer measurements and live deployment remain pending. Next: admissions refinement and verified school media/contact details.
