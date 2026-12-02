@@ -67,5 +67,32 @@ page reserves `92px + inset` at the bottom so content is never hidden behind it.
 ## Interaction language (owner-confirmed screenshot, 2026-11-28)
 Group compact rows within a single restrained surface, with hairline dividers instead of individual oversized cards. Internal navigation ends in an SVG chevron; external websites use an external-link icon only when leaving the platform; back navigation uses a left arrow; primary actions use the existing orange button with an optional right arrow; secondary actions use quiet blue text. No emoji arrows. Examination identity (JAMB, WAEC, NECO, BECE, Common Entrance) is emphasized using the existing track-specific accent palette; resource titles and descriptions remain neutral. Reuse the action-row component across exam directories and resource links. Whole rows are clickable, with visible focus and no nested controls.
 
-## Approved school illustration direction (2026-12-02)
-Minimal editorial line art depicting Nigerian pupils and teachers, with simple expressive faces, African hairstyles, clean black outlines and flat restrained colour. Blue uniforms for primary and secondary pupils; yellow clothing for adult teachers. Avoid heavy shading, photorealism, generic oversized academic symbols and invented official uniform details. Generated illustrations are decorative, not documentary photographs.
+## Character illustrations (approved artwork)
+
+The school's own drawings are the only illustrations used on the public site. They are
+**never regenerated, recoloured or redrawn** — the files supplied by the school are the files
+served.
+
+- **Palette:** pupils in blue uniforms, adults in yellow, black line art, warm ivory ground.
+- **Files:** `campus/pupils-v1.webp` and `campus/adults-v1.webp` in the private
+  `auntyalice-assets` bucket, served through `/media/…`. 1280×640 with a 640-wide variant,
+  61–63 KB each.
+- **Placement:** homepage — pupils on the student door, adults on the parent door; Primary —
+  pupils in the banner; Secondary — pupils in the banner, adults in the family section.
+- **Rules:** fixed 2:1 box with `object-fit: contain`, intrinsic `width`/`height` on every
+  `<img>` so nothing shifts while loading, faces never cropped, generous ivory margin.
+- **Tests:** `tests/artwork.test.mjs` pins the exact bytes as fixtures and asserts WebP
+  decoding, the 2:1 ratio, the 80 KB budget, the page references and the layout guards.
+
+## Character illustrations (approved artwork)
+
+The school's own drawings are the only illustrations on the public site. They are never
+regenerated, recoloured or redrawn — the files supplied are the files served.
+
+- pupils in blue uniforms, adults in yellow, black line art, warm ivory ground
+- `campus/pupils-v1.webp` and `campus/adults-v1.webp`, 1280×640 with a 640 variant, 61–63 KB
+- homepage: pupils on the student door, adults on the parent door; Primary and Secondary
+  banners use the pupils; Secondary also shows the adults where families are addressed
+- fixed 2:1 box with `object-fit: contain`, intrinsic width/height on every image, so faces
+  are never cropped and nothing shifts while loading
+- `tests/artwork.test.mjs` pins the exact bytes and asserts format, ratio, budget and guards

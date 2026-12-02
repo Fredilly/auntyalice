@@ -67,8 +67,27 @@ Cookie-based workspace, lesson mutation, video preview, review decision and sess
 - Content is original, syllabus-tagged, with worked examples, five explained questions per lesson and a stated commonest-mistake line.
 - Verified: `/learn/lesson/laws-of-indices` 200 with notes and practice; `/learn/waec/mathematics` 200.
 
-## 2026-12-02 — Public Showcase school pages (proposed)
-Primary and Secondary use a shared editorial layout with distinct warm and academic palettes, original decorative learning illustrations, useful family enquiry prompts, and working admissions and school-life links. Repetitive empty cards removed. No new school facts, pupil photographs, services or infrastructure assumed. Browser acceptance covers 320/360/390/768/1440px on both engines; CI, screenshots, transfer measurements and live deployment remain pending. Next: admissions refinement and verified school media/contact details.
+## Session: character artwork (PR #108)
 
-## 2026-12-03 — Admissions V2 (proposed)
-Privacy-first enquiry composer with school-level handoff, multiple topic selections, optional note, visible message and explicit WhatsApp handoff or clipboard fallback. Removes pupil names, ages and contact fields. No backend, storage or fabricated contact details. Official WhatsApp number and school admission facts remain unconfirmed. Mobile and wider acceptance assertions added; CI, screenshots, transfer measurements and production verification pending. Artwork integration is a separate workstream.
+**Done**
+- Approved illustrations converted to WebP (1280/640), 61–63 KB, uploaded to the private
+  bucket and served through the existing `/media` route — verified 200 `image/webp` on
+  production.
+- Homepage doors and Primary/Secondary banners wired to the artwork, with intrinsic sizing
+  and `object-fit: contain`.
+- `tests/artwork.test.mjs`: 6 assertions over the pinned fixture bytes (format, ratio, budget,
+  references, layout guards). Full suite green.
+
+**Outstanding**
+- **Admissions** artwork: deferred deliberately — it lands in PR #107 to avoid conflicting
+  with Admissions V2's enquiry changes.
+- Screenshots at 320/360/390/1440 and post-merge production verification.
+
+## Character artwork (PR #108)
+
+Done: illustrations converted to WebP (1280/640, 61–63 KB) and uploaded to the private
+bucket; homepage doors and Primary/Secondary banners wired with intrinsic sizing; 6 fixture
+assertions green.
+
+Deferred deliberately: Admissions artwork lands with PR #107's admissions work rather than
+conflicting with it. Screenshots at four widths and post-merge production verification remain.
