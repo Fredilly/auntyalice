@@ -17,7 +17,10 @@ async function open(page,path) {
   assert.equal(response.status(),200,path);
 }
 
-for (const [name,engine] of [["webkit",webkit],["chromium",chromium]]) {
+const engines = [["webkit",webkit],["chromium",chromium]];
+const selected = process.env.TOUCH_ENGINE ? engines.filter(([name]) => name === process.env.TOUCH_ENGINE) : engines;
+assert.ok(selected.length, "Unknown TOUCH_ENGINE");
+for (const [name,engine] of selected) {
   const browser = await engine.launch();
   try {
     const context = await browser.newContext({ viewport, screen: viewport, deviceScaleFactor: 2, hasTouch:true, isMobile:true, serviceWorkers:"block" });
