@@ -27,7 +27,7 @@ for (const [name,engine] of selected) {
     const page = await context.newPage();
     page.setDefaultTimeout(8000);
     const errors = [];
-    page.on("pageerror",error=>errors.push(error.message));
+    page.on("pageerror",error=>errors.push({url:page.url(),message:error.message,stack:error.stack}));
     for (const lesson of previewLessons) {
       await open(page,"/learn/lesson/"+lesson.slug);
       await page.locator('.lx-practice[data-interactive-ready="true"]').waitFor();
