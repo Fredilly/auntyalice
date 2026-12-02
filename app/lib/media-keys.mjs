@@ -1,7 +1,7 @@
 // Pure media-key logic, shared by the Worker route and the tests.
 // No Next.js or Cloudflare imports here so `node --test` can load it directly.
 
-const PREFIXES = ["branding/", "primary/", "secondary/", "academy/", "campus/"];
+const PREFIXES = ["branding/", "primary/", "secondary/", "academy/", "campus/", "illustrations/"];
 const KEY_RE = /^[a-z0-9][a-z0-9-_]*(\/[a-z0-9][a-z0-9-_.]*)*$/;
 
 const TYPES = {

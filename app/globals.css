@@ -367,84 +367,18 @@ footer a, .footer-inner a { max-width: 100%; overflow-wrap: anywhere; }
 .cell-check [role=status]{font-weight:600;margin-bottom:0}
 @media(max-width:620px){.cell-lab-grid{grid-template-columns:1fr}.cell-detail{min-height:0}.cell-tabs button{flex:1}.cell-explorer{padding:14px}.cell-parts button{font-size:.82rem}}
 
-/* Institutional showcase: shared school layout, distinct visual identities. */
-.school-showcase{--school-accent:#9d4317;--school-tint:#fce8d9;--school-panel:#fff4e8;max-width:1376px;margin-inline:auto;padding:0 clamp(12px,3vw,32px) 48px}
-.school-showcase-secondary{--school-accent:#175b77;--school-tint:#e3f0fa;--school-panel:#edf4f7}
-.school-showcase-hero{display:grid;gap:0;overflow:hidden;border:1px solid #e5e1dc;border-radius:24px;background:#fffdf9}
-.school-showcase-copy{min-width:0;padding:clamp(24px,5vw,64px)}
-.school-showcase-copy .eyebrow,.school-showcase-section .eyebrow{color:var(--school-accent);font-size:.72rem;letter-spacing:.1em}
-.school-showcase h1,.school-showcase h2,.school-showcase h3{font-family:Arial,Helvetica,sans-serif;color:#141110}
-.school-showcase h1{font-size:clamp(2.5rem,6.5vw,4.8rem);line-height:1.05;letter-spacing:-.045em;margin:12px 0 16px;max-width:12ch}
-.school-showcase-copy>p:not(.eyebrow){font-size:1.06rem;line-height:1.65;color:#514c47;max-width:46ch;margin:0 0 24px}
-.school-showcase-art{display:grid;place-items:center;background:var(--school-panel);min-height:190px;padding:16px}
-.school-illustration{display:block;width:100%;max-width:480px;height:auto}
-.school-showcase .school-apply{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;background:#f26b0f;color:#141110;border:0;border-radius:12px;font-weight:700;padding:12px 20px}
-.school-apply svg,.school-quiet svg,.school-next-card>svg{width:20px;height:20px;flex:none}
-.school-quiet{display:flex;align-items:center;gap:6px;width:fit-content;min-height:48px;color:#175b77;font-weight:700;font-size:.92rem;margin-top:4px}
-.school-showcase-section{padding:36px 4px 0}
-.school-showcase-section>header{max-width:680px;margin-bottom:20px}
-.school-showcase h2{font-size:clamp(1.75rem,3.8vw,2.8rem);line-height:1.14;letter-spacing:-.035em;margin:8px 0 12px}
-.school-showcase-section p{color:#655d55;line-height:1.6}
-.school-theme-grid{display:grid;gap:12px}
-.school-theme{padding:20px;border:1px solid #e5e1dc;background:white;border-radius:18px;min-width:0}
-.school-theme-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:13px;color:var(--school-accent);background:var(--school-tint)}
-.school-theme:nth-child(2) .school-theme-icon{background:#e3f0fa;color:#175b77}
-.school-theme:nth-child(3) .school-theme-icon{background:#e4f0e5;color:#315e3c}
-.school-theme h3{font-size:1.15rem;letter-spacing:-.02em;margin:14px 0 6px}
-.school-theme p{margin:0;font-size:.95rem}
-.school-family{display:grid;gap:18px}
-.school-family-questions{background:var(--school-panel);border-radius:18px;padding:20px;min-width:0}
-.school-family-questions h3{margin:0 0 12px;font-size:1.1rem}
-.school-family-questions ul{padding:0;margin:0;list-style:none;display:grid;gap:0}
-.school-family-questions li{display:flex;align-items:flex-start;gap:8px;padding:12px 0;border-bottom:1px solid #d9d8d2;font-size:.94rem}
-.school-family-questions li svg{width:18px;height:18px;flex:none;color:var(--school-accent);margin-top:3px}
-.school-next{display:grid;gap:10px}
-.school-next-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px;background:#fff;border:1px solid #e5e1dc;border-radius:16px;min-width:0}
-.school-next-card h3{font-size:1.05rem;margin:0 0 4px}
-.school-next-card p{font-size:.86rem;margin:0}
-.school-next-card>svg{color:#175b77}
-.school-showcase-end{margin-top:40px;padding:28px 20px;background:var(--school-panel);border-radius:20px;text-align:center}
-.school-showcase-end h2{margin:0 0 12px}
-.school-showcase-end p{color:#655d55;margin:0 0 20px}
-.school-showcase a:focus-visible{outline:3px solid #175b77;outline-offset:3px}
-@media(min-width:640px){.school-theme-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.school-next{grid-template-columns:1fr 1fr}.school-showcase-section{padding-top:56px}}
-@media(min-width:850px){.school-showcase-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:420px}.school-showcase-copy{align-self:center}.school-family{grid-template-columns:1fr 1.15fr;align-items:center;gap:48px}.school-showcase-section{padding-inline:16px}.school-showcase-end{padding:44px}}
-@media(max-width:400px){.school-showcase .school-apply{width:100%}.school-showcase-copy{padding:22px}.school-theme{display:grid;grid-template-columns:48px 1fr;column-gap:14px;padding:16px}.school-theme-icon{grid-row:span 2}.school-theme h3{margin:0 0 4px}.school-theme p{grid-column:2}}
+/* Approved character illustrations: ivory ground, no cropping of faces, no layout shift. */
+.door-art-panel { margin: -8px -8px 14px; border-radius: 14px; overflow: hidden; background: #FAF3E6; }
+.door-art-panel img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: contain; }
 
-/* Admissions V2: a compact, privacy-first parent journey. */
-.admission-showcase{max-width:1160px;margin:auto;padding:0 clamp(12px,3vw,32px) 48px}
-.admission-hero{background:#fff4e8;border-radius:24px;padding:clamp(22px,5vw,48px);margin-bottom:20px}
-.admission-hero .eyebrow{color:#91400f;font-size:.72rem;letter-spacing:.09em}
-.admission-hero h1{font-family:Arial,Helvetica,sans-serif;font-size:clamp(2rem,5vw,3.7rem);line-height:1.08;letter-spacing:-.045em;max-width:19ch;margin:12px 0}
-.admission-hero>p:last-child{color:#514c47;max-width:58ch;line-height:1.6;margin-bottom:0}
-.admission-layout,.admission-side{display:grid;gap:16px;min-width:0}
-.admission-panel{background:white;border:1px solid #e5e1dc;border-radius:20px;padding:clamp(16px,3vw,28px);min-width:0}
-.admission-panel h2{font:700 clamp(1.25rem,3vw,1.65rem)/1.2 Arial,Helvetica,sans-serif;letter-spacing:-.025em;margin:0 0 10px}
-.admission-hint{font-size:.85rem;color:#655d55;line-height:1.55;margin:6px 0}
-.admission-enquiry{display:grid;gap:20px;margin-top:20px}
-.admission-enquiry fieldset{border:0;padding:0;margin:0;min-width:0}
-.admission-enquiry legend{font-weight:700;font-size:1rem;margin-bottom:10px;padding:0;max-width:100%}
-.admission-enquiry legend span{display:inline-grid;place-items:center;width:26px;height:26px;background:#fce8d9;color:#91400f;border-radius:50%;font-size:.8rem;margin-right:6px}
-.admission-levels{display:grid;gap:8px}
-.admission-choice,.admission-topic{display:flex;align-items:center;gap:10px;min-height:48px;border:1px solid #e0ded9;border-radius:12px;padding:10px 12px;font-weight:600;font-size:.94rem;cursor:pointer}
-.admission-choice:has(input:checked),.admission-topic:has(input:checked){border-color:#175b77;background:#e3f0fa}
-.admission-enquiry input[type=radio],.admission-enquiry input[type=checkbox]{accent-color:#175b77;width:20px;height:20px;flex:none;margin:0}
-.admission-topics{display:grid;gap:8px;margin-top:10px}
-.admission-topic svg,.admission-send svg,.admission-school-link svg{width:20px;height:20px;flex:none;color:#175b77}
-.admission-topic span{flex:1;min-width:0}
-.admission-note{display:block;font-size:.94rem;font-weight:700}
-.admission-note span{font-weight:400;color:#655d55}
-.admission-enquiry textarea{display:block;width:100%;box-sizing:border-box;border:1px solid #d8d7d2;border-radius:12px;padding:12px;background:white;color:#141110;font:400 1rem/1.55 Arial,Helvetica,sans-serif;resize:vertical;margin-top:8px}
-.admission-message textarea{background:#faf8f3}
-.admission-showcase .admission-send{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;min-height:48px;background:#f26b0f;color:#141110;border:0;border-radius:12px;font-weight:700;margin:12px 0 8px;padding:12px}
-.admission-send svg{color:inherit}
-.admission-showcase :focus-visible{outline:3px solid #175b77;outline-offset:3px}
-.admission-steps{padding-left:22px;margin:16px 0 0;display:grid;gap:14px}
-.admission-steps li::marker{color:#91400f;font-weight:700}
-.admission-steps p{font-size:.9rem;line-height:1.5;color:#655d55;margin:5px 0}
-.admission-school-link{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px;border-top:1px solid #e5e1dc;color:#175b77;font-weight:600;font-size:.94rem}
-.admission-faq details{border-top:1px solid #e5e1dc}
-.admission-faq summary{padding:14px 0;min-height:48px;font-size:.94rem;font-weight:600;cursor:pointer}
-.admission-faq details p{margin:0 0 16px;color:#655d55;line-height:1.55;font-size:.9rem}
-@media(min-width:620px){.admission-levels{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:900px){.admission-layout{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start;gap:24px}}
+/* Approved character illustrations: ivory ground, 2:1 box, faces never cropped. */
+.door-art-panel { margin: -8px -8px 14px; border-radius: 14px; overflow: hidden; background: #FAF3E6; }
+.door-art-panel img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: contain; }
+.school-banner-split { display: grid; gap: 22px; align-items: center; }
+.school-banner-art { margin: 0; border-radius: 18px; overflow: hidden; background: #FAF3E6; }
+.school-banner-art img, .school-family-art img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: contain; }
+.school-family { display: grid; gap: 20px; align-items: center; }
+@media (min-width: 860px) {
+  .school-banner-split { grid-template-columns: 1.05fr 1fr; }
+  .school-family { grid-template-columns: 1fr 1fr; }
+}

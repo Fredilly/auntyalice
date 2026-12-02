@@ -16,6 +16,8 @@ const doors = [
     action: "Explore admissions",
     tone: "door-primary",
     art: "parents" as const,
+    image: "/media/campus/adults-v1.webp",
+    imageAlt: "Parents and teachers in conversation",
   },
   {
     href: "/learn",
@@ -25,6 +27,8 @@ const doors = [
     action: "Open Alice Academy",
     tone: "door-dark",
     art: "students" as const,
+    image: "/media/campus/pupils-v1.webp",
+    imageAlt: "Pupils in blue uniforms reading together",
   },
   {
     href: "/primary",
@@ -104,7 +108,11 @@ export default function Home() {
           <div className="door-grid">
             {doors.map((door) => (
               <Link className={`door ${door.tone}`} href={door.href} key={door.href}>
-                <div className="door-art-panel"><DoorArt kind={door.art} /></div>
+                <div className="door-art-panel">
+                  {"image" in door && door.image
+                    ? <img src={door.image} alt={door.imageAlt} width={1280} height={640} loading="lazy" decoding="async" />
+                    : <DoorArt kind={door.art} />}
+                </div>
                 <span className="card-index">{door.kicker}</span>
                 <h3>{door.title}</h3>
                 <p>{door.body}</p>
