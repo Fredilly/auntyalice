@@ -104,7 +104,11 @@ export default function Home() {
           <div className="door-grid">
             {doors.map((door) => (
               <Link className={`door ${door.tone}`} href={door.href} key={door.href}>
-                <div className="door-art-panel"><DoorArt kind={door.art} /></div>
+                <div className="door-art-panel">
+                  {"art" in door && door.art === "parents"
+                    ? <img src="/media/campus/adults-v1.webp" alt="Parents and teachers in conversation" width={1280} height={640} loading="lazy" decoding="async" />
+                    : <img src="/media/campus/pupils-v1.webp" alt="Pupils in blue uniforms reading together" width={1280} height={640} loading="lazy" decoding="async" />}
+                </div>
                 <span className="card-index">{door.kicker}</span>
                 <h3>{door.title}</h3>
                 <p>{door.body}</p>

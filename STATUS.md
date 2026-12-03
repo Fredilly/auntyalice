@@ -72,3 +72,10 @@ Primary and Secondary use a shared editorial layout with distinct warm and acade
 
 ## 2026-12-03 — Admissions V2 (proposed)
 Privacy-first enquiry composer with school-level handoff, multiple topic selections, optional note, visible message and explicit WhatsApp handoff or clipboard fallback. Removes pupil names, ages and contact fields. No backend, storage or fabricated contact details. Official WhatsApp number and school admission facts remain unconfirmed. Mobile and wider acceptance assertions added; CI, screenshots, transfer measurements and production verification pending. Artwork integration is a separate workstream.
+
+## Character artwork (PR replacing #108)
+
+Done: artwork converted to WebP and uploaded to the private bucket; all placements wired with
+intrinsic sizing; fixtures and 6 regression assertions ported; docs updated.
+
+Deferred: screenshots at 320/360/390/1440 and post-merge production verification.

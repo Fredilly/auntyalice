@@ -60,7 +60,8 @@ export default function SchoolPage({level}:{level:"primary"|"secondary"}) {
     <section className="school-showcase-hero">
       <div className="school-showcase-copy">
         <p className="eyebrow">AUNTY ALICE · {c.label.toUpperCase()}</p>
-        <h1>{c.title}</h1><p>{c.lead}</p>
+        <h1>{c.title}</h1>
+        <figure className="school-banner-art"><img src="/media/campus/pupils-v1.webp" alt="Pupils in blue uniforms reading together" width={1280} height={640} loading="eager" decoding="async" /></figure><p>{c.lead}</p>
         <Link className="cta school-apply" prefetch={false} href={`/admissions?level=${level}`}>Explore admissions <IconArrow/></Link>
         <Link className="school-quiet" href="/school-life">Discover school life <IconChevron/></Link>
       </div>
@@ -71,7 +72,7 @@ export default function SchoolPage({level}:{level:"primary"|"secondary"}) {
       <div className="school-theme-grid">{c.themes.map(({title,text,Icon})=><article key={title} className="school-theme"><span className="school-theme-icon"><Icon/></span><h3>{title}</h3><p>{text}</p></article>)}</div>
     </section>
     <section className="school-showcase-section school-family" aria-labelledby="school-family-title">
-      <div><p className="eyebrow">FOR FAMILIES</p><h2 id="school-family-title">Make an informed choice.</h2><p>Ask the school about the things that matter most to your child. Official class details, fees and term dates are being confirmed.</p></div>
+      <div><figure className="school-family-art"><img src="/media/campus/adults-v1.webp" alt="Parents and teachers talking together" width={1280} height={640} loading="lazy" decoding="async" /></figure><p className="eyebrow">FOR FAMILIES</p><h2 id="school-family-title">Make an informed choice.</h2><p>Ask the school about the things that matter most to your child. Official class details, fees and term dates are being confirmed.</p></div>
       <div className="school-family-questions"><h3>Questions to bring to your enquiry</h3><ul>{c.questions.map(q=><li key={q}><IconChevron/><span>{q}</span></li>)}</ul><Link className="school-quiet" prefetch={false} href={`/admissions?level=${level}`}>Start an enquiry <IconArrow/></Link></div>
     </section>
     <section className="school-showcase-section school-next" aria-label="Next steps">
