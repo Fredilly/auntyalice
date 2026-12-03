@@ -72,13 +72,12 @@ Minimal editorial line art depicting Nigerian pupils and teachers, with simple e
 
 ## Character illustrations (approved artwork)
 
-The school's own drawings are the only illustrations on the public site; they are never
-regenerated, recoloured or redrawn.
+The original three inline SVG stick illustrations from homepage PR #100 are the approved homepage card artwork. Preserve their exact line art and distinct parent, student, and school scenes. Other approved character drawings remain on the school and admissions pages; do not substitute those images for the homepage SVGs.
 
 - pupils in blue uniforms, adults in yellow, black line art, warm ivory ground
 - `campus/pupils-v1.webp`, `campus/adults-v1.webp` — 1280×640 plus a 640 variant, 61–63 KB
-- placements: homepage parent and student doors, Primary banner, Secondary banner and family
-  section, Admissions V2 welcome panel
+- WebP placements: Primary banner, Secondary banner and family section, Admissions V2 welcome panel
+- homepage placements: all three audience doors use `DoorArt` inline SVG in `app/page.tsx`
 - every image declares intrinsic width/height and sits in a 2:1 box with `object-fit: contain`:
   faces are never cropped and nothing shifts while loading
 - `tests/artwork.test.mjs` pins the exact bytes and asserts format, ratio, budget and guards
