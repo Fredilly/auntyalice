@@ -457,3 +457,31 @@ footer a, .footer-inner a { max-width: 100%; overflow-wrap: anywhere; }
 .admission-welcome-art img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: contain; }
 .school-banner-art, .school-family-art, .admission-welcome-art { margin: 0 0 12px; border-radius: 18px; overflow: hidden; background: #FAF3E6; }
 @media (min-width: 860px) { .admission-welcome { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; } }
+
+/* School life: genuine campus imagery, compact editorial activities. */
+.life-showcase{max-width:1160px;margin:auto;padding:0 clamp(16px,4vw,40px) 48px;display:grid;gap:28px}
+.life-intro{padding:clamp(20px,5vw,48px) 0 0}
+.life-intro h1{font-family:var(--font-display,Georgia,serif);font-size:clamp(2rem,5vw,3.8rem);line-height:1.1;max-width:20ch;margin:12px 0}
+.life-intro>p:last-child,.life-activities header>p:last-child{max-width:60ch;line-height:1.6;color:#514c47}
+.life-campus,.life-family{display:grid;gap:18px;background:#fff4e8;border-radius:20px;overflow:hidden;min-width:0}
+.life-campus figure{margin:0;min-width:0}
+.life-campus figure img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#eee8de}
+.life-campus figcaption{font-size:.85rem;color:#655d55;padding:10px 16px}
+.life-campus-copy,.life-family>div{padding:20px;min-width:0}
+.life-showcase h2{font-size:clamp(1.5rem,3vw,2.25rem);line-height:1.2;margin:8px 0 12px;letter-spacing:-.025em}
+.life-showcase p,.life-family li{line-height:1.6}
+.life-showcase .life-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;max-width:100%;white-space:normal}
+.life-action svg,.life-quiet svg{width:20px;height:20px;flex:none}
+.life-activity-grid{display:grid;gap:12px;margin:18px 0 8px}
+.life-activity{border-radius:14px;padding:18px;min-width:0}
+.life-peach{background:#fce8d9}.life-blue{background:#e3f0fa}.life-green{background:#e4f0e5}
+.life-number{font-weight:700;font-size:.85rem;color:#514c47}
+.life-activity h3{font-size:1.15rem;margin:8px 0}
+.life-activity p{font-size:.95rem;margin:0;color:#34312e}
+.life-quiet{display:inline-flex;align-items:center;gap:8px;min-height:48px;color:#175b77;font-weight:700}
+.life-family{background:#faf8f3;border:1px solid #e5e1dc}
+.life-family>img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:contain;align-self:center}
+.life-family ul{padding-left:22px;margin:12px 0 20px}
+.life-family li+li{margin-top:8px}
+@media(min-width:600px){.life-activity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:900px){.life-campus,.life-family{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:0}.life-campus-copy,.life-family>div{padding:32px}.life-activity-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
