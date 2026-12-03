@@ -75,7 +75,7 @@ Privacy-first enquiry composer with school-level handoff, multiple topic selecti
 
 ## Character artwork (PR replacing #108)
 
-Done: artwork converted to WebP and uploaded to the private bucket; all placements wired with
-intrinsic sizing; fixtures and 6 regression assertions ported; docs updated.
+Done: artwork converted to WebP and uploaded to the private bucket; Primary, Secondary and
+Admissions wired with intrinsic sizing; homepage doors restored to the original illustration; fixtures and 6 regression assertions ported; docs updated.
 
 Deferred: screenshots at 320/360/390/1440 and post-merge production verification.

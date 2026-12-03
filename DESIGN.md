@@ -77,8 +77,8 @@ regenerated, recoloured or redrawn.
 
 - pupils in blue uniforms, adults in yellow, black line art, warm ivory ground
 - `campus/pupils-v1.webp`, `campus/adults-v1.webp` — 1280×640 plus a 640 variant, 61–63 KB
-- placements: homepage parent and student doors, Primary banner, Secondary banner and family
-  section, Admissions V2 welcome panel
+- placements: Primary banner, Secondary banner and family section, Admissions V2 welcome panel.
+  The homepage keeps its original line illustration on the doors; character art is not used there
 - every image declares intrinsic width/height and sits in a 2:1 box with `object-fit: contain`:
   faces are never cropped and nothing shifts while loading
 - `tests/artwork.test.mjs` pins the exact bytes and asserts format, ratio, budget and guards

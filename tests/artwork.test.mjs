@@ -62,13 +62,18 @@ test("each asset stays inside the 80 KB budget", () => {
   }
 });
 
-test("the pages reference the approved assets through the media route", () => {
-  const home = readFileSync("app/page.tsx", "utf8");
+test("the school pages and admissions carry the approved assets", () => {
   const school = readFileSync("app/components/school-page.tsx", "utf8");
-  assert.match(home, /\/media\/campus\/pupils-v1\.webp/, "homepage is missing the pupils artwork");
-  assert.match(home, /\/media\/campus\/adults-v1\.webp/, "homepage is missing the adults artwork");
+  const admissions = readFileSync("app/admissions/page.tsx", "utf8");
   assert.match(school, /\/media\/campus\/pupils-v1\.webp/, "school pages are missing the pupils artwork");
   assert.match(school, /\/media\/campus\/adults-v1\.webp/, "secondary is missing the adults artwork");
+  assert.match(admissions, /\/media\/campus\/adults-v1\.webp/, "admissions is missing the welcome artwork");
+});
+
+test("the homepage doors keep the original line illustration", () => {
+  const home = readFileSync("app/page.tsx", "utf8");
+  assert.match(home, /<DoorArt kind=\{door\.art\} \/>/, "homepage doors no longer use DoorArt");
+  assert.doesNotMatch(home, /door-art-panel[^>]*>\s*<img/, "homepage doors must not embed the character artwork");
 });
 
 test("every artwork image declares intrinsic size, so nothing shifts while loading", () => {
