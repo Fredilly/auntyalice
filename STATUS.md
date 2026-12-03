@@ -79,3 +79,6 @@ Done: artwork converted to WebP and uploaded to the private bucket; all placemen
 intrinsic sizing; fixtures and 6 regression assertions ported; docs updated.
 
 Deferred: screenshots at 320/360/390/1440 and post-merge production verification.
+
+## 2026-12-03 — School Life V2 (proposed)
+Issue #5: campus editorial section reuses the existing courtyard asset; six proposed activities clearly distinguished from confirmed provision; family questions and admissions handoff. Reuses approved adult artwork as decoration. No invented clubs, schedules, facilities or pupil photographs. Additional approved photographs and verified club facts remain blocked on the school. Existing browser gate extended across 320/360/390/768/1440; CI and deployed rendering pending. PR #109 merged (e37c5aed233f699eef0da591dba4ad6f1e933069); post-merge artwork screenshots remain outstanding.
