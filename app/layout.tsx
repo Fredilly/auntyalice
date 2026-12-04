@@ -15,8 +15,8 @@ export const metadata:Metadata={
   openGraph:{
     type:"website",siteName:"Aunty Alice Schools",locale:"en_NG",
     title:"Aunty Alice Schools",description:"Primary, secondary and open learning in Mararaba, Nasarawa, Nigeria.",
-    images:[{url:"/media/branding/og-default.svg",width:1200,height:630,alt:"Aunty Alice Schools"}],
+    images:[{url:"/media/branding/og-default.jpg",width:1200,height:630,alt:"Aunty Alice Schools, Mararaba"}],
   },
-  twitter:{card:"summary_large_image",images:["/media/branding/og-default.svg"]},
+  twitter:{card:"summary_large_image",images:["/media/branding/og-default.jpg"]},
 };
-export default function Layout({children}:{children:React.ReactNode}){return <html lang="en"><body><a className="skip" href="#main">Skip to content</a><Header/><OfflineReady/>{children}<footer className="site-footer"><div className="footer-inner"><div><Link className="brand" href="/"><BrandMark className="brand-mark"/>Aunty Alice</Link><p>Mararaba, Nasarawa State, Nigeria.</p></div><nav aria-label="Footer"><Link href="/primary">Primary</Link><Link href="/secondary">Secondary</Link><Link href="/learn">Academy</Link><Link href="/admissions">Admissions</Link><Link href="/school-life">School life</Link></nav><p className="muted">Development preview. Official school details and media are being verified.</p></div></footer></body></html>}
+export default function Layout({children}:{children:React.ReactNode}){return <html lang="en"><body><a className="skip" href="#main">Skip to content</a><Header/><OfflineReady/>{children}<footer className="site-footer"><div className="footer-inner"><div><Link className="brand" href="/"><BrandMark className="brand-mark"/>Aunty Alice</Link><p>Mararaba, Nasarawa State, Nigeria.</p></div><nav aria-label="Footer"><Link href="/primary">Primary</Link><Link href="/secondary">Secondary</Link><Link href="/learn">Academy</Link><Link href="/admissions">Admissions</Link><Link href="/school-life">School life</Link></nav><p className="muted">Primary, secondary and the free Alice Academy. Enquiries go to the school office.</p></div></footer></body></html>}
