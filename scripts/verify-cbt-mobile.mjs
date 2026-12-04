@@ -86,7 +86,8 @@ await js("document.querySelector('.cbt-nav-toggle')?.click()");
 await sleep(400);
 check("answer recorded", (await js("document.querySelectorAll('.cbt-dot.answered').length")) > 0);
 check("flag recorded", (await js("document.querySelectorAll('.cbt-dot.flagged').length")) > 0);
-check("autosave written", !!(await js("window.localStorage.getItem('alice.cbt.v1')")));
+// attempts are namespaced by subject and question set, so any alice.cbt.* key counts
+check("autosave written", !!(await js("Object.keys(window.localStorage).some(k => k.startsWith('alice.cbt.'))")));
 await shot("cbt-03-answered-flagged");
 
 await send("Page.reload");
