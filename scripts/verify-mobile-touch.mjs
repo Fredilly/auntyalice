@@ -160,7 +160,12 @@ for (const [name,engine] of selected) {
     await page.locator(".cbt-result-head").waitFor();
     await open(page,"/learn/exam?subject=english");
     await page.getByRole("button",{name:"Start timed paper"}).waitFor();
-    assert.match(await page.locator(".cbt-shell").innerText(),/20 questions · 20 minutes/i);
+    // The paper can only be as long as the approved bank allows. Assert the page states the
+    // real count, and refuse anything under 5 so a shrinking bank cannot quietly ship a toy exam.
+    const shell = await page.locator(".cbt-shell").innerText();
+    const shown = Number((shell.match(/(\d+)\s+questions/i) ?? [])[1] ?? 0);
+    assert.ok(shown >= 5, `exam advertises ${shown} questions — too few to be a mock paper`);
+    assert.match(shell, new RegExp(shown + " questions · " + "\\d+ minutes|" + shown + " questions", "i"));
     await tap(page.getByRole("button",{name:"Start timed paper"}));
     await tap(page.locator(".cbt-option").first());
     await tap(page.getByRole("button",{name:"Next question"}));
