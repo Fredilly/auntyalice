@@ -92,6 +92,24 @@ Coverage is measured against objective maps, not lesson counts. Mathematics is 2
 its mapped syllabus; English and Biology have no map yet, so their coverage is unknown —
 see `docs/CURRICULUM-AUDIT.md`. Objective maps come before lessons.
 
+## Queue (take from the top)
+
+1. Audit the 27 Mathematics mappings against the official WAEC syllabus wording — our topic
+   list is not the syllabus, and this is the only subject where coverage currently claims
+   completeness.
+2. Biology batch 1: transport across membranes (osmosis), then nutrition. Each needs a worked
+   example, a diagram in the existing sanitiser-safe form, original questions with explanations.
+3. English batch 3: oral English (stress, vowels) and figures of speech — the two mapped gaps.
+4. Curriculum dashboard: mapped / implemented / tested / reviewed / published per subject, read
+   from the database rather than hand-maintained.
+5. Reviewer onboarding execution: create production identities, prove the self-approval guard
+   refuses, stage, review, publish. Blocked on the owner supplying reviewer identity.
+
+## Mathematics alignment (audit complete, batches pending)
+
+True coverage against the WAEC Core syllabus: **22/46 full · 5 partial · 19 missing** — see
+`docs/MATHS-SYLLABUS-AUDIT.md`. Batch A (logarithms, surds, coordinate geometry) is next.
+
 ## Mathematics alignment (audit complete, batches pending)
 
 True coverage against the WAEC Core syllabus: **22/46 full · 5 partial · 19 missing** — see
