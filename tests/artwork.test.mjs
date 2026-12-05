@@ -62,11 +62,14 @@ test("each asset stays inside the 80 KB budget", () => {
   }
 });
 
-test("the pages reference the approved assets through the media route", () => {
+test("the homepage preserves all three original SVG stick illustrations and the school pages retain approved media", () => {
   const home = readFileSync("app/page.tsx", "utf8");
   const school = readFileSync("app/components/school-page.tsx", "utf8");
-  assert.match(home, /\/media\/campus\/pupils-v1\.webp/, "homepage is missing the pupils artwork");
-  assert.match(home, /\/media\/campus\/adults-v1\.webp/, "homepage is missing the adults artwork");
+  assert.match(home, /<DoorArt kind=\{door\.art\}/, "homepage must render the original stick illustrations");
+  assert.match(home, /kind === "parents"/, "missing parent stick illustration");
+  assert.match(home, /kind === "students"/, "missing student stick illustration");
+  assert.match(home, /kind === "school"/, "missing school illustration");
+  assert.doesNotMatch(home, /\/media\/campus\/(?:pupils|adults)-v1\.webp/, "homepage must not substitute other artwork");
   assert.match(school, /\/media\/campus\/pupils-v1\.webp/, "school pages are missing the pupils artwork");
   assert.match(school, /\/media\/campus\/adults-v1\.webp/, "secondary is missing the adults artwork");
 });
@@ -87,5 +90,5 @@ test("the stylesheet holds the ratio and prevents cropping or overflow", () => {
   const css = readFileSync("app/globals.css", "utf8");
   assert.match(css, /\.school-banner-art img[^{]*\{[^}]*aspect-ratio:\s*2\s*\/\s*1/, "no 2:1 box on school art");
   assert.match(css, /object-fit:\s*contain/, "faces can be cropped without object-fit: contain");
-  assert.match(css, /\.door-art-panel img[^{]*\{[^}]*aspect-ratio:\s*2\s*\/\s*1/, "no 2:1 box on door art");
+  assert.match(css, /\.home-page \.door-art\s*\{[^}]*width:\s*min\(100%,260px\)/, "homepage stick SVG sizing is missing");
 });

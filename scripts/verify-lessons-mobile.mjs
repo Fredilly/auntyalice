@@ -15,7 +15,9 @@ import { writeFileSync } from "node:fs";
 // Local runs use the bundled Chromium; CI points at the runner's Chrome.
 const CHROME = process.env.CHROME_BIN || process.env.CHROME_PATH
   || (process.env.HOME + "/.hermes/tools/chromium-1248/chrome-linux64/chrome");
-const BASE = process.env.BASE || "http://localhost:3001";
+// 3000 is what the preview service serves; 3001 was a stale default that made every
+// local run measure a dead port and report empty lessons.
+const BASE = process.env.BASE || "http://localhost:3000";
 const PORT = 9336;
 
 // minMath and expectMath are per lesson, taken from what each lesson actually teaches.
