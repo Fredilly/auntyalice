@@ -171,7 +171,8 @@ for (const [name,engine] of selected) {
     await tap(page.getByRole("button",{name:"Next question"}));
     await page.reload();
     await tap(page.getByRole("button",{name:"Continue where I stopped"}));
-    assert.match(await page.locator(".cbt-question .cbt-kicker").innerText(),/Question 2 of 20/i);
+    const kicker = await page.locator(".cbt-question .cbt-kicker").innerText();
+    assert.match(kicker, new RegExp("Question 2 of " + shown, "i"), "resume did not return to question 2 of the paper");
     await tap(page.getByRole("button",{name:"Previous"}));
     assert.equal(await page.locator(".cbt-option").first().getAttribute("aria-pressed"),"true");
     await tap(page.getByRole("button",{name:"Submit",exact:true}));
