@@ -76,9 +76,9 @@ const LESSONS = [
       { type: "practice", questions: [
         { id: "q1", prompt: "The derivative of $5x^{3}$ is…", options: ["$5x^{2}$", "$15x^{3}$", "$15x^{2}$", "$3x^{2}$"], answer: 2,
           explanation: "Multiply by the power 3 and drop it: $15x^{2}$." },
-        { id: "q2", prompt: "The derivative of $7$ is…", options: ["$0$", "$7x$", "$1$", "$7$"], answer: 0,
+        { id: "q2", prompt: "The derivative of $7$ is…", options: ["$7x$", "$1$", "$7$", "$0$"], answer: 3,
           explanation: "A constant does not change, so its gradient is zero." },
-        { id: "q3", prompt: "The gradient of $y = x^{2} + 3x$ at $x = 2$ is…", options: ["$4$", "$5$", "$10$", "$7$"], answer: 3,
+        { id: "q3", prompt: "The gradient of $y = x^{2} + 3x$ at $x = 2$ is…", options: ["$7$", "$4$", "$5$", "$10$"], answer: 0,
           explanation: "$\\frac{dy}{dx} = 2x + 3$, and $2(2)+3 = 7$." },
         { id: "q4", prompt: "A stationary point occurs where…", options: ["$y = 0$", "$\\frac{dy}{dx} = 0$", "$x = 0$", "$\\frac{d^{2}y}{dx^{2}} = 0$"], answer: 1,
           explanation: "The gradient is momentarily zero, which is why it stops rising or falling." },
@@ -123,9 +123,9 @@ const LESSONS = [
       { type: "practice", questions: [
         { id: "q1", prompt: "$\\int 4x^{3} dx$ equals…", options: ["$12x^{2} + C$", "$4x^{4} + C$", "$x^{4} + C$", "$x^{3} + C$"], answer: 2,
           explanation: "$x^{4}$ differentiates back to $4x^{3}$." },
-        { id: "q2", prompt: "$\\int_{0}^{1} 2x dx$ equals…", options: ["$1$", "$2$", "$\\frac{1}{2}$", "$0$"], answer: 0,
+        { id: "q2", prompt: "$\\int_{0}^{1} 2x dx$ equals…", options: ["$2$", "$\\frac{1}{2}$", "$0$", "$1$"], answer: 3,
           explanation: "$\\left[x^{2}\\right]_{0}^{1} = 1$." },
-        { id: "q3", prompt: "The constant of integration exists because…", options: ["areas are positive", "limits are unknown", "curves are not straight", "constants differentiate to zero"], answer: 3,
+        { id: "q3", prompt: "The constant of integration exists because…", options: ["constants differentiate to zero", "areas are positive", "limits are unknown", "curves are not straight"], answer: 0,
           explanation: "Reversing differentiation cannot recover a constant that vanished." },
         { id: "q4", prompt: "$\\int_{1}^{2} 3x^{2} dx$ equals…", options: ["$8$", "$7$", "$9$", "$6$"], answer: 1,
           explanation: "$\\left[x^{3}\\right]_{1}^{2} = 8 - 1 = 7$." },
