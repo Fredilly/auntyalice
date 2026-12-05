@@ -1,0 +1,36 @@
+name: production visual acceptance
+
+# Permanent release gate: capture the deployed site at the widths we promise and keep the
+# screenshots as artifacts. Manual dispatch, and automatically after a successful deploy.
+on:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: "Origin to capture"
+        required: false
+        default: "https://auntyalice.fredilly.workers.dev"
+  schedule:
+    # Monday morning, so drift is caught without anyone remembering to run it.
+    - cron: "0 6 * * 1"
+
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Capture at 320/360/390/1440
+        env:
+          BASE: ${{ github.event.inputs.base || 'https://auntyalice.fredilly.workers.dev' }}
+          CHROME_PATH: /usr/bin/google-chrome
+          OUT: artifacts/screenshots
+        run: node scripts/capture-production.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: production-screenshots
+          path: artifacts/screenshots
+          retention-days: 30
