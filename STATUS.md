@@ -106,3 +106,11 @@ reasoning in `docs/MATHS-SYLLABUS-AUDIT.md`. Batch plan A–E recorded; nothing 
 Drafted to the lesson standard above and submitted for review (v3 each, development). Coverage
 22/46 → 25/46. 132 unit tests pass, including answer-distribution and tracker registration.
 Not reviewed, not published — deliberately.
+
+## Batch B — linear inequalities, functions and relations
+
+Submitted v1 in development. Coverage 27/46. 132 tests pass. Not reviewed, not published.
+
+Open gap: mobile verification for submitted lessons needs a preview route or a committed fixture
+harness — the reviewer editor renders blocks behind auth, and there is no unauthenticated page
+that shows an unpublished lesson.
