@@ -100,3 +100,9 @@ Deferred: screenshots at 320/360/390/1440 and post-merge production verification
 `27/27` was our topic list measured against itself. Against the published WAEC Core syllabus:
 22/46 full, 5 partial, 19 missing. Checklists and the audit script are in `scripts/`, the
 reasoning in `docs/MATHS-SYLLABUS-AUDIT.md`. Batch plan A–E recorded; nothing written yet.
+
+## Batch A — logarithms, surds, coordinate geometry
+
+Drafted to the lesson standard above and submitted for review (v3 each, development). Coverage
+22/46 → 25/46. 132 unit tests pass, including answer-distribution and tracker registration.
+Not reviewed, not published — deliberately.

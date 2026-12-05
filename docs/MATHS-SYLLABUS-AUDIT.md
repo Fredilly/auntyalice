@@ -69,3 +69,28 @@ with explanations. Everything enters as a draft and stops at SUBMITTED for revie
 - `scripts/waec-maths-audit.mjs` — prints coverage, partials and missing items
 
 The checklist is a reviewer's starting point, not academic approval. Nobody has signed it.
+
+## Lesson quality standard (established by Batch A)
+
+Every lesson carries, in this order:
+
+1. **Objectives** — three, phrased as what the student will be able to do.
+2. **Sections** — the idea in plain language, one figure only where it earns its place.
+3. **Worked examples** — three, increasing difficulty (single step → applied → combined).
+4. **Common mistakes** — three, each with the wrong move, why it is wrong and the right version.
+5. **Practice** — five original questions with an explanation on every one, answer positions
+   spread so the key cannot be guessed by pattern.
+
+Checks that must pass: answer positions spread (`answer-distribution.test.mjs`), every seeded
+lesson registered in the syllabus tracker, no raw TeX in visible text, figures decode at 360px.
+
+## Batch A — drafted (submitted, not reviewed, not published)
+
+| Lesson | Objectives | Worked | Practice | State |
+|---|---|---|---|---|
+| logarithms | 3 | 3 | 5 | submitted v3 |
+| surds | 3 | 3 | 5 | submitted v3 |
+| coordinate-geometry | 3 | 3 | 5 | submitted v3 |
+
+Coverage moves 22/46 → **25/46** fully covered (5 partial, 16 missing). The three lessons are
+staged in development for review; nothing is published, in development or production.

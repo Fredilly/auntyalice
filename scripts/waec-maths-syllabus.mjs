@@ -17,12 +17,12 @@ export const WAEC_MATHS = [
     { item: "Modular arithmetic", slug: null },
     { item: "Fractions, decimals and approximations", slug: "approximation-and-rounding", partial: true },
     { item: "Indices and standard form", slug: "laws-of-indices" },
-    { item: "Logarithms and antilogarithms", slug: null },
+    { item: "Logarithms and antilogarithms", slug: "logarithms" },
     { item: "Sequence and series (AP, GP)", slug: "sequences-and-series" },
     { item: "Sets and Venn diagrams", slug: "sets-and-venn-diagrams" },
     { item: "Logical reasoning", slug: null },
     { item: "Integers and rational numbers", slug: null },
-    { item: "Surds and rationalisation", slug: null },
+    { item: "Surds and rationalisation", slug: "surds" },
     { item: "Matrices and determinants (2×2)", slug: null },
     { item: "Ratio, proportion and rates", slug: "ratio-and-proportion" },
     { item: "Percentages: profit, loss, discount", slug: "percentages-and-profit" },
@@ -51,7 +51,7 @@ export const WAEC_MATHS = [
     { item: "Geometric constructions and loci", slug: null },
   ]},
   { section: "E. Coordinate Geometry", items: [
-    { item: "Coordinates, gradient, midpoint, distance, straight lines", slug: null },
+    { item: "Coordinates, gradient, midpoint, distance, straight lines", slug: "coordinate-geometry" },
   ]},
   { section: "F. Trigonometry", items: [
     { item: "Sine, cosine, tangent of acute angles", slug: "trigonometry-sohcahtoa" },
