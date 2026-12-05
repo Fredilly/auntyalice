@@ -156,6 +156,19 @@ jobs:
             sleep 2
           done
           curl -fsS -o /dev/null http://localhost:3000/learn || { cat /tmp/server.log; exit 1; }
+      # Unapproved lessons are readable only by a staff identity. The touch suite must exercise
+      # them as a signed-in reviewer rather than skipping them, so it runs against a development
+      # server where the dev identity is permitted. Production refuses that identity by design.
+      - name: Start authenticated preview server
+        if: matrix.suite != 'render-and-staff'
+        run: |
+          STAFF_DEV_IDENTITY=staff:ci@auntyalice.test npx next dev -p 3001 > /tmp/dev-server.log 2>&1 &
+          for i in $(seq 1 150); do
+            if curl -fsS -o /dev/null http://localhost:3001/learn; then echo "authenticated server up"; break; fi
+            sleep 2
+          done
+          curl -fsS -o /dev/null http://localhost:3001/learn || { tail -60 /tmp/dev-server.log; exit 1; }
+
       # Every lesson in scripts/verify-lessons-mobile.mjs must render. A slug the fixture
       # step failed to publish returns 404 and fails this step, so a missing lesson can
       # never be skipped quietly.
@@ -177,7 +190,7 @@ jobs:
       - name: Mobile touch acceptance
         if: matrix.suite != 'render-and-staff'
         env:
-          BASE: http://localhost:3000
+          BASE: http://localhost:3001
           PLAYWRIGHT_MODULE: /tmp/alice-browser/node_modules/playwright/index.mjs
           TOUCH_ENGINE: ${{ matrix.suite }}
         timeout-minutes: 5
