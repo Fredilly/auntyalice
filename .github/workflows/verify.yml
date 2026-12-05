@@ -36,13 +36,15 @@ jobs:
             if curl -fsS http://localhost:8787/ >/dev/null; then break; fi
             sleep 2
           done
-          for route in / /primary /secondary /admissions /school-life /learn /learn/jamb /learn/waec /learn/neco /learn/bece /learn/common-entrance /learn/jamb/use-of-english /learn/waec/mathematics /learn/neco/mathematics /learn/bece/basic-science /learn/common-entrance/quantitative-reasoning /learn/lesson/quadratic-equations; do
+          for route in / /primary /secondary /admissions /school-life /learn /learn/jamb /learn/waec /learn/neco /learn/bece /learn/common-entrance /learn/jamb/use-of-english /learn/waec/mathematics /learn/neco/mathematics /learn/bece/basic-science /learn/common-entrance/quantitative-reasoning /learn/lesson/algebraic-expressions; do
             curl -fsS "http://localhost:8787$route" >/dev/null
           done
           test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8787/learn/invalid)" = 404
           test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8787/learn/waec/invalid)" = 404
           # Without a database the lesson route must say "unavailable" rather than
           # claim the lesson does not exist; with a database it must be a real 404.
+          # an unapproved, non-designated lesson must not be readable without a staff identity
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8787/learn/lesson/quadratic-equations)" = 404
           if curl -s "http://localhost:8787/learn/lesson/invalid" | grep -q "temporarily unavailable"; then
             echo "lesson route reported database unavailability (no DATABASE_URL in CI)"
           else

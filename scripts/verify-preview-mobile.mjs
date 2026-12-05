@@ -13,6 +13,7 @@ import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync, existsSync } from "node:fs";
 import { setTimeout as sleep } from "node:timers/promises";
 import { previewLessons } from "../app/lib/preview-library.mjs";
+import { isPublicDemo } from "../app/lib/preview-designation.mjs";
 
 const BASE = process.env.BASE || "http://127.0.0.1:3000";
 const OUT = process.env.OUT || "artifacts/preview-mobile";
@@ -61,6 +62,14 @@ for (const width of WIDTHS) {
     const url = `${BASE}/learn/lesson/${lesson.slug}`;
     await send("Page.navigate", { url });
     await sleep(1100);
+
+    if (!isPublicDemo(lesson.slug)) {
+      // Unapproved content must not be readable by an anonymous visitor, even with the URL.
+      const leaked = await evaluate(`document.body.innerText.length > 0 && !/not found|404/i.test(document.body.innerText)`);
+      checks += 1;
+      if (leaked) fail(`${width}px ${lesson.slug}: unapproved lesson is readable without a staff identity`);
+      continue;
+    }
 
     const probe = await evaluate(`(() => {
       const text = document.body.innerText;
