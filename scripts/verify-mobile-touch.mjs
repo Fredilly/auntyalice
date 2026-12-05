@@ -74,9 +74,19 @@ for (const [name,engine] of selected) {
       }
     }
     await page.setViewportSize(viewport);
+    let practised = 0;
     for (const lesson of previewLessons) {
+      const hasPractice = (lesson.content?.questions?.length ?? 0) > 0
+        || (lesson.content?.blocks ?? []).some((b) => b.type === "practice" && (b.questions?.length ?? 0) > 0);
       await open(page,"/learn/lesson/"+lesson.slug);
-      await page.locator('.lx-practice[data-interactive-ready="true"]').waitFor();
+      if (!hasPractice) {
+        // A lesson with no questions has no practice section by definition. Waiting for one
+        // would hang forever; asserting its absence is the honest check.
+        assert.equal(await page.locator(".lx-practice").count(), 0, lesson.slug + " has no questions but rendered a practice block");
+        continue;
+      }
+      await page.locator('.lx-practice[data-interactive-ready="true"]').waitFor({ timeout: 20000 });
+      practised += 1;
       if (lesson.slug === "laws-of-indices") {
         const lab=page.locator('.indices-lab[data-interactive-ready="true"]');
         await lab.waitFor();

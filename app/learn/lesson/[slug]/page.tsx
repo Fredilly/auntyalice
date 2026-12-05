@@ -9,6 +9,9 @@ import { getLesson } from "../../../lib/lessons";
 import { getPublishedLesson } from "../../../lib/review-flow.mjs";
 import { publicLessons } from "../../../lib/staff-lesson-repo";
 import { previewLessons } from "../../../lib/preview-library.mjs";
+import { isPublicDemo } from "../../../lib/preview-designation.mjs";
+import { resolveIdentity } from "../../../lib/identity.mjs";
+import { headers } from "next/headers";
 import type { PublishedLesson } from "../../../lib/staff-lesson-repo";
 import { databaseReachable } from "../../../lib/public-lessons.mjs";
 
@@ -20,6 +23,15 @@ export default async function LessonPage({ params }: {
   const { slug } = await params;
   const approved = await getPublishedLesson(publicLessons, slug);
   const preview = !approved ? previewLessons.find(row => row.slug === slug) : undefined;
+
+  // Exclusion from listings is not access control. An unapproved lesson that is not a
+  // designated public demo must not be readable at its URL by anyone who guesses the slug.
+  if (preview && !isPublicDemo(slug)) {
+    const h = await headers();
+    const request = new Request("https://staff.local/lesson", { headers: new Headers(h as unknown as HeadersInit) });
+    const identity = await resolveIdentity(request);
+    if (!identity) notFound();
+  }
   const published = approved ?? (preview ? { ...preview.content, slug, version: 1 } as unknown as PublishedLesson : null);
   const sample = !published ? getLesson(slug) : undefined;
   const lesson = published ?? sample;
