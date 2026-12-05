@@ -25,7 +25,12 @@ const rows = (await c.query(`
 `)).rows;
 await c.end();
 
-const entries = rows.map((r) => ({ slug: r.slug, content: r.content }));
+// A lesson row with no blocks and no questions is a stub, not a lesson. It cannot be rendered,
+// so shipping it to the preview library only creates a page that fails every gate.
+const real = rows.filter((r) => (r.content?.blocks?.length ?? 0) > 0 || (r.content?.questions?.length ?? 0) > 0);
+const empty = rows.filter((r) => !real.includes(r)).map((r) => r.slug);
+if (empty.length) console.log(`skipped empty stubs: ${empty.join(", ")}`);
+const entries = real.map((r) => ({ slug: r.slug, content: r.content }));
 const out = `// Public development samples only; not academic approval. Snapshot of development public view.
 // Regenerate with: node scripts/preview-sync.mjs
 export const previewLessons = ${JSON.stringify(entries)};
