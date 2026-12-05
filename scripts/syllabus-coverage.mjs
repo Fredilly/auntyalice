@@ -17,6 +17,7 @@ export const SYLLABUS = [
   { area: "Number", topic: "Fractions, decimals and percentages", slug: "percentages-and-profit" },
   { area: "Number", topic: "Profit, loss and discount", slug: "percentages-and-profit" },
   { area: "Number", topic: "Simple interest", slug: "simple-interest" },
+  { area: "Number", topic: "Compound interest and depreciation", slug: "compound-interest" },
   { area: "Number", topic: "Ratio and proportion", slug: "ratio-and-proportion" },
   { area: "Number", topic: "Approximation and rounding", slug: "approximation-and-rounding" },
   { area: "Number", topic: "Logarithms and antilogarithms", slug: "logarithms" },
@@ -46,6 +47,7 @@ export const SYLLABUS = [
   { area: "Statistics", topic: "Mean, median and mode", slug: "mean-median-mode" },
   { area: "Statistics", topic: "Cumulative frequency and ogive", slug: "cumulative-frequency" },
   { area: "Statistics", topic: "Pie charts and bar charts", slug: "pie-charts" },
+  { area: "Statistics", topic: "Measures of dispersion", slug: "measures-of-dispersion" },
   { area: "Probability", topic: "Simple probability", slug: "probability" },
   { area: "Sets", topic: "Sets and Venn diagrams", slug: "sets-and-venn-diagrams" },
 ];
