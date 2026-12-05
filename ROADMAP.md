@@ -79,3 +79,15 @@ Expected: `/api/staff/me` and `/staff/review` both refuse while the flag is fals
 - [ ] Essay: argumentative and narrative
 - [ ] Concord and tense
 - [ ] Idioms and figures of speech
+
+## Public Showcase V1 — frozen
+
+Design is frozen as of the four-width production acceptance (CI run 47503180685: 28 captures,
+seven public pages, zero overflow, zero undecoded images). Further visual work is a decision,
+not a routine cycle.
+
+## Academy V2 — in progress
+
+Coverage is measured against objective maps, not lesson counts. Mathematics is 27/27 against
+its mapped syllabus; English and Biology have no map yet, so their coverage is unknown —
+see `docs/CURRICULUM-AUDIT.md`. Objective maps come before lessons.
