@@ -19,6 +19,8 @@ export const SYLLABUS = [
   { area: "Number", topic: "Simple interest", slug: "simple-interest" },
   { area: "Number", topic: "Ratio and proportion", slug: "ratio-and-proportion" },
   { area: "Number", topic: "Approximation and rounding", slug: "approximation-and-rounding" },
+  { area: "Number", topic: "Logarithms and antilogarithms", slug: "logarithms" },
+  { area: "Number", topic: "Surds and rationalisation", slug: "surds" },
 
   { area: "Algebra", topic: "Algebraic expressions and factorisation", slug: "algebraic-expressions" },
   { area: "Algebra", topic: "Algebraic fractions", slug: "algebraic-fractions" },
@@ -34,6 +36,7 @@ export const SYLLABUS = [
   { area: "Geometry", topic: "Circle theorems", slug: "circle-theorems" },
   { area: "Geometry", topic: "Mensuration: area and volume", slug: "mensuration" },
   { area: "Geometry", topic: "Bearings", slug: "bearings" },
+  { area: "Geometry", topic: "Coordinate geometry of straight lines", slug: "coordinate-geometry" },
 
   { area: "Trigonometry", topic: "Right-angled triangles (SOHCAHTOA)", slug: "trigonometry-sohcahtoa" },
   { area: "Trigonometry", topic: "Sine and cosine rules", slug: "sine-and-cosine-rules" },
