@@ -1,8 +1,11 @@
 import { previewLessons } from "./preview-library.mjs";
 import { subjectOfLesson } from "./subjects.mjs";
 
+import { isPublicDemo } from "./preview-designation.mjs";
+
 export function previewQuestionBank() {
-  return previewLessons.flatMap(({slug,content}) => (content.questions ?? []).map(q => ({
+  // Unapproved content must not reach a practice paper merely because it exists.
+  return previewLessons.filter(({ slug }) => isPublicDemo(slug)).flatMap(({slug,content}) => (content.questions ?? []).map(q => ({
     ...q, id: slug+":"+q.id, slug, lesson:content.title, subject:subjectOfLesson({slug,subject:content.subject})
   })));
 }

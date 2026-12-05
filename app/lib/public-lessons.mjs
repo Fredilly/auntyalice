@@ -1,3 +1,4 @@
+import { isPublicDemo } from "./preview-designation.mjs";
 import { withDatabase } from "./db.mjs";
 import { previewLessons } from "./preview-library.mjs";
 
@@ -76,5 +77,5 @@ export async function listPublishedQuestions() {
 export async function listLearningLessons() {
   const approved = await listPublishedLessons();
   const existing = new Set(approved.map(row => row.slug));
-  return [...approved, ...previewLessons.filter(row => !existing.has(row.slug)).map(({slug,content}) => ({slug, subject: content.subject ?? null, title: content.title ?? slug, questions: Array.isArray(content.questions) ? content.questions.length : 0, exam: "Learning preview", preview: true}))];
+  return [...approved, ...previewLessons.filter(row => !existing.has(row.slug) && isPublicDemo(row.slug)).map(({slug,content}) => ({slug, subject: content.subject ?? null, title: content.title ?? slug, questions: Array.isArray(content.questions) ? content.questions.length : 0, exam: "Learning preview", preview: true}))];
 }
