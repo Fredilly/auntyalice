@@ -1,0 +1,52 @@
+name: preview lesson mobile
+
+# Real browser against every preview lesson at three phone widths. Preview lessons come from a
+# committed snapshot, so this needs no database and no credentials.
+on:
+  pull_request:
+    paths:
+      - "app/**"
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/preview-mobile.yml"
+  workflow_dispatch:
+
+jobs:
+  preview-mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - name: Build the application
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+      - name: Serve it
+        run: |
+          npx next start -p 3000 > /tmp/server.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -sf http://127.0.0.1:3000/learn > /dev/null; then echo "server up"; exit 0; fi
+            sleep 2
+          done
+          echo "server never came up"; tail -50 /tmp/server.log; exit 1
+      - name: Verify every preview lesson at 320/360/390
+        env:
+          BASE: http://127.0.0.1:3000
+          CHROME_PATH: /usr/bin/google-chrome
+          OUT: artifacts/preview-mobile
+          WIDTHS: "320,360,390"
+        run: node scripts/verify-preview-mobile.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: preview-mobile-evidence
+          path: artifacts/preview-mobile
+          retention-days: 30
+      - name: Server log on failure
+        if: failure()
+        run: tail -100 /tmp/server.log || true
