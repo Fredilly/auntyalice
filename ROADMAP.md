@@ -104,3 +104,13 @@ see `docs/CURRICULUM-AUDIT.md`. Objective maps come before lessons.
    from the database rather than hand-maintained.
 5. Reviewer onboarding execution: create production identities, prove the self-approval guard
    refuses, stage, review, publish. Blocked on the owner supplying reviewer identity.
+
+## Mathematics alignment (audit complete, batches pending)
+
+True coverage against the WAEC Core syllabus: **22/46 full · 5 partial · 19 missing** — see
+`docs/MATHS-SYLLABUS-AUDIT.md`. Batch A (logarithms, surds, coordinate geometry) is next.
+
+## Mathematics alignment (audit complete, batches pending)
+
+True coverage against the WAEC Core syllabus: **22/46 full · 5 partial · 19 missing** — see
+`docs/MATHS-SYLLABUS-AUDIT.md`. Batch A (logarithms, surds, coordinate geometry) is next.
