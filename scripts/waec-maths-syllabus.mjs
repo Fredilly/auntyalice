@@ -27,7 +27,7 @@ export const WAEC_MATHS = [
     { item: "Ratio, proportion and rates", slug: "ratio-and-proportion" },
     { item: "Percentages: profit, loss, discount", slug: "percentages-and-profit" },
     { item: "Simple interest", slug: "simple-interest" },
-    { item: "Compound interest, depreciation, hire purchase", slug: null },
+    { item: "Compound interest, depreciation, hire purchase", slug: "compound-interest", partial: true },
     { item: "Variation: direct, inverse, joint, partial", slug: "variation" },
   ]},
   { section: "B. Algebraic Processes", items: [
@@ -69,7 +69,7 @@ export const WAEC_MATHS = [
     { item: "Mean, median, mode (discrete and grouped)", slug: "mean-median-mode" },
     { item: "Cumulative frequency curve (ogive)", slug: "cumulative-frequency" },
     { item: "Pie charts and bar charts", slug: "pie-charts" },
-    { item: "Measures of dispersion: range, quartiles, variance, standard deviation", slug: null },
+    { item: "Measures of dispersion: range, quartiles, variance, standard deviation", slug: "measures-of-dispersion" },
     { item: "Probability: experimental, theoretical, combined", slug: "probability", partial: true },
   ]},
   { section: "I. Vectors and Transformation", items: [
