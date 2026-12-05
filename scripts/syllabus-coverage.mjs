@@ -29,6 +29,8 @@ export const SYLLABUS = [
   { area: "Algebra", topic: "Quadratic equations", slug: "quadratic-equations" },
   { area: "Algebra", topic: "Change of subject", slug: "change-of-subject" },
   { area: "Algebra", topic: "Sequences and series", slug: "sequences-and-series" },
+  { area: "Algebra", topic: "Linear inequalities", slug: "linear-inequalities" },
+  { area: "Algebra", topic: "Functions and relations", slug: "functions-and-relations" },
 
   { area: "Geometry", topic: "Angles and parallel lines", slug: "angles-and-parallel-lines" },
   { area: "Geometry", topic: "Triangles and congruence", slug: "triangles-and-congruence" },

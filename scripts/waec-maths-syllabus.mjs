@@ -36,9 +36,9 @@ export const WAEC_MATHS = [
     { item: "Simple equations and change of subject", slug: "change-of-subject" },
     { item: "Simultaneous equations (elimination, substitution, graphical)", slug: "simultaneous-equations" },
     { item: "Quadratic equations and graphs", slug: "quadratic-equations" },
-    { item: "Linear inequalities", slug: null },
+    { item: "Linear inequalities", slug: "linear-inequalities" },
     { item: "Algebraic fractions", slug: "algebraic-fractions" },
-    { item: "Functions and relations", slug: null },
+    { item: "Functions and relations", slug: "functions-and-relations" },
   ]},
   { section: "C. Mensuration", items: [
     { item: "Lengths, perimeters, areas", slug: "mensuration" },

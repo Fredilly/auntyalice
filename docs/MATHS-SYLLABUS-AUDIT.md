@@ -94,3 +94,12 @@ lesson registered in the syllabus tracker, no raw TeX in visible text, figures d
 
 Coverage moves 22/46 → **25/46** fully covered (5 partial, 16 missing). The three lessons are
 staged in development for review; nothing is published, in development or production.
+
+## Batch B — drafted (submitted, not reviewed, not published)
+
+| Lesson | Objectives | Worked | Practice | State |
+|---|---|---|---|---|
+| linear-inequalities | 3 | 3 | 5 | submitted v1 |
+| functions-and-relations | 3 | 3 | 5 | submitted v1 |
+
+Coverage 25/46 → **27/46** fully covered (5 partial, 14 missing).
