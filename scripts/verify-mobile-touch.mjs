@@ -76,8 +76,8 @@ for (const [name,engine] of selected) {
     await page.setViewportSize(viewport);
     let practised = 0;
     for (const lesson of previewLessons) {
-      const hasPractice = (lesson.content?.questions?.length ?? 0) > 0
-        || (lesson.content?.blocks ?? []).some((b) => b.type === "practice" && (b.questions?.length ?? 0) > 0);
+      // The renderer draws practice from a practice block, not from the legacy questions array.
+      const hasPractice = (lesson.content?.blocks ?? []).some((b) => b.type === "practice" && (b.questions?.length ?? 0) > 0);
       await open(page,"/learn/lesson/"+lesson.slug);
       if (!hasPractice) {
         // A lesson with no questions has no practice section by definition. Waiting for one
