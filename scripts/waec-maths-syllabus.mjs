@@ -46,7 +46,7 @@ export const WAEC_MATHS = [
   ]},
   { section: "D. Geometry", items: [
     { item: "Angles, parallel lines, polygons", slug: "polygons" },
-    { item: "Triangles: congruence and similarity", slug: "triangles-and-congruence", partial: true },
+    { item: "Triangles: congruence and similarity", slug: "similar-triangles" },
     { item: "Circle theorems", slug: "circle-theorems" },
     { item: "Geometric constructions and loci", slug: null },
   ]},
@@ -73,8 +73,8 @@ export const WAEC_MATHS = [
     { item: "Probability: experimental, theoretical, combined", slug: "probability", partial: true },
   ]},
   { section: "I. Vectors and Transformation", items: [
-    { item: "Vectors in a plane", slug: null },
-    { item: "Transformations: reflection, rotation, translation, enlargement", slug: null },
+    { item: "Vectors in a plane", slug: "vectors" },
+    { item: "Transformations: reflection, rotation, translation, enlargement", slug: "transformations" },
   ]},
 ];
 
