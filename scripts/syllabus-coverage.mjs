@@ -32,6 +32,8 @@ export const SYLLABUS = [
   { area: "Algebra", topic: "Sequences and series", slug: "sequences-and-series" },
   { area: "Algebra", topic: "Linear inequalities", slug: "linear-inequalities" },
   { area: "Algebra", topic: "Functions and relations", slug: "functions-and-relations" },
+  { area: "Calculus", topic: "Differentiation", slug: "differentiation" },
+  { area: "Calculus", topic: "Integration", slug: "integration" },
 
   { area: "Geometry", topic: "Angles and parallel lines", slug: "angles-and-parallel-lines" },
   { area: "Geometry", topic: "Triangles and congruence", slug: "triangles-and-congruence" },

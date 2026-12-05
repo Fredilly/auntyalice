@@ -61,8 +61,8 @@ export const WAEC_MATHS = [
     { item: "Bearings", slug: "bearings" },
   ]},
   { section: "G. Introductory Calculus", items: [
-    { item: "Differentiation of algebraic functions", slug: null },
-    { item: "Integration of simple algebraic functions", slug: null },
+    { item: "Differentiation of algebraic functions", slug: "differentiation" },
+    { item: "Integration of simple algebraic functions", slug: "integration" },
   ]},
   { section: "H. Statistics and Probability", items: [
     { item: "Frequency distribution, histograms, polygons", slug: null },

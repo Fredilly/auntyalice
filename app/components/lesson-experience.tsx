@@ -105,7 +105,7 @@ export default function LessonExperience({ slug, blocks, preview = false }: { sl
           return (
             <section className="lx-worked" key={i} aria-label={block.title}>
               <p className="lx-eyebrow">WORKED EXAMPLE</p>
-              <h3>{block.title}</h3>
+              <h3 className="lx-worked-title"><Prose text={block.title} /></h3>
               <ol className="lx-steps">
                 {block.steps.slice(0, shown).map((step, si) => (
                   <li key={si}>
