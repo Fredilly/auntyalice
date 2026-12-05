@@ -79,3 +79,18 @@ Done: artwork converted to WebP and uploaded to the private bucket; all placemen
 intrinsic sizing; fixtures and 6 regression assertions ported; docs updated.
 
 Deferred: screenshots at 320/360/390/1440 and post-merge production verification.
+
+## Public Showcase V1 — acceptance
+
+**Verified**
+- Homepage: courtyard hero, proof band, stick-figure doors (restored in #111)
+- Artwork live on Primary, Secondary, Admissions welcome (61–63 KB WebP, 200 image/webp)
+- Social card: 1200×630 JPEG, 150 KB, referenced in openGraph and twitter; footer disclaimer removed
+- Laws of Indices: interactive `IndicesExplorer` renders in the lesson (power aria-labels present). #103 shipped it; nothing rebuilt.
+- 133 unit tests, typecheck 0, build 0
+
+**Open**
+- `mobile-gate` fails on `laws-of-indices` because its assertions look for the older block markup (`lx-objectives`, `lx-mistakes`); the lesson now renders the lab layout. Gate needs to learn the lab selectors — do not weaken it.
+- Mock exam journey unverified at 360px.
+- PRs awaiting merge: #110 (School Life V2, clean), #112 (social card, checks running)
+- Production still has zero lessons: needs a reviewer identity in production `academy.staff`.
