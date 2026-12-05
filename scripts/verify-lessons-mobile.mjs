@@ -125,7 +125,8 @@ const check = (label, ok, detail = "") => {
 try {
   await send("Page.enable");
   await send("Runtime.enable");
-  await send("Emulation.setDeviceMetricsOverride", { width: 360, height: 800, deviceScaleFactor: 2, mobile: true });
+  const VIEWPORT = Number(process.env.WIDTH || 360);
+  await send("Emulation.setDeviceMetricsOverride", { width: VIEWPORT, height: 800, deviceScaleFactor: 2, mobile: true });
   await send("Network.enable");
   await send("Network.setCacheDisabled", { cacheDisabled: true });
 
