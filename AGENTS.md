@@ -139,3 +139,20 @@ Operating rules for agents working this repository:
 `mapped` → `implemented` → `tested` → `reviewed` → `published`. A lesson is not "done" at
 implemented; say which of the five states it is in, and never let "published" imply "reviewed"
 unless a reviewer whose identity is not the author approved it.
+
+## Visual review is part of a completed batch
+
+A batch is not complete until a person can look at it. Every completed batch report must carry:
+
+1. **Exact, clickable URLs** — production or preview, verified by fetching them first. A URL that
+   returns 404 or a login wall is not a review link.
+2. **What visibly changed** — the page and the thing on the page, in one or two sentences.
+3. **What to look for and click** — the specific interaction, so the reviewer is not hunting.
+4. **Screenshots** — 360px mobile, and a wider width where the layout differs.
+5. **CI artifact link** — the screenshots the pipeline captured, not just a green tick.
+6. **Content state, stated plainly** — preview, submitted, reviewed or published. Never imply a
+   submitted lesson has been approved.
+7. **Backend-only changes** say so explicitly rather than inventing a visual.
+
+Autonomous execution continues without waiting for this review; it is evidence attached to the
+work, not a gate on the work.
