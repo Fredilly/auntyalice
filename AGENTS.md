@@ -113,3 +113,29 @@ assumption, and that change must be stated explicitly in the commit message.
 The authenticated preview is the only place unapproved content may be seen. It never points
 production at the development database. `~/ops/preview-supervisor.sh` keeps the origin, the
 auth proxy and the tunnel alive and writes the current URL to `~/ops/preview-url.txt`.
+
+## Autonomous execution mode
+
+Operating rules for agents working this repository:
+
+- **The queue is files, not chat.** `ROADMAP.md` is the work queue, `STATUS.md` is the
+  checkpoint, GitHub (PRs, issues, checks) is the coordination channel. Never wait for a human
+  to relay an instruction between agents; read the queue.
+- **Finish the batch.** Do not end a turn with a stated next step when the next step is
+  unblocked. Open the PR, fix the failing check, verify the release, then take the next item.
+- **Blocked work is not finished work.** If a task needs a reviewer, a credential or a school
+  fact, do the unblocked part and write the dependency in STATUS.md — do not bypass the
+  safeguard, and do not report the blockage twice.
+- **Measure with evidence.** Coverage against objective maps, tests that fail when the feature
+  breaks, screenshots from the deployed origin at 320/360/390/1440. A green build is not
+  evidence that a page looks right.
+- **Never weaken a test to get green.** If an assertion is wrong, say why in the commit and
+  correct it to the intended contract.
+- **Notify the owner only** for a completed milestone (with links), a decision that needs their
+  authority, or a production incident. Routine progress lives in GitHub.
+
+## Milestone status vocabulary
+
+`mapped` → `implemented` → `tested` → `reviewed` → `published`. A lesson is not "done" at
+implemented; say which of the five states it is in, and never let "published" imply "reviewed"
+unless a reviewer whose identity is not the author approved it.
