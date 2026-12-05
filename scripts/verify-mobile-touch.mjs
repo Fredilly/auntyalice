@@ -32,6 +32,18 @@ for (const [name,engine] of selected) {
     // Public school routes: verify narrow phone and wider layouts, then admissions navigation.
     for (const width of [320,360,390,768,1440]) {
       await page.setViewportSize({width,height:800});
+      await open(page,"/school-life");
+      const life=page.locator(".life-showcase");
+      assert.equal(await life.locator("h1").count(),1);
+      assert.equal(await life.locator(".life-activity").count(),6);
+      assert.match(await life.locator(".life-activities").innerText(),/proposed activities, not a confirmed list/);
+      assert.equal(await life.locator(".life-campus img").getAttribute("src"),"/media/campus/courtyard-v1.webp");
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),"school life overflow at "+width);
+      for(const action of await life.locator(".life-action, .life-quiet").all()) assert.ok((await action.boundingBox()).height>=48,"school life touch target");
+      if(width===360||width===1440) await page.screenshot({path:screenshotDir+"/mobile-"+name+"-school-life-"+width+".png"});
+      await tap(life.getByRole("link",{name:"Ask about a school visit"}));
+      await page.waitForURL(url=>url.pathname==="/admissions");
+      await page.locator('.admission-enquiry[data-ready="true"]').waitFor();
       for (const level of ["primary","secondary"]) {
         await open(page,"/"+level);
         const school=page.locator(".school-showcase");

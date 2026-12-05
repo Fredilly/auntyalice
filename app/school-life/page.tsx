@@ -1,127 +1,68 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { IconArrow, IconChevron } from "../components/icons";
 
 export const metadata: Metadata = {
   title: "School life",
-  description:
-    "Proposed clubs, sport and a school farm for Aunty Alice Schools, Mararaba — drama, athletics, agriculture, science, debate, art and music. Activities are confirmed with the school.",
+  description: "Explore the campus at Aunty Alice Schools in Mararaba and ask about activities beyond the classroom.",
 };
 
-type Club = {
-  name: string;
-  slug: string;
-  body: string;
-  meets: string;
-  accent: "primary" | "secondary" | "neutral";
-};
-
-const clubs: Club[] = [
-  {
-    name: "Drama & theatre",
-    slug: "drama",
-    body: "Script reading, improvisation and a term-end performance. The fastest way to build confident spoken English.",
-    meets: "Day and time confirmed with the coordinator",
-    accent: "secondary",
-  },
-  {
-    name: "Sports & athletics",
-    slug: "sports",
-    body: "Football, athletics and inter-house competition, with training intended to be open to every year group.",
-    meets: "Day and time confirmed with the coordinator",
-    accent: "secondary",
-  },
-  {
-    name: "Agriculture",
-    slug: "agriculture",
-    body: "A school farm would let students plant, tend and harvest through the season, with the science taught alongside the work.",
-    meets: "Seasonal — planting and harvest weeks",
-    accent: "primary",
-  },
-  {
-    name: "Science & technology",
-    slug: "science",
-    body: "Practical experiments, simple electronics and building things that work — linked to the science curriculum, not instead of it.",
-    meets: "Day and time confirmed with the coordinator",
-    accent: "primary",
-  },
-  {
-    name: "Debate & literature",
-    slug: "debate",
-    body: "Formal debates, reading circles and writing. Students learn to argue from evidence and to lose gracefully.",
-    meets: "Day and time confirmed with the coordinator",
-    accent: "neutral",
-  },
-  {
-    name: "Art & music",
-    slug: "art-music",
-    body: "Drawing, painting and performance. Work is exhibited at the end of each term.",
-    meets: "Day and time confirmed with the coordinator",
-    accent: "neutral",
-  },
+const activities = [
+  { title: "Drama & theatre", description: "Storytelling, performance and confident speaking.", tone: "peach" },
+  { title: "Sports & athletics", description: "Movement, teamwork and friendly competition.", tone: "blue" },
+  { title: "Agriculture", description: "Learning about plants, growing food and caring for the environment.", tone: "green" },
+  { title: "Science & technology", description: "Experiments, practical problem-solving and discovery.", tone: "blue" },
+  { title: "Debate & literature", description: "Reading, discussing ideas and building an argument.", tone: "peach" },
+  { title: "Art & music", description: "Creative expression through drawing, sound and performance.", tone: "green" },
 ];
 
 export default function SchoolLife() {
   return (
-    <main id="main" className="shell">
-      <section className="page-intro">
-        <p className="eyebrow">BEYOND THE CLASSROOM</p>
-        <h1>School life.</h1>
-        <p>
-          The activities the school intends to run. Each one is confirmed with the school office before
-          students are enrolled — what follows is the plan, not a published timetable.
-        </p>
-      </section>
-
-      <section className="section">
-        <div className="proposed-banner">
-          <strong>Proposed activities.</strong> Descriptions below are the intended shape of each club.
-          Meeting days, coordinators and supervision ratios are confirmed by the school, not published here.
+    <main id="main" className="life-showcase">
+      <header className="life-intro">
+        <p className="eyebrow">AUNTY ALICE · MARARABA</p>
+        <h1>Learning goes beyond the classroom.</h1>
+        <p>Explore our campus and the possibilities for discovery, creativity and friendship.</p>
+      </header>
+      <section className="life-campus" aria-labelledby="campus-heading">
+        <figure>
+          <img src="/media/campus/courtyard-v1.webp" alt="A view of the Aunty Alice school courtyard" decoding="async" />
+          <figcaption>Aunty Alice Schools, Mararaba.</figcaption>
+        </figure>
+        <div className="life-campus-copy">
+          <p className="eyebrow">OUR CAMPUS</p>
+          <h2 id="campus-heading">Come and see for yourself.</h2>
+          <p>Ask about visiting the school, meeting staff and exploring the learning environment before making your decision.</p>
+          <a href="/admissions" className="cta life-action">Ask about a school visit <IconArrow /></a>
         </div>
-        <div className="club-grid">
-          {clubs.map((club) => (
-            <article className={`club-card club-${club.accent}`} key={club.slug}>
-              <p className="eyebrow">CLUB</p>
-              <h2>{club.name}</h2>
-              <p>{club.body}</p>
-              <p className="club-meta">{club.meets}</p>
+      </section>
+      <section className="life-activities" aria-labelledby="activities-heading">
+        <header>
+          <p className="eyebrow">BEYOND LESSONS</p>
+          <h2 id="activities-heading">Room to discover new interests.</h2>
+          <p>These are proposed activities, not a confirmed list of current clubs. Ask the school about availability, age groups and supervision.</p>
+        </header>
+        <div className="life-activity-grid">
+          {activities.map((activity,index) => (
+            <article className={"life-activity life-"+activity.tone} key={activity.title}>
+              <span className="life-number" aria-hidden="true">{String(index+1).padStart(2,"0")}</span>
+              <h3>{activity.title}</h3>
+              <p>{activity.description}</p>
             </article>
           ))}
         </div>
+        <a className="life-quiet" href="/admissions">Ask about activities <IconChevron /></a>
       </section>
-
-      <section className="section">
-        <div className="farm-band">
-          <div>
-            <p className="eyebrow">THE SCHOOL FARM</p>
-            <h2 className="display">Agriculture, taught outside.</h2>
-            <p>
-              Nasarawa is farming country, and a school farm is where biology, economics and patience
-              meet. The proposed programme has students preparing beds, planting, weeding and harvesting
-              through the season.
-            </p>
-            <p className="muted">
-              Proposed, not confirmed: crop calendar, plot plan, harvest schedule and what happens to the
-              produce are all to be agreed with the school.
-            </p>
-          </div>
-          <div className="farm-steps">
-            <div><span className="card-index">01</span><strong>Prepare</strong><span>Clear, dig, compost</span></div>
-            <div><span className="card-index">02</span><strong>Plant</strong><span>Seed, spacing, water</span></div>
-            <div><span className="card-index">03</span><strong>Tend</strong><span>Weed, thin, watch</span></div>
-            <div><span className="card-index">04</span><strong>Harvest</strong><span>Weigh, sell, cook</span></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="tile">
-          <p className="eyebrow">TAKING PART</p>
-          <h2>How joining works</h2>
-          <p>
-            A parent or guardian confirms club membership with the school office. Supervision ratios and the
-            current club list are confirmed at the start of each term — they are not published here until verified.
-          </p>
-          <Link className="text-link" href="/admissions">Ask about clubs</Link>
+      <section className="life-family" aria-labelledby="family-heading">
+        <img src="/media/campus/adults-v1.webp" alt="" width={1280} height={640} loading="lazy" decoding="async" />
+        <div>
+          <p className="eyebrow">FOR FAMILIES</p>
+          <h2 id="family-heading">Questions worth asking.</h2>
+          <ul>
+            <li>Which activities are available this term?</li>
+            <li>Who supervises each activity?</li>
+            <li>Are there additional costs or equipment requirements?</li>
+          </ul>
+          <a className="cta life-action" href="/admissions">Start an enquiry <IconArrow /></a>
         </div>
       </section>
     </main>
