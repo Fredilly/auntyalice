@@ -177,7 +177,7 @@ for (const [name,engine] of selected) {
     assert.equal(await page.locator(".cbt-option").first().getAttribute("aria-pressed"),"true");
     await tap(page.getByRole("button",{name:"Submit",exact:true}));
     await page.locator(".cbt-result-head").waitFor();
-    assert.equal(await page.locator(".cbt-review .cbt-q").count(),20);
+    assert.equal(await page.locator(".cbt-review .cbt-q").count(), shown, "review list must cover every question in the paper");
     await open(page,"/learn/exam?subject=biology");
     assert.match(await page.locator(".cbt-shell").innerText(),/5 questions · 5 minutes/i);
     assert.match(await page.locator(".preview-notice").innerText(),/awaiting independent academic review/i);
