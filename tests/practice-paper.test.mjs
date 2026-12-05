@@ -4,7 +4,7 @@ import { buildPracticePaper, previewQuestionBank } from "../app/lib/practice-pap
 import { questionsForSubject } from "../app/lib/subjects.mjs";
 const bank=previewQuestionBank();
 test("balanced full papers and no invented Biology questions",()=>{
-  assert.equal(bank.length,213); // grew with Batch A/B/C preview lessons
+  assert.equal(bank.length,228); // grew with Batch A-D preview lessons
   for(const subject of ["mathematics","english"]) {
     const paper=buildPracticePaper(questionsForSubject(bank,subject),20);
     assert.equal(paper.length,20);
