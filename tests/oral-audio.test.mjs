@@ -1,8 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, statSync, readdirSync } from "node:fs";
+import { readFileSync, statSync, existsSync } from "node:fs";
 
-const manifest = JSON.parse(readFileSync("public/media/oral/manifest.json", "utf8"));
+// public/media is a local mirror of the bucket and is gitignored, so the manifest lives in the
+// repository and the size check only runs where the mirror exists.
+const manifest = JSON.parse(readFileSync("scripts/audio/manifest.json", "utf8"));
 
 test("the audio manifest states its source, accent, rights and review status", () => {
   for (const key of ["kind", "source", "accent", "rights", "review"]) {
@@ -12,13 +14,15 @@ test("the audio manifest states its source, accent, rights and review status", (
   assert.match(manifest.replaceWith, /teacher recording/i, "the replacement path must be named");
 });
 
-test("every asset exists, is small, and is referenced by the manifest", () => {
-  const files = readdirSync("public/media/oral").filter((f) => f.endsWith(".opus"));
-  assert.ok(files.length >= 6, `only ${files.length} audio files`);
-  for (const v of manifest.vowels) {
-    const f = "public" + v.file;
-    assert.ok(statSync(f).size > 1000, `${v.file} is empty`);
-    assert.ok(statSync(f).size < 60_000, `${v.file} is too large for 3G: ${statSync(f).size} B`);
+test("every asset is small enough for a 3G lesson", () => {
+  assert.ok(manifest.vowels.length >= 6, `only ${manifest.vowels.length} vowels in the manifest`);
+  assert.ok(manifest.pairs.length >= 3, `only ${manifest.pairs.length} pairs in the manifest`);
+  for (const item of [...manifest.vowels, ...manifest.pairs]) {
+    assert.ok(item.bytes > 1000, `${item.file} is empty`);
+    assert.ok(item.bytes < 60_000, `${item.file} is too large for 3G: ${item.bytes} B`);
+    if (existsSync("public" + item.file)) {
+      assert.equal(statSync("public" + item.file).size, item.bytes, `${item.file} does not match the manifest`);
+    }
   }
 });
 

@@ -89,4 +89,7 @@ for (const p of PAIRS) {
 }
 
 writeFileSync(join(OUT, "manifest.json"), JSON.stringify(manifest, null, 2));
+// The bucket mirror is gitignored, so the manifest CI reads is committed alongside the script.
+mkdirSync("scripts/audio", { recursive: true });
+writeFileSync("scripts/audio/manifest.json", JSON.stringify(manifest, null, 2));
 console.log("manifest written");
