@@ -274,3 +274,21 @@ test("Access cert diagnostics distinguish HTTP, JSON, invalid shape and key impo
     assert.deepEqual(reasons, [expected]);
   }
 });
+
+test("Neon staff lookup uses Worker-compatible fetch and fails closed on redirects or transport errors", async t => {
+  const { findStaffBySubject } = await import("../app/lib/staff-repo.mjs");
+  let response = () => Response.json({ rows: [[staff.id, subject, staff.role, "t"]] });
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    assert.equal(url, sqlUrl);
+    assert.equal(options.redirect, "manual");
+    assert.equal(Object.hasOwn(options, "cache"), false);
+    return response();
+  });
+  assert.deepEqual(await findStaffBySubject(subject), staff);
+  response = () => new Response(null, { status: 302, headers: { Location: "https://other.example.test" } });
+  await assert.rejects(findStaffBySubject(subject), /staff_lookup_http_302/);
+  response = () => { throw new Error("private transport detail"); };
+  await assert.rejects(findStaffBySubject(subject), { message: "staff_lookup_transport_failed" });
+  response = () => new Response("invalid json");
+  await assert.rejects(findStaffBySubject(subject), { message: "staff_lookup_response_invalid" });
+});
