@@ -1,79 +1,109 @@
-# Staff access: Cloudflare Access on auntyalice.school
+# Cloudflare Access — setup checklist for auntyalice.school
 
-## What I verified today
+Everything here uses the existing domain and Worker. No paid tier, no DNS change, no tunnel.
+
+## What is already true
 
 | Check | Result |
 |---|---|
-| `auntyalice.school` resolves | ✅ Cloudflare edge (`2606:4700:…`), `server: cloudflare` |
-| Root serves the school site | ✅ `200`, `<title>Aunty Alice Schools` |
-| `/staff/review` | ❌ `403` — **our own guard**, not an Access challenge |
-| Access challenge headers (`cf-access`, redirect to `*.cloudflareaccess.com`) | ❌ none — Access is **not** configured |
-| `CF_ACCESS_TEAM_DOMAIN` / `CF_ACCESS_AUD` in the Worker | ❌ absent (no Cloudflare API token on this host, so unverifiable from here — but the 403 shape proves the app receives no JWT) |
+| `auntyalice.school` | live on Cloudflare, serving the Worker, `<title>Aunty Alice Schools` |
+| `/staff/review` | `403` from our own guard — no Access challenge exists yet |
+| Staff pages | guarded in code (`app/lib/identity.mjs`) |
+| Staff APIs | every route establishes an actor via `resolveActor`, `readCurrentSessionActor` or `me`, except **session** (creates the cookie) and **logout** (clears it) — asserted by `tests/staff-api-guard.test.mjs` |
 
-So the domain architecture you asked for already exists: the custom domain is live and routing to
-the Worker, and `/staff` is protected by application code that rejects requests without a signed
-Access assertion. What is missing is the **Access application itself** — the thing that issues
-that assertion.
+## 1. Create the Access application
 
-## The three changes that need your authorization
+Zero Trust → **Access → Applications → Add an application → Self-hosted**
 
-### 1. Create the Access application (Zero Trust → Access → Applications)
+| Field | Value |
+|---|---|
+| Application name | `Aunty Alice staff` |
+| Session duration | `8 hours` |
+| Public hostname | `auntyalice.school` |
+| Path | `staff` — this protects `/staff` and everything under it |
+| Second application (APIs) | same hostname, path `api/staff` — protects callers that never load a page |
 
-- Type: **Self-hosted**
-- Name: `Aunty Alice staff`
-- Domain: `auntyalice.school`, path **`staff`** (i.e. `auntyalice.school/staff*`)
-- Session duration: 8 hours
-- Identity providers: **One-time PIN** (email) to begin with. Google or Microsoft can be added
-  later without changing the application.
-- Policy: `allow` where **emails** are on the staff list. Emails are collected by Access, and each
-  teacher or reviewer gets their own — no shared password, ever.
+Two applications rather than one broad rule, so a change to the page policy cannot silently
+widen API access.
 
-Free tier covers up to 50 users; nothing here requires a paid plan.
+## 2. Identity provider
 
-### 2. Copy two values into the Worker
+Zero Trust → **Settings → Authentication → Login methods → Add new**
 
-From the application page:
+- Choose **One-time PIN**. It needs no external account, costs nothing, and issues a per-person
+  identity from an email address.
+- Google or Microsoft can be added later without touching the applications.
 
-- `CF_ACCESS_TEAM_DOMAIN` — e.g. `https://<team>.cloudflareaccess.com` (from Zero Trust settings)
-- `CF_ACCESS_AUD` — the application's Audience Tag
+## 3. Allow policy (one per application)
 
-Set them as Worker secrets (Dashboard → Workers → `auntyalice` → Settings → Variables, or
-`wrangler secret put`). The code already validates `iss`, `aud`, `exp`, `nbf` and the RS256
-signature against the team's JWKS — no code change is needed once these exist.
+Access → application → **Policies → Add a policy**
 
-**Do not** set `STAFF_DEV_IDENTITY` in production; `app/lib/identity.mjs` throws if you try.
+| Field | Value |
+|---|---|
+| Policy name | `Aunty Alice staff` |
+| Action | `Allow` |
+| Include | **Emails** — one row per person, e.g. `emenike.oliver@…`, `jonah@…` |
 
-### 3. Add the staff rows
+No group, no shared mailbox, no catch-all domain rule. Each reviewer's email appears in the audit
+trail of every approval they sign.
 
-```sql
--- production database, one row per person
-insert into academy.staff (id, auth_subject, role, active)
-values (gen_random_uuid(), 'staff:emenike.oliver@<school-domain>', 'teacher', true),
-       (gen_random_uuid(), 'staff:jonah@<school-domain>', 'reviewer', true);
+## 4. Where to get the two values
+
+- **Team domain:** Zero Trust → Settings → Custom Pages / **Team domain** —
+  `https://<team-name>.cloudflareaccess.com`
+- **Application AUD:** Access → the application → **Overview → Application Audience (AUD) Tag**
+
+## 5. Where to put them
+
+Cloudflare dashboard → Workers & Pages → **auntyalice** → Settings → **Variables and Secrets** →
+add two **encrypted** secrets:
+
+```
+CF_ACCESS_TEAM_DOMAIN = https://<team-name>.cloudflareaccess.com
+CF_ACCESS_AUD         = <aud-tag>
 ```
 
-`auth_subject` must match the email Access returns. Role is enforced **server-side**: a teacher
-can create and submit; only a reviewer who is not the author can approve. That rule lives in
-`academy.advance_review` and in the review routes, not in the UI.
+Do this for both applications if the AUD differs — the API application's AUD can be set as
+`CF_ACCESS_AUD_API` if you prefer strict separation; the code currently validates one AUD, so
+simplest is to reuse the same application for `staff` and `api/staff` unless you want them split.
 
-## What happens the moment those three are done
+**Never** set `STAFF_DEV_IDENTITY` in production: `app/lib/identity.mjs` throws if it sees it
+under `NODE_ENV=production`.
 
-1. `/staff` redirects to the Access login, you enter your email, receive a PIN, and land in the
-   studio.
-2. `/staff/review` lists submitted revisions instead of returning 403.
-3. Approving a revision records an event with your identity as the actor.
-4. `node scripts/publish-production-content.mjs --publish` publishes only revisions whose latest
-   event is an approval by an active reviewer who is not the author.
+## 6. Provision people and roles
 
-## What I still cannot verify from this host
+Production database, one row per person:
 
-No Cloudflare API token exists here, so I cannot read the current Access configuration, confirm
-whether an application was already created for this hostname, or set the secrets. I can verify
-the *result* the moment it exists: the redirect shape, the JWT validation, the 403 for anonymous
-requests, and the full review-to-publish path.
+```sql
+insert into academy.staff (id, auth_subject, role, active) values
+  (gen_random_uuid(), 'staff:emenike.oliver@<school-domain>', 'teacher',  true),
+  (gen_random_uuid(), 'staff:jonah@<school-domain>',          'reviewer', true);
+```
 
-## Not doing
+`auth_subject` **must** equal the email Access returns, prefixed `staff:`. Role is enforced
+server-side:
 
-- No tunnels, no shared passwords, no development identity in production.
-- No DNS changes: the record already resolves and serves the site.
-- No new services: Access is part of the existing Cloudflare account.
+- teacher — create, edit, submit; cannot approve.
+- reviewer — sees the queue, approves or requests changes; cannot approve their own work.
+- `active = false` revokes access without deleting history.
+
+## 7. Verification, in order
+
+1. **Anonymous rejection** — `curl -I https://auntyalice.school/staff/review` → 302 to
+   `*.cloudflareaccess.com`, and `curl -I https://auntyalice.school/api/staff/me` → same.
+2. **Authenticated page** — open `https://auntyalice.school/staff` in a browser, enter your email,
+   receive the PIN, land on the studio.
+3. **Role isolation** — sign in as the teacher: the review queue must be absent or refuse. Sign in
+   as the reviewer: approve must be available, and their own authored lesson must be refused.
+4. **Revision-specific approval** — approve v3 of a lesson and confirm v1 and v2 remain untouched
+   and unapproved.
+5. **Publication** — `node scripts/publish-production-content.mjs --dry` then `--publish`; the
+   lesson appears at `/learn/lesson/<slug>`, in its subject listing, in search and in the practice
+   bank (add its slug to `app/lib/preview-designation.mjs` only if it is a designated demo —
+   publication makes that unnecessary).
+
+## What I cannot do from this host
+
+No Cloudflare API token exists here: I cannot create the application, read the AUD, or set the
+secrets. I can verify every one of the five steps above within minutes of the secrets existing,
+and I will not report a step as passed until the HTTP response proves it.
