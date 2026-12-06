@@ -18,6 +18,7 @@ interface StaffRepository {
   findStaffBySubject(subject: string): Promise<StaffRecord | null>;
 }
 
+export function resolveStaffForIdentity(identity: { subject: string; email?: string | null } | null, repository?: StaffRepository): Promise<StaffActor | null>;
 export function resolveActor(request: Pick<Request, "headers">, repository?: StaffRepository): Promise<StaffActor | null>;
 export function readSessionActor(request: Pick<Request, "headers">): StaffActor | null;
 export function requireRole(actor: StaffActor | null, allowedRoles: readonly StaffRole[]): boolean;
