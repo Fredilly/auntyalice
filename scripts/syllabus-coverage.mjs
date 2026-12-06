@@ -62,6 +62,11 @@ export const SYLLABUS = [
   { area: "Statistics", topic: "Pie charts and bar charts", slug: "pie-charts" },
   { area: "Statistics", topic: "Measures of dispersion", slug: "measures-of-dispersion" },
   { area: "Probability", topic: "Simple probability", slug: "probability" },
+  { area: "Probability", topic: "Combined probability", slug: "combined-probability" },
+  { area: "Number", topic: "Fractions and decimals", slug: "fractions-and-decimals" },
+  { area: "Number", topic: "Hire purchase", slug: "hire-purchase" },
+  { area: "Algebra", topic: "Binary operations", slug: "binary-operations" },
+  { area: "Geometry", topic: "Volume and surface area", slug: "volume-and-surface-area" },
   { area: "Sets", topic: "Sets and Venn diagrams", slug: "sets-and-venn-diagrams" },
 ];
 
