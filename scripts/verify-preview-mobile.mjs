@@ -99,7 +99,10 @@ for (const width of WIDTHS) {
     const expectMaths = JSON.stringify(lesson.content).includes("\\\\") || JSON.stringify(lesson.content).includes("^{");
     if (expectMaths && probe.maths === 0) fail(`${width}px ${lesson.slug}: lesson contains maths but rendered no MathML`);
 
-    // a question must be answerable and must answer back with an explanation
+    // Writing lessons are assessed by rubric, not by a question. Both shapes must prove
+    // themselves: a practice lesson by answering, a writing lesson by carrying its rubric.
+    const hasPracticeBlock = (lesson.content?.blocks ?? []).some((b) => b.type === "practice");
+    const hasWritingBlock = (lesson.content?.blocks ?? []).some((b) => b.type === "essay" || b.type === "assignment");
     const interaction = await evaluate(`(async () => {
       const option = [...document.querySelectorAll('button, [role="button"]')].find(b => /^[A-D][).]?\\s/.test(b.innerText.trim()) || b.getAttribute('data-option'));
       if (!option) return { found: false };
@@ -109,8 +112,21 @@ for (const width of WIDTHS) {
       return { found: true, feedback: /correct|explanation|because|answer/i.test(after) };
     })()`);
     checks += 2;
-    if (!interaction?.found) fail(`${width}px ${lesson.slug}: no answerable question found`);
-    else if (!interaction.feedback) fail(`${width}px ${lesson.slug}: answering a question produced no feedback`);
+    if (hasPracticeBlock) {
+      if (!interaction?.found) fail(`${width}px ${lesson.slug}: no answerable question found`);
+      else if (!interaction.feedback) fail(`${width}px ${lesson.slug}: answering a question produced no feedback`);
+    } else if (hasWritingBlock) {
+      const writing = await evaluate(`(() => ({
+        rubric: document.querySelectorAll(".lx-rubric-row").length,
+        essay: document.querySelectorAll(".lx-essay-para").length,
+        assignment: document.querySelectorAll(".lx-assignment").length,
+      }))()`);
+      checks += 1;
+      if (!writing?.rubric) fail(`${width}px ${lesson.slug}: writing lesson has no marking rubric`);
+      if (!writing?.essay && !writing?.assignment) fail(`${width}px ${lesson.slug}: writing lesson has neither a model essay nor an assignment`);
+    } else {
+      fail(`${width}px ${lesson.slug}: lesson has neither practice nor a writing experience`);
+    }
 
     if (failures.length && failures.at(-1)?.startsWith(`${width}px ${lesson.slug}`)) {
       const shot = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true });

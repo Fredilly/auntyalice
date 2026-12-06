@@ -15,7 +15,10 @@ export type Block =
   | { type: "mistakes"; items: { wrong: string; why: string; right: string }[] }
   | { type: "demo"; kind: "cell-parts" | "indices"; caption?: string }
   | { type: "figure"; svg: string; caption?: string }
-  | { type: "practice"; questions: { id: string; prompt: string; options: string[]; answer: number; explanation: string }[] };
+  | { type: "practice"; questions: { id: string; prompt: string; options: string[]; answer: number; explanation: string }[] }
+  | { type: "essay"; title: string; prompt: string; paragraphs: { text: string; note: string }[]; wordCount?: number }
+  | { type: "rubric"; title?: string; criteria: { name: string; weight: string; looks: string; weak: string; strong: string }[] }
+  | { type: "assignment"; task: string; guidance: string[]; model: { heading: string; text: string }[] };
 
 export default function LessonExperience({ slug, blocks, preview = false }: { slug: string; blocks: Block[]; preview?: boolean }) {
   const practice = useMemo(
@@ -129,6 +132,62 @@ export default function LessonExperience({ slug, blocks, preview = false }: { sl
 
         if (block.type === "demo" && block.kind === "cell-parts") {
           return <CellExplorer key={i} />;
+        }
+
+        if (block.type === "essay") {
+          return (
+            <section className="lx-essay" key={i} aria-label={block.title}>
+              <h2>{block.title}</h2>
+              <p className="lx-essay-prompt">{block.prompt}</p>
+              {block.paragraphs.map((para, n) => (
+                <article className="lx-essay-para" key={n}>
+                  <div className="lx-essay-body"><Prose text={para.text} /></div>
+                  <aside className="lx-essay-note">
+                    <span className="lx-essay-tag">{n === 0 ? "Opening" : n === block.paragraphs.length - 1 ? "Conclusion" : "Paragraph " + n}</span>
+                    <Prose text={para.note} />
+                  </aside>
+                </article>
+              ))}
+              {block.wordCount ? <p className="lx-essay-meta">Model length: about {block.wordCount} words. Candidates write 450 or more.</p> : null}
+            </section>
+          );
+        }
+
+        if (block.type === "rubric") {
+          return (
+            <section className="lx-rubric" key={i}>
+              <h2>{block.title ?? "How this is marked"}</h2>
+              <div className="lx-rubric-grid">
+                {block.criteria.map((c) => (
+                  <article className="lx-rubric-row" key={c.name}>
+                    <h3>{c.name} <span className="lx-rubric-weight">{c.weight}</span></h3>
+                    <p><strong>Examiner looks for:</strong> {c.looks}</p>
+                    <p className="lx-rubric-weak"><strong>Weak:</strong> {c.weak}</p>
+                    <p className="lx-rubric-strong"><strong>Strong:</strong> {c.strong}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+          );
+        }
+
+        if (block.type === "assignment") {
+          return (
+            <section className="lx-assignment" key={i}>
+              <h2>Your turn</h2>
+              <p className="lx-task">{block.task}</p>
+              <ul className="lx-guidance">{block.guidance.map((g) => <li key={g}>{g}</li>)}</ul>
+              <details className="lx-model">
+                <summary>Show a model response once you have written yours</summary>
+                {block.model.map((m) => (
+                  <div key={m.heading}>
+                    <h3>{m.heading}</h3>
+                    <Prose text={m.text} />
+                  </div>
+                ))}
+              </details>
+            </section>
+          );
         }
 
         if (block.type === "figure") {
