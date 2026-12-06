@@ -1,4 +1,5 @@
 import { resolveIdentity } from "./identity.mjs";
+import { candidateSubjects } from "./identity-contract.mjs";
 import { SESSION_VERSION, sign, verify } from "./session.mjs";
 import * as staffRepo from "./staff-repo.mjs";
 
@@ -16,12 +17,21 @@ function staffActor(record) {
   return { id: record.id, subject: record.subject, role: record.role, active: true };
 }
 
+// Only a verified identity enters here. A present but invalid row must never
+// fall through to a different subject: this preserves revocation semantics.
+export async function resolveStaffForIdentity(identity, repository = staffRepo) {
+  for (const subject of candidateSubjects(identity)) {
+    const staff = await repository.findStaffBySubject(subject);
+    if (staff !== null && staff !== undefined) {
+      return staff?.subject === subject ? staffActor(staff) : null;
+    }
+  }
+  return null;
+}
+
 export async function resolveActor(request, repository = staffRepo) {
   const identity = await resolveIdentity(request);
-  if (!identity) return null;
-
-  const staff = await repository.findStaffBySubject(identity.subject);
-  return staff?.subject === identity.subject ? staffActor(staff) : null;
+  return resolveStaffForIdentity(identity, repository);
 }
 
 export function readSessionActor(request) {

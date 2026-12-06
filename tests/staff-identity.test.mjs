@@ -113,14 +113,17 @@ test("a verified subject must map to an active staff record with a supported rol
   const verified = request(await assertion());
   for (const record of [null, { ...staff, active: false }, { ...staff, role: null }, { ...staff, role: "guest" },
     { ...staff, subject: "different-subject" }]) {
+    const calls = [];
     const repo = { findStaffBySubject: async verifiedSubject => {
-      assert.equal(verifiedSubject, subject);
+      calls.push(verifiedSubject);
       return record;
     } };
     assert.equal(await resolveActor(verified, repo), null);
     const denied = await establishSession(verified, repo);
     assert.equal(denied.status, 401);
     assert.equal(denied.headers.get("Set-Cookie"), null);
+    const expected = record === null ? [subject, `staff:${subject}`, email, `staff:${email}`] : [subject];
+    assert.deepEqual(calls, [...expected, ...expected]);
   }
 });
 
@@ -154,7 +157,9 @@ test("session establishment queries the four real staff columns and signs a shor
     assert.equal(await resolveActor(verified), null);
   }
 
-  assert.equal(lookup.mock.callCount(), 3);
+  assert.deepEqual(lookup.mock.calls.map(call => JSON.parse(call.arguments[1].body).params), [
+    [subject], [subject], [`staff:${subject}`], [email], [`staff:${email}`], [subject],
+  ]);
   const [url, init] = lookup.mock.calls[0].arguments;
   assert.equal(url, sqlUrl);
   assert.equal(init.method, "POST");
@@ -191,4 +196,28 @@ test("development identity is opt-in, still needs a staff mapping, and throws on
     assert.equal(production.status, 1);
     assert.match(production.stderr, /STAFF_DEV_IDENTITY is forbidden in production/);
   }
+});
+
+test("signed Access assertion maps to provisioned reviewer and revalidates the stored session subject", async t => {
+  const stored = { ...staff, subject: `staff:${email}`, role: "reviewer" };
+  const subjects = [];
+  let active = true;
+  t.mock.method(globalThis, "fetch", async (url, init) => {
+    if (url === jwksUrl) return Response.json({ keys: [jwk] });
+    const [candidate] = JSON.parse(init.body).params;
+    subjects.push(candidate);
+    return Response.json({ rows: candidate === stored.subject ?
+      [[stored.id, stored.subject, stored.role, active ? "t" : "f"]] : [] });
+  });
+  const verified = request(await assertion());
+  const session = await establishSession(verified);
+  assert.equal(session.status, 200);
+  assert.deepEqual(await session.json(), { actor: { id: stored.id, role: "reviewer" } });
+  const cookieRequest = request(null, { Cookie: session.headers.get("Set-Cookie").split(";")[0] });
+  assert.deepEqual(readSessionActor(cookieRequest), stored);
+  const { readCurrentSessionActor } = await import("../app/lib/staff-auth.mjs");
+  assert.deepEqual(await readCurrentSessionActor(cookieRequest), stored);
+  active = false;
+  assert.equal(await readCurrentSessionActor(cookieRequest), null);
+  assert.deepEqual(subjects, [subject, `staff:${subject}`, email, stored.subject, stored.subject, stored.subject]);
 });
