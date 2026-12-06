@@ -156,3 +156,21 @@ A batch is not complete until a person can look at it. Every completed batch rep
 
 Autonomous execution continues without waiting for this review; it is evidence attached to the
 work, not a gate on the work.
+
+## Product acceptance is separate from CI
+
+Green CI is necessary and insufficient. Before reporting any feature as delivered, check it in
+`PRODUCT-ACCEPTANCE.md`:
+
+- **Can a real person reach it?** A route that renders 403, or a lesson behind an identity that
+  cannot be issued on this host, is not delivered.
+- **Is the page empty despite content existing?** Content that exists but is withheld reads as a
+  broken product, not a gated one. Say which it is.
+- **Was the journey completed end to end?** Fetching a page is not the journey. Signing in,
+  approving and publishing is.
+- **Does the evidence match the claim?** Screenshots of the feature, not of a neighbouring page.
+- **Name the limitation in the report.** "Not tested in a browser" is an acceptable sentence;
+  implying otherwise is not.
+
+Every audit row must state implementation, testing, deployment, accessibility, usability,
+evidence and outstanding work — the same seven columns as the matrix.
