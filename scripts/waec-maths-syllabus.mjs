@@ -15,7 +15,7 @@ export const WAEC_MATHS = [
   { section: "A. Number and Numeration", items: [
     { item: "Number bases: conversion and operations", slug: "number-bases" },
     { item: "Modular arithmetic", slug: "modular-arithmetic" },
-    { item: "Fractions, decimals and approximations", slug: "approximation-and-rounding", partial: true },
+    { item: "Fractions, decimals and approximations", slug: "fractions-and-decimals" },
     { item: "Indices and standard form", slug: "laws-of-indices" },
     { item: "Logarithms and antilogarithms", slug: "logarithms" },
     { item: "Sequence and series (AP, GP)", slug: "sequences-and-series" },
@@ -27,12 +27,12 @@ export const WAEC_MATHS = [
     { item: "Ratio, proportion and rates", slug: "ratio-and-proportion" },
     { item: "Percentages: profit, loss, discount", slug: "percentages-and-profit" },
     { item: "Simple interest", slug: "simple-interest" },
-    { item: "Compound interest, depreciation, hire purchase", slug: "compound-interest", partial: true },
+    { item: "Compound interest, depreciation, hire purchase", slug: "hire-purchase" },
     { item: "Variation: direct, inverse, joint, partial", slug: "variation" },
   ]},
   { section: "B. Algebraic Processes", items: [
     { item: "Formulating and evaluating expressions", slug: "algebraic-expressions" },
-    { item: "Expansion, factorisation, binary operations", slug: "algebraic-expressions", partial: true },
+    { item: "Expansion, factorisation, binary operations", slug: "binary-operations" },
     { item: "Simple equations and change of subject", slug: "change-of-subject" },
     { item: "Simultaneous equations (elimination, substitution, graphical)", slug: "simultaneous-equations" },
     { item: "Quadratic equations and graphs", slug: "quadratic-equations" },
@@ -42,7 +42,7 @@ export const WAEC_MATHS = [
   ]},
   { section: "C. Mensuration", items: [
     { item: "Lengths, perimeters, areas", slug: "mensuration" },
-    { item: "Volumes and surface areas of solids", slug: "mensuration", partial: true },
+    { item: "Volumes and surface areas of solids", slug: "volume-and-surface-area" },
   ]},
   { section: "D. Geometry", items: [
     { item: "Angles, parallel lines, polygons", slug: "polygons" },
@@ -70,7 +70,7 @@ export const WAEC_MATHS = [
     { item: "Cumulative frequency curve (ogive)", slug: "cumulative-frequency" },
     { item: "Pie charts and bar charts", slug: "pie-charts" },
     { item: "Measures of dispersion: range, quartiles, variance, standard deviation", slug: "measures-of-dispersion" },
-    { item: "Probability: experimental, theoretical, combined", slug: "probability", partial: true },
+    { item: "Probability: experimental, theoretical, combined", slug: "combined-probability" },
   ]},
   { section: "I. Vectors and Transformation", items: [
     { item: "Vectors in a plane", slug: "vectors" },
