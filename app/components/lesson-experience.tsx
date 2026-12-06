@@ -18,7 +18,8 @@ export type Block =
   | { type: "practice"; questions: { id: string; prompt: string; options: string[]; answer: number; explanation: string }[] }
   | { type: "essay"; title: string; prompt: string; paragraphs: { text: string; note: string }[]; wordCount?: number }
   | { type: "rubric"; title?: string; criteria: { name: string; weight: string; looks: string; weak: string; strong: string }[] }
-  | { type: "assignment"; task: string; guidance: string[]; model: { heading: string; text: string }[] };
+  | { type: "assignment"; task: string; guidance: string[]; model: { heading: string; text: string }[] }
+  | { type: "audio"; src: string; label: string; note?: string; transcript?: string };
 
 export default function LessonExperience({ slug, blocks, preview = false }: { slug: string; blocks: Block[]; preview?: boolean }) {
   const practice = useMemo(
@@ -187,6 +188,26 @@ export default function LessonExperience({ slug, blocks, preview = false }: { sl
                 ))}
               </details>
             </section>
+          );
+        }
+
+        if (block.type === "audio") {
+          return (
+            <figure className="lx-audio" key={i}>
+              {/* preload="none": the clip is fetched only when the learner presses play, so a
+                  lesson does not pull half a megabyte of audio nobody asked to hear. */}
+              <figcaption>
+                <strong>{block.label}</strong>
+                {block.note ? <Prose className="lx-audio-note" text={block.note} /> : null}
+              </figcaption>
+              <audio controls preload="none" src={block.src} aria-label={block.label} />
+              {block.transcript ? (
+                <details className="lx-audio-transcript">
+                  <summary>What this clip is</summary>
+                  <p>{block.transcript}</p>
+                </details>
+              ) : null}
+            </figure>
           );
         }
 
