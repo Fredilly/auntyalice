@@ -61,15 +61,9 @@ function InspectionBlock({ block }: { block: Block }) {
 export default async function CurriculumReview() {
   const actor = await readCurrentSessionActor(new Request("https://staff.internal/curriculum", { headers: await headers() }));
   if (!actor) redirect("/staff/login");
-  const result = await staffLessons.list(actor);
+  const result = await staffLessons.curriculum(actor);
   if (!result.ok) return <><h1>Curriculum review</h1><p className="staff-alert">{result.error}</p></>;
-
-  // The existing staff repository checks active membership and role-specific visibility
-  // on both list and get. Never fall back to the public publication pointer here.
-  const visible = result.value.filter(lesson => lesson.state !== "archived");
-  const records = await Promise.all(visible.map(lesson => staffLessons.get(actor, lesson.id)));
-  const lessons = records.flatMap(record => record.ok ? [record.value] : []);
-  const failed = records.length - lessons.length;
+  const lessons = result.value.filter(lesson => lesson.state !== "archived");
   const canReview = actor.role === "reviewer" || actor.role === "admin";
   const states = [
     ["draft", "draft"], ["submitted", "awaiting review"], ["approved", "approved"],
@@ -89,8 +83,7 @@ export default async function CurriculumReview() {
         <li><strong>{questionCount}</strong><span>questions</span></li>
         <li><strong>{figureCount}</strong><span>diagrams</span></li>
       </ul>
-      {failed > 0 && <p className="staff-alert" role="alert">{failed} lesson records could not be loaded. Counts exclude these records. Reload before reviewing.</p>}
-      {!lessons.length && !failed && <p>No lesson revisions are available to your account.</p>}
+      {!lessons.length && <p>No lesson revisions are available to your account.</p>}
     </section>
     {lessons.map(lesson => {
       const blocks = blocksFor(lesson);
