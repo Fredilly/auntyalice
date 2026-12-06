@@ -221,3 +221,15 @@ test("signed Access assertion maps to provisioned reviewer and revalidates the s
   assert.equal(await readCurrentSessionActor(cookieRequest), null);
   assert.deepEqual(subjects, [subject, `staff:${subject}`, email, stored.subject, stored.subject, stored.subject]);
 });
+
+test("identity denial diagnostics distinguish absent assertions and invalid claims without leaking token data", async t => {
+  const reasons = [];
+  const report = reason => reasons.push(reason);
+  assert.equal(await resolveIdentity(request(null), report), null);
+  assert.equal(await resolveIdentity(request("invalid"), report), null);
+  assert.equal(await resolveIdentity(request(await assertion({ aud: ["wrong"] })), report), null);
+  assert.deepEqual(reasons, ["access_assertion_missing", "access_assertion_malformed", "access_claims_invalid"]);
+  const resolved = await resolveActor(request(await assertion()), { findStaffBySubject: async () => null }, report);
+  assert.equal(resolved, null);
+  assert.equal(reasons.at(-1), "staff_mapping_missing_or_inactive");
+});
