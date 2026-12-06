@@ -34,6 +34,10 @@ jobs:
             sleep 2
           done
           echo "server never came up"; tail -50 /tmp/server.log; exit 1
+      - name: Verify every subject route answers over HTTP
+        env:
+          BASE: http://127.0.0.1:3000
+        run: node scripts/verify-subject-routes.mjs
       - name: Verify every preview lesson at 320/360/390
         env:
           BASE: http://127.0.0.1:3000
