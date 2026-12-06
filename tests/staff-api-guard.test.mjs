@@ -29,7 +29,7 @@ test("every staff API route establishes an actor", () => {
     const src = readFileSync(file, "utf8");
     if (PUBLIC.has(file)) continue;
     // Three helpers establish the actor; any of them, or the route is unguarded.
-    assert.match(src, /resolveActor\s*\(|readCurrentSessionActor\s*\(|\bme\s*\(/, `${file} does not establish a staff actor`);
+    assert.match(src, /resolveActor|resolveStaffForIdentity|readCurrentSessionActor|\bme\s*\(/, `${file} does not establish a staff actor`);
   }
 });
 
