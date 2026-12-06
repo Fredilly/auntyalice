@@ -21,7 +21,7 @@ export const WAEC_MATHS = [
     { item: "Sequence and series (AP, GP)", slug: "sequences-and-series" },
     { item: "Sets and Venn diagrams", slug: "sets-and-venn-diagrams" },
     { item: "Logical reasoning", slug: "logical-reasoning" },
-    { item: "Integers and rational numbers", slug: null },
+    { item: "Integers and rational numbers", slug: "integers-and-rational-numbers" },
     { item: "Surds and rationalisation", slug: "surds" },
     { item: "Matrices and determinants (2×2)", slug: "matrices-and-determinants" },
     { item: "Ratio, proportion and rates", slug: "ratio-and-proportion" },
@@ -48,7 +48,7 @@ export const WAEC_MATHS = [
     { item: "Angles, parallel lines, polygons", slug: "polygons" },
     { item: "Triangles: congruence and similarity", slug: "similar-triangles" },
     { item: "Circle theorems", slug: "circle-theorems" },
-    { item: "Geometric constructions and loci", slug: null },
+    { item: "Geometric constructions and loci", slug: "constructions-and-loci" },
   ]},
   { section: "E. Coordinate Geometry", items: [
     { item: "Coordinates, gradient, midpoint, distance, straight lines", slug: "coordinate-geometry" },
@@ -56,8 +56,8 @@ export const WAEC_MATHS = [
   { section: "F. Trigonometry", items: [
     { item: "Sine, cosine, tangent of acute angles", slug: "trigonometry-sohcahtoa" },
     { item: "Sine and cosine rules", slug: "sine-and-cosine-rules" },
-    { item: "Angles of elevation and depression", slug: null },
-    { item: "Trigonometric ratios 0°–360°, graphs of sine and cosine", slug: null },
+    { item: "Angles of elevation and depression", slug: "angles-of-elevation-and-depression" },
+    { item: "Trigonometric ratios 0°–360°, graphs of sine and cosine", slug: "trigonometry-0-to-360" },
     { item: "Bearings", slug: "bearings" },
   ]},
   { section: "G. Introductory Calculus", items: [
@@ -65,7 +65,7 @@ export const WAEC_MATHS = [
     { item: "Integration of simple algebraic functions", slug: "integration" },
   ]},
   { section: "H. Statistics and Probability", items: [
-    { item: "Frequency distribution, histograms, polygons", slug: null },
+    { item: "Frequency distribution, histograms, polygons", slug: "frequency-distributions-and-histograms" },
     { item: "Mean, median, mode (discrete and grouped)", slug: "mean-median-mode" },
     { item: "Cumulative frequency curve (ogive)", slug: "cumulative-frequency" },
     { item: "Pie charts and bar charts", slug: "pie-charts" },
