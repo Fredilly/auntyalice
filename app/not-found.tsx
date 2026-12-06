@@ -5,7 +5,7 @@ import Link from "next/link";
  */
 export default function NotFound() {
   return (
-    <main id="main" className="shell">
+    <main id="main" className="shell" data-not-found="true">
       <p className="eyebrow">AUNTY ALICE</p>
       <h1>That page isn&apos;t here.</h1>
       <p>The address may have changed, or the page may not have been published yet.</p>

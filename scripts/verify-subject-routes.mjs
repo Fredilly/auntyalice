@@ -38,7 +38,9 @@ for (const exam of exams) {
     const html = res.status === 200 ? await res.text() : "";
     checked += 1;
     if (res.status !== 200) { problems.push(`${url} → ${res.status}`); continue; }
-    if (/that page isn.t here/i.test(html)) problems.push(`${url} → 200 but rendered the recovery page`);
+    // Next can stream a 200 before the not-found boundary renders, so check the marker rather
+    // than the phrase — the phrase also appears inside prefetched payloads.
+    if (/data-not-found="true"/.test(html.slice(0, 20000))) problems.push(`${url} → 200 but rendered the recovery page`);
     if (!new RegExp(subject.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i").test(html)) {
       problems.push(`${url} → 200 but does not mention "${subject}"`);
     }
