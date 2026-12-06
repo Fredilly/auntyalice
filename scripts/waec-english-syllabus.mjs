@@ -18,10 +18,10 @@ export const WAEC_ENGLISH = [
   { section: "Paper 1 — Structure", items: [
     { item: "Concord (subject–verb agreement)", slug: "english-concord" },
     { item: "Tense and sequence of tenses", slug: "english-tenses" },
-    { item: "Pronouns and antecedents", slug: null },
-    { item: "Prepositions and structural words", slug: null },
-    { item: "Sentence patterns and clause types", slug: null },
-    { item: "Punctuation and spelling", slug: null },
+    { item: "Pronouns and antecedents", slug: "english-pronouns-and-antecedents" },
+    { item: "Prepositions and structural words", slug: "english-prepositions" },
+    { item: "Sentence patterns and clause types", slug: "english-sentence-patterns" },
+    { item: "Punctuation and spelling", slug: "english-punctuation-and-spelling" },
     { item: "Word formation: number, degree, derivation", slug: null },
   ]},
   { section: "Paper 2 Section A — Essay writing", items: [
