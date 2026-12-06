@@ -11,9 +11,9 @@
 export const WAEC_ENGLISH = [
   { section: "Paper 1 — Lexis", items: [
     { item: "Everyday vocabulary in context", slug: "english-vocabulary-in-context" },
-    { item: "Vocabulary of specific fields (health, law, government, science, agriculture…)", slug: null },
-    { item: "Idioms, collocations and figurative usage", slug: null },
-    { item: "Synonyms, antonyms, homonyms and sense relations", slug: null },
+    { item: "Vocabulary of specific fields (health, law, government, science, agriculture…)", slug: "english-lexis-in-context" },
+    { item: "Idioms, collocations and figurative usage", slug: "english-idioms" },
+    { item: "Synonyms, antonyms, homonyms and sense relations", slug: "english-lexis-in-context" },
   ]},
   { section: "Paper 1 — Structure", items: [
     { item: "Concord (subject–verb agreement)", slug: "english-concord" },
@@ -22,11 +22,11 @@ export const WAEC_ENGLISH = [
     { item: "Prepositions and structural words", slug: "english-prepositions" },
     { item: "Sentence patterns and clause types", slug: "english-sentence-patterns" },
     { item: "Punctuation and spelling", slug: "english-punctuation-and-spelling" },
-    { item: "Word formation: number, degree, derivation", slug: null },
+    { item: "Word formation: number, degree, derivation", slug: "english-word-formation" },
   ]},
   { section: "Paper 2 Section A — Essay writing", items: [
     { item: "Formal letters", slug: "english-formal-letters" },
-    { item: "Informal letters", slug: null },
+    { item: "Informal letters", slug: "english-informal-letters" },
     { item: "Argumentative / debate essay", slug: "english-argumentative-essay" },
     { item: "Narrative essay", slug: "english-narrative-essay" },
     { item: "Descriptive essay", slug: "english-descriptive-essay" },
