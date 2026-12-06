@@ -1,0 +1,109 @@
+{
+  "generatedAt": "2026-12-06T10:53:29.721Z",
+  "kind": "formant-synthesis",
+  "source": "Generated on this host with ffmpeg from standard vowel formant frequencies (F1/F2).",
+  "accent": "None — these are not recordings of a speaker.",
+  "rights": "Generated locally; no third-party audio is used, so no licence is required.",
+  "review": "NOT academically reviewed. Not suitable for pupils as a pronunciation model until a teacher records the same contrasts.",
+  "replaceWith": "A teacher recording of the same six vowels and three pairs, same filenames, same ids.",
+  "vowels": [
+    {
+      "id": "i-long",
+      "label": "/iː/ as in 'sheep'",
+      "f1": 280,
+      "f2": 2250,
+      "example": "sheep",
+      "file": "/media/oral/vowel-i-long.opus",
+      "bytes": 8613
+    },
+    {
+      "id": "i-short",
+      "label": "/ɪ/ as in 'ship'",
+      "f1": 400,
+      "f2": 1920,
+      "example": "ship",
+      "file": "/media/oral/vowel-i-short.opus",
+      "bytes": 8571
+    },
+    {
+      "id": "u-long",
+      "label": "/uː/ as in 'fool'",
+      "f1": 310,
+      "f2": 870,
+      "example": "fool",
+      "file": "/media/oral/vowel-u-long.opus",
+      "bytes": 6819
+    },
+    {
+      "id": "u-short",
+      "label": "/ʊ/ as in 'full'",
+      "f1": 450,
+      "f2": 1025,
+      "example": "full",
+      "file": "/media/oral/vowel-u-short.opus",
+      "bytes": 7468
+    },
+    {
+      "id": "e-short",
+      "label": "/e/ as in 'bed'",
+      "f1": 550,
+      "f2": 1770,
+      "example": "bed",
+      "file": "/media/oral/vowel-e-short.opus",
+      "bytes": 8175
+    },
+    {
+      "id": "a-short",
+      "label": "/æ/ as in 'bad'",
+      "f1": 690,
+      "f2": 1660,
+      "example": "bad",
+      "file": "/media/oral/vowel-a-short.opus",
+      "bytes": 8294
+    }
+  ],
+  "pairs": [
+    {
+      "id": "vow-1",
+      "contrast": "/iː/ versus /ɪ/",
+      "words": [
+        "sheep",
+        "ship"
+      ],
+      "file": "/media/oral/pair-vow-1.opus",
+      "bytes": 15803,
+      "sounds": [
+        "i-long",
+        "i-short"
+      ]
+    },
+    {
+      "id": "vow-2",
+      "contrast": "/uː/ versus /ʊ/",
+      "words": [
+        "fool",
+        "full"
+      ],
+      "file": "/media/oral/pair-vow-2.opus",
+      "bytes": 13119,
+      "sounds": [
+        "u-long",
+        "u-short"
+      ]
+    },
+    {
+      "id": "vow-3",
+      "contrast": "/e/ versus /æ/",
+      "words": [
+        "bed",
+        "bad"
+      ],
+      "file": "/media/oral/pair-vow-3.opus",
+      "bytes": 12239,
+      "sounds": [
+        "e-short",
+        "a-short"
+      ]
+    }
+  ]
+}

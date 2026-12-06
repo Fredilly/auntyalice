@@ -1,7 +1,7 @@
 // Pure media-key logic, shared by the Worker route and the tests.
 // No Next.js or Cloudflare imports here so `node --test` can load it directly.
 
-const PREFIXES = ["branding/", "primary/", "secondary/", "academy/", "campus/"];
+const PREFIXES = ["branding/", "primary/", "secondary/", "academy/", "campus/", "oral/"];
 const KEY_RE = /^[a-z0-9][a-z0-9-_]*(\/[a-z0-9][a-z0-9-_.]*)*$/;
 
 const TYPES = {
@@ -13,6 +13,10 @@ const TYPES = {
   avif: "image/avif",
   ico: "image/x-icon",
   pdf: "application/pdf",
+  opus: "audio/ogg",
+  ogg: "audio/ogg",
+  mp3: "audio/mpeg",
+  m4a: "audio/mp4",
 };
 
 export function resolveKey(raw) {

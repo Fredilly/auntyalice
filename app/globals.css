@@ -509,3 +509,10 @@ footer a, .footer-inner a { max-width: 100%; overflow-wrap: anywhere; }
 .lx-task { font-weight: 600; }
 .lx-guidance { margin: 8px 0 12px 18px; }
 .lx-model summary { cursor: pointer; color: #0F7B6C; }
+
+/* Oral English audio: native controls, no autoplay, nothing fetched until pressed. */
+.lx-audio { margin: 0 0 18px; padding: 14px; border-radius: 14px; background: #FAF3E6; }
+.lx-audio figcaption { margin-bottom: 10px; }
+.lx-audio-note { font-size: 0.9rem; color: #5A6B67; margin: 4px 0 0; }
+.lx-audio audio { width: 100%; max-width: 420px; }
+.lx-audio-transcript summary { cursor: pointer; font-size: 0.9rem; color: #0F7B6C; }
