@@ -17,8 +17,11 @@ function staffActor(record) {
   return { id: record.id, subject: record.subject, role: record.role, active: true };
 }
 
-export async function resolveActor(request, repository = staffRepo) {
-  const identity = await resolveIdentity(request);
+/**
+ * Resolution from an already-validated identity. Production reaches it only through resolveActor,
+ * which validates the Access token first; the diagnostic endpoint uses it to explain a refusal.
+ */
+export async function resolveActorFromIdentity(identity, repository = staffRepo) {
   if (!identity) return null;
 
   // Access's `sub` and the staff table's storage form are not guaranteed to match: one is the
@@ -29,6 +32,10 @@ export async function resolveActor(request, repository = staffRepo) {
   // The row must be one of the forms this identity is allowed to resolve to; anything else is a
   // repository fault, not an authentication.
   return staff && candidates.includes(staff.subject) ? staffActor(staff) : null;
+}
+
+export async function resolveActor(request, repository = staffRepo) {
+  return resolveActorFromIdentity(await resolveIdentity(request), repository);
 }
 
 export function readSessionActor(request) {
