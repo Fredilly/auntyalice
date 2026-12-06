@@ -29,9 +29,12 @@ export async function resolveStaffForIdentity(identity, repository = staffRepo) 
   return null;
 }
 
-export async function resolveActor(request, repository = staffRepo) {
-  const identity = await resolveIdentity(request);
-  return resolveStaffForIdentity(identity, repository);
+export async function resolveActor(request, repository = staffRepo, onDenial = () => {}) {
+  const identity = await resolveIdentity(request, onDenial);
+  if (!identity) return null;
+  const actor = await resolveStaffForIdentity(identity, repository);
+  if (!actor) onDenial("staff_mapping_missing_or_inactive");
+  return actor;
 }
 
 export function readSessionActor(request) {
@@ -84,12 +87,17 @@ function sessionCookie(token, maxAge) {
 
 export async function establishSession(request, repository = staffRepo) {
   try {
-    const actor = await resolveActor(request, repository);
-    if (!actor) return errorResponse(401, "An authorized staff identity is required");
+    let denial = "staff_authorization_denied";
+    const actor = await resolveActor(request, repository, reason => { denial = reason; });
+    if (!actor) {
+      console.warn("[staff-auth]", denial);
+      return errorResponse(401, "An authorized staff identity is required");
+    }
 
     const token = sign({ ...actor, v: SESSION_VERSION, exp: Date.now() + sessionSeconds * 1000 });
     return actorResponse(actor, sessionCookie(token, sessionSeconds));
   } catch {
+    console.warn("[staff-auth]", "staff_session_unavailable");
     return errorResponse(503, "Staff sign-in unavailable");
   }
 }
