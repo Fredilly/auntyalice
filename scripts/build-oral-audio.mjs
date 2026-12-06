@@ -58,7 +58,7 @@ function synthVowel(file, { f1, f2 }, seconds = 1.6) {
 
 const manifest = {
   generatedAt: new Date().toISOString(),
-  kind: "formant-synthesis",
+  kind: "technical-demonstration (formant synthesis)",
   source: "Generated on this host with ffmpeg from standard vowel formant frequencies (F1/F2).",
   accent: "None — these are not recordings of a speaker.",
   rights: "Generated locally; no third-party audio is used, so no licence is required.",
@@ -71,7 +71,9 @@ const manifest = {
 for (const v of VOWELS) {
   const file = join(OUT, `vowel-${v.id}.opus`);
   const bytes = synthVowel(file, v);
-  manifest.vowels.push({ ...v, file: `/media/oral/vowel-${v.id}.opus`, bytes });
+  const mp3 = file.replace(/\.opus$/, ".mp3");
+  execFileSync(FFMPEG, ["-y", "-i", file, "-c:a", "libmp3lame", "-b:a", "64k", mp3], { stdio: "ignore" });
+  manifest.vowels.push({ ...v, file: `/media/oral/vowel-${v.id}.opus`, mp3: `/media/oral/vowel-${v.id}.mp3`, bytes, mp3Bytes: statSync(mp3).size });
   console.log(`vowel ${v.id} ${bytes} B`);
 }
 
@@ -84,7 +86,9 @@ for (const p of PAIRS) {
     "-filter_complex", "[0:a][1:a]concat=n=2:v=0:a=1[out]", "-map", "[out]",
     "-c:a", "libopus", "-b:a", "24k", file], { stdio: "ignore" });
   const bytes = statSync(file).size;
-  manifest.pairs.push({ id: p.id, contrast: p.contrast, words: p.words, file: `/media/oral/pair-${p.id}.opus`, bytes, sounds: [a.id, b.id] });
+  const mp3 = file.replace(/\.opus$/, ".mp3");
+  execFileSync(FFMPEG, ["-y", "-i", file, "-c:a", "libmp3lame", "-b:a", "64k", mp3], { stdio: "ignore" });
+  manifest.pairs.push({ id: p.id, contrast: p.contrast, words: p.words, file: `/media/oral/pair-${p.id}.opus`, mp3: `/media/oral/pair-${p.id}.mp3`, bytes, mp3Bytes: statSync(mp3).size, sounds: [a.id, b.id] });
   console.log(`pair ${p.id} ${bytes} B`);
 }
 

@@ -28,9 +28,9 @@ const LESSONS = [{
     { type: "section", heading: "In English, vowel length and quality change the word, not just the accent",
       paras: ["'Sheep' and 'ship' differ only in the vowel. So do 'fool' and 'full', and 'bed' and 'bad'. The Test of Orals asks you to hear which one was said.",
                 "These clips are synthesised references. They isolate the vowel contrast, which is the thing being taught; they are not a model of a human speaker, and no teacher has approved them yet."] },
-    { type: "audio", src: "/media/oral/pair-vow-1.opus", label: "Pair 1: /iː/ then /ɪ/ — sheep, ship", note: NOTE, transcript: "Two tones: the first is higher and longer (the vowel of 'sheep'), the second is lower and shorter ('ship')." },
-    { type: "audio", src: "/media/oral/pair-vow-2.opus", label: "Pair 2: /uː/ then /ʊ/ — fool, full", note: NOTE, transcript: "The first is produced further back and with rounded lips held longer; the second is shorter and more central." },
-    { type: "audio", src: "/media/oral/pair-vow-3.opus", label: "Pair 3: /e/ then /æ/ — bed, bad", note: NOTE, transcript: "The second vowel is lower and more open, with the jaw dropped further." },
+    { type: "audio", src: "/media/oral/pair-vow-1.opus", mp3: "/media/oral/pair-vow-1.mp3", label: "Pair 1: /iː/ then /ɪ/ — sheep, ship", note: NOTE, transcript: "Two tones: the first is higher and longer (the vowel of 'sheep'), the second is lower and shorter ('ship')." },
+    { type: "audio", src: "/media/oral/pair-vow-2.opus", mp3: "/media/oral/pair-vow-2.mp3", label: "Pair 2: /uː/ then /ʊ/ — fool, full", note: NOTE, transcript: "The first is produced further back and with rounded lips held longer; the second is shorter and more central." },
+    { type: "audio", src: "/media/oral/pair-vow-3.opus", mp3: "/media/oral/pair-vow-3.mp3", label: "Pair 3: /e/ then /æ/ — bed, bad", note: NOTE, transcript: "The second vowel is lower and more open, with the jaw dropped further." },
     { type: "worked", title: "Which word has the long vowel: 'sit' or 'seat'?", steps: [
       { text: "'Seat' carries /iː/, the vowel of 'sheep'.", math: "/siːt/" },
       { text: "'Sit' carries /ɪ/, the vowel of 'ship'.", math: "/sɪt/" },

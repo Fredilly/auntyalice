@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-06T10:53:29.721Z",
-  "kind": "formant-synthesis",
+  "generatedAt": "2026-12-06T11:21:20.293Z",
+  "kind": "technical-demonstration (formant synthesis)",
   "source": "Generated on this host with ffmpeg from standard vowel formant frequencies (F1/F2).",
   "accent": "None — these are not recordings of a speaker.",
   "rights": "Generated locally; no third-party audio is used, so no licence is required.",
@@ -14,7 +14,9 @@
       "f2": 2250,
       "example": "sheep",
       "file": "/media/oral/vowel-i-long.opus",
-      "bytes": 8613
+      "mp3": "/media/oral/vowel-i-long.mp3",
+      "bytes": 8613,
+      "mp3Bytes": 13292
     },
     {
       "id": "i-short",
@@ -23,7 +25,9 @@
       "f2": 1920,
       "example": "ship",
       "file": "/media/oral/vowel-i-short.opus",
-      "bytes": 8571
+      "mp3": "/media/oral/vowel-i-short.mp3",
+      "bytes": 8571,
+      "mp3Bytes": 13292
     },
     {
       "id": "u-long",
@@ -32,7 +36,9 @@
       "f2": 870,
       "example": "fool",
       "file": "/media/oral/vowel-u-long.opus",
-      "bytes": 6819
+      "mp3": "/media/oral/vowel-u-long.mp3",
+      "bytes": 6819,
+      "mp3Bytes": 13292
     },
     {
       "id": "u-short",
@@ -41,7 +47,9 @@
       "f2": 1025,
       "example": "full",
       "file": "/media/oral/vowel-u-short.opus",
-      "bytes": 7468
+      "mp3": "/media/oral/vowel-u-short.mp3",
+      "bytes": 7468,
+      "mp3Bytes": 13292
     },
     {
       "id": "e-short",
@@ -50,7 +58,9 @@
       "f2": 1770,
       "example": "bed",
       "file": "/media/oral/vowel-e-short.opus",
-      "bytes": 8175
+      "mp3": "/media/oral/vowel-e-short.mp3",
+      "bytes": 8175,
+      "mp3Bytes": 13292
     },
     {
       "id": "a-short",
@@ -59,7 +69,9 @@
       "f2": 1660,
       "example": "bad",
       "file": "/media/oral/vowel-a-short.opus",
-      "bytes": 8294
+      "mp3": "/media/oral/vowel-a-short.mp3",
+      "bytes": 8294,
+      "mp3Bytes": 13292
     }
   ],
   "pairs": [
@@ -71,7 +83,9 @@
         "ship"
       ],
       "file": "/media/oral/pair-vow-1.opus",
+      "mp3": "/media/oral/pair-vow-1.mp3",
       "bytes": 15803,
+      "mp3Bytes": 26156,
       "sounds": [
         "i-long",
         "i-short"
@@ -85,7 +99,9 @@
         "full"
       ],
       "file": "/media/oral/pair-vow-2.opus",
+      "mp3": "/media/oral/pair-vow-2.mp3",
       "bytes": 13119,
+      "mp3Bytes": 26156,
       "sounds": [
         "u-long",
         "u-short"
@@ -99,7 +115,9 @@
         "bad"
       ],
       "file": "/media/oral/pair-vow-3.opus",
+      "mp3": "/media/oral/pair-vow-3.mp3",
       "bytes": 12239,
+      "mp3Bytes": 26156,
       "sounds": [
         "e-short",
         "a-short"
