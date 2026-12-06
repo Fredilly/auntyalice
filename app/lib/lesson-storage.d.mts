@@ -31,6 +31,7 @@ export function getLesson(id: string, actor?: StaffActor | null, db?: Queryable)
   content: RevisionContent;
   mappings: SyllabusMapping[];
 } | null>;
+export function listLessonRecords(actor: StaffActor, db?: Queryable): Promise<NonNullable<Awaited<ReturnType<typeof getLesson>>>[]>;
 export function listReviewQueue(staffId: string, role: StaffActor["role"], db?: Queryable): Promise<{
   id: string;
   title: string;
