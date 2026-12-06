@@ -12,9 +12,10 @@ import { candidateSubjects } from "../../../lib/identity-contract.mjs";
  * subject, the email claim, the forms searched and whether a row matched. No secrets, no grants.
  */
 export async function GET(request: Request) {
-  const identity = await resolveIdentity(request);
+  let denial = "access_verification_failed";
+  const identity = await resolveIdentity(request, reason => { denial = reason; });
   if (!identity) {
-    return Response.json({ authenticated: false, reason: "No validated Access token reached the Worker." },
+    return Response.json({ authenticated: false, reason: denial },
       { status: 401, headers: { "Cache-Control": "no-store" } });
   }
   const staff = await resolveStaffForIdentity(identity);
