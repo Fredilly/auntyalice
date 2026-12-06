@@ -58,3 +58,67 @@ export async function withDatabase(work) {
     if (inWorker) await db.end();
   }
 }
+
+
+// Single-statement operations use the same Neon HTTPS transport as staff auth.
+// Interactive authoring transactions retain the existing PostgreSQL pool.
+export async function queryDatabase(sql, values = []) {
+  const connectionString = process.env.DATABASE_URL;
+  if (!connectionString) throw new DatabaseNotConfiguredError();
+  const url = URL.parse(connectionString);
+  if (!url || !["postgres:", "postgresql:"].includes(url.protocol)) {
+    throw new Error("Invalid database configuration.");
+  }
+  if (!url.hostname.endsWith(".neon.tech")) {
+    return withDatabase(db => db.query(sql, values));
+  }
+  const suffix = url.hostname.slice(url.hostname.indexOf("."));
+  const params = values.map(value => value == null ? null :
+    typeof value === "object" ? JSON.stringify(value) : String(value));
+  const response = await fetch(`https://api${suffix}/sql`, {
+    method: "POST",
+    redirect: "manual",
+    signal: AbortSignal.timeout(10000),
+    headers: {
+      "Content-Type": "application/json",
+      "Neon-Connection-String": connectionString,
+      "Neon-Raw-Text-Output": "true",
+      "Neon-Array-Mode": "true",
+    },
+    body: JSON.stringify({ query: sql, params }),
+  });
+  if (!response.ok || response.redirected) {
+    // Never forward credentials through a redirect or disclose raw DB errors.
+    let detail;
+    if (response.status === 400) {
+      try { detail = await response.json(); } catch {}
+    }
+    const error = new Error("Database query unavailable.");
+    if (typeof detail?.code === "string" && /^[0-9A-Z]{5}$/.test(detail.code)) {
+      error.code = detail.code;
+      const known = ["Active staff required", "Independent reviewer required", "Syllabus mapping required",
+        "Complete checklist required", "Revision not found", "Invalid transition", "Cannot publish stale revision",
+        "Owner teacher and draft required"];
+      if (detail.code === "P0001" && known.includes(detail.message)) error.message = detail.message;
+    }
+    throw error;
+  }
+  const result = await response.json();
+  if (!Array.isArray(result.rows) || !Array.isArray(result.fields) ||
+      result.fields.some(field => typeof field.name !== "string" || !Number.isInteger(field.dataTypeID))) {
+    throw new Error("Invalid database query response.");
+  }
+  const fields = result.fields;
+  const rows = result.rows.map(row => {
+    if (!Array.isArray(row) || row.length !== fields.length ||
+        row.some(value => value !== null && typeof value !== "string")) {
+      throw new Error("Invalid database query row.");
+    }
+    return Object.fromEntries(fields.map((field, index) => [
+      field.name, row[index] === null ? null : pg.types.getTypeParser(field.dataTypeID, "text")(row[index]),
+    ]));
+  });
+  return { rows, rowCount: Number.isInteger(result.rowCount) ? result.rowCount : null };
+}
+
+export const queryableDatabase = { query: queryDatabase };
