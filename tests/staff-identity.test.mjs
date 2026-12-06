@@ -244,8 +244,33 @@ test("JWKS failures fail closed and the next request retries independently", asy
     return Response.json({ keys: [jwk] });
   });
   assert.equal(await fresh(request(token), reason => reasons.push(reason)), null);
-  assert.deepEqual(reasons, ["access_jwks_failed"]);
+  assert.deepEqual(reasons, ["access_jwks_fetch_failed"]);
   available = true;
   assert.deepEqual(await fresh(request(token)), { subject, email });
   assert.equal(fetchKeys.mock.callCount(), 2);
+});
+
+test("Access cert diagnostics distinguish HTTP, JSON, invalid shape and key import failures", async t => {
+  const token = await assertion();
+  const { resolveIdentity: fresh } = await import("../app/lib/identity.mjs?jwks-stage-test");
+  const cases = [
+    [() => new Response(null, { status: 302, headers: { Location: "https://other.example.test" } }), "access_jwks_http_302"],
+    [() => new Response(null, { status: 403 }), "access_jwks_http_403"],
+    [() => new Response("not json"), "access_jwks_json_invalid"],
+    [() => Response.json({ keys: {} }), "access_jwks_shape_invalid"],
+    [() => Response.json({ keys: [] }), "access_jwks_no_usable_keys"],
+    [() => Response.json({ keys: [{ ...jwk, key_ops: ["sign"] }] }), "access_jwks_import_failed"],
+  ];
+  let result;
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    assert.equal(url, jwksUrl);
+    assert.equal(options.redirect, "manual");
+    return result();
+  });
+  for (const [response, expected] of cases) {
+    result = response;
+    const reasons = [];
+    assert.equal(await fresh(request(token), reason => reasons.push(reason)), null);
+    assert.deepEqual(reasons, [expected]);
+  }
 });
