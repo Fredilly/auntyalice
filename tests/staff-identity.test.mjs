@@ -89,7 +89,7 @@ test("unsigned, tampered, expired, early and wrong-issuer or wrong-audience asse
   assert.equal(lookup.mock.callCount(), 0);
 });
 
-test("Access keys are shared across requests in memory until the TTL expires", async t => {
+test("completed Access keys are cached until TTL but concurrent requests own their fetches", async t => {
   const { resolveIdentity: resolveFreshIdentity } = await import("../app/lib/identity.mjs?cache-test");
   let now = Date.now();
   t.mock.method(Date, "now", () => now);
@@ -102,10 +102,10 @@ test("Access keys are shared across requests in memory until the TTL expires", a
   assert.deepEqual(await Promise.all([check(), check()]), [{ subject, email }, { subject, email }]);
   now += 5 * 60 * 1000 - 1;
   assert.deepEqual(await check(), { subject, email });
-  assert.equal(fetchKeys.mock.callCount(), 1);
+  assert.equal(fetchKeys.mock.callCount(), 2);
   now++;
   assert.deepEqual(await check(), { subject, email });
-  assert.equal(fetchKeys.mock.callCount(), 2);
+  assert.equal(fetchKeys.mock.callCount(), 3);
 });
 
 test("a verified subject must map to an active staff record with a supported role", async t => {
@@ -232,4 +232,20 @@ test("identity denial diagnostics distinguish absent assertions and invalid clai
   const resolved = await resolveActor(request(await assertion()), { findStaffBySubject: async () => null }, report);
   assert.equal(resolved, null);
   assert.equal(reasons.at(-1), "staff_mapping_missing_or_inactive");
+});
+
+test("JWKS failures fail closed and the next request retries independently", async t => {
+  const { resolveIdentity: fresh } = await import("../app/lib/identity.mjs?jwks-recovery-test");
+  const token = await assertion();
+  const reasons = [];
+  let available = false;
+  const fetchKeys = t.mock.method(globalThis, "fetch", async () => {
+    if (!available) throw new Error("simulated request-scoped I/O failure");
+    return Response.json({ keys: [jwk] });
+  });
+  assert.equal(await fresh(request(token), reason => reasons.push(reason)), null);
+  assert.deepEqual(reasons, ["access_jwks_failed"]);
+  available = true;
+  assert.deepEqual(await fresh(request(token)), { subject, email });
+  assert.equal(fetchKeys.mock.callCount(), 2);
 });
