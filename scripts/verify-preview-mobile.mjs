@@ -65,7 +65,11 @@ for (const width of WIDTHS) {
 
     if (!isPublicDemo(lesson.slug)) {
       // Unapproved content must not be readable by an anonymous visitor, even with the URL.
-      const leaked = await evaluate(`document.body.innerText.length > 0 && !/not found|404/i.test(document.body.innerText)`);
+      // The custom 404 no longer says "not found", so detection must key on its actual copy.
+      const leaked = await evaluate(`(() => {
+        const t = document.body.innerText || "";
+        return t.trim().length > 0 && !/that page isn.t here/i.test(t);
+      })()`);
       checks += 1;
       if (leaked) fail(`${width}px ${lesson.slug}: unapproved lesson is readable without a staff identity`);
       continue;
