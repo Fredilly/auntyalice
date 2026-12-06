@@ -13,6 +13,9 @@ import pg from "pg";
 /** The syllabus areas we intend to cover, in teaching order. */
 export const SYLLABUS = [
   { area: "Number", topic: "Number bases", slug: "number-bases" },
+  { area: "Number", topic: "Modular arithmetic", slug: "modular-arithmetic" },
+  { area: "Number", topic: "Logical reasoning", slug: "logical-reasoning" },
+  { area: "Number", topic: "Matrices and determinants", slug: "matrices-and-determinants" },
   { area: "Number", topic: "Indices and standard form", slug: "laws-of-indices" },
   { area: "Number", topic: "Fractions, decimals and percentages", slug: "percentages-and-profit" },
   { area: "Number", topic: "Profit, loss and discount", slug: "percentages-and-profit" },
