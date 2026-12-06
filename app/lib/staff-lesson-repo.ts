@@ -3,7 +3,7 @@ import "server-only";
 import type { StaffActor } from "./staff-auth.mjs";
 import type { ReviewAction, ReviewDecision, ReviewState } from "./review-flow.mjs";
 import { validateReviewDecision } from "./review-flow.mjs";
-import { DatabaseNotConfiguredError, withDatabase, type Pool } from "./db.mjs";
+import { DatabaseNotConfiguredError, withDatabase, queryableDatabase, type Pool, type Queryable } from "./db.mjs";
 import {
   getLesson, getPublishedRevision, insertDraft, LessonWriteError, listLessonsForStaff,
   listReviewQueue, requireActiveTeacher, transitionLesson, withTransaction,
@@ -72,9 +72,17 @@ const reviewEvents = {
 
 const missing = new LessonWriteError(404, "Lesson not found.");
 
-async function run<T>(operation: (db: Pool) => Promise<T>): Promise<Result<T>> {
+async function run<T>(operation: (db: Queryable) => Promise<T>): Promise<Result<T>> {
+  return execute(() => operation(queryableDatabase));
+}
+
+async function runTransaction<T>(operation: (db: Pool) => Promise<T>): Promise<Result<T>> {
+  return execute(() => withDatabase(operation));
+}
+
+async function execute<T>(operation: () => Promise<T>): Promise<Result<T>> {
   try {
-    return { ok: true, value: await withDatabase(operation) };
+    return { ok: true, value: await operation() };
   } catch (error) {
     if (error instanceof LessonWriteError) return { ok: false, status: error.status, error: error.message };
     if (error instanceof DatabaseNotConfiguredError) return { ok: false, status: 503, error: workspaceUnavailable };
@@ -135,7 +143,7 @@ export const staffLessons: LessonRepository = {
       state: row.state, title: draft.title, draft, syllabusMappings,
     };
   }),
-  create: (actor, draft, syllabusMappings) => run(db => withTransaction(db, async client => {
+  create: (actor, draft, syllabusMappings) => runTransaction(db => withTransaction(db, async client => {
     await requireActiveTeacher(client, actor);
     return insertDraft(client, { slug: draft.slug, ownerId: actor.id, content: { ...draft, syllabusMappings } });
   })),
