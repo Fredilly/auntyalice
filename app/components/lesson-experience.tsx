@@ -19,7 +19,7 @@ export type Block =
   | { type: "essay"; title: string; prompt: string; paragraphs: { text: string; note: string }[]; wordCount?: number }
   | { type: "rubric"; title?: string; criteria: { name: string; weight: string; looks: string; weak: string; strong: string }[] }
   | { type: "assignment"; task: string; guidance: string[]; model: { heading: string; text: string }[] }
-  | { type: "audio"; src: string; label: string; note?: string; transcript?: string };
+  | { type: "audio"; src: string; mp3?: string; label: string; note?: string; transcript?: string };
 
 export default function LessonExperience({ slug, blocks, preview = false }: { slug: string; blocks: Block[]; preview?: boolean }) {
   const practice = useMemo(
@@ -200,7 +200,11 @@ export default function LessonExperience({ slug, blocks, preview = false }: { sl
                 <strong>{block.label}</strong>
                 {block.note ? <Prose className="lx-audio-note" text={block.note} /> : null}
               </figcaption>
-              <audio controls preload="none" src={block.src} aria-label={block.label} />
+              <audio controls preload="none" aria-label={block.label}>
+                <source src={block.src} type="audio/ogg; codecs=opus" />
+                {block.mp3 ? <source src={block.mp3} type="audio/mpeg" /> : null}
+                An audio element is required to hear this clip.
+              </audio>
               {block.transcript ? (
                 <details className="lx-audio-transcript">
                   <summary>What this clip is</summary>

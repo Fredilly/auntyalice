@@ -10,6 +10,7 @@ test("the audio manifest states its source, accent, rights and review status", (
   for (const key of ["kind", "source", "accent", "rights", "review"]) {
     assert.ok(manifest[key] && manifest[key].length > 5, `manifest is missing ${key}`);
   }
+  assert.match(manifest.kind, /technical-demonstration/i, "the assets must be labelled as demonstrations, not teaching material");
   assert.match(manifest.review, /NOT academically reviewed/i, "review status must be explicit");
   assert.match(manifest.replaceWith, /teacher recording/i, "the replacement path must be named");
 });
@@ -20,6 +21,8 @@ test("every asset is small enough for a 3G lesson", () => {
   for (const item of [...manifest.vowels, ...manifest.pairs]) {
     assert.ok(item.bytes > 1000, `${item.file} is empty`);
     assert.ok(item.bytes < 60_000, `${item.file} is too large for 3G: ${item.bytes} B`);
+    assert.ok(item.mp3, `${item.file} has no MP3 fallback for older iPhones`);
+    assert.ok(item.mp3Bytes > 1000 && item.mp3Bytes < 200_000, `${item.mp3} is not a sensible fallback size`);
     if (existsSync("public" + item.file)) {
       assert.equal(statSync("public" + item.file).size, item.bytes, `${item.file} does not match the manifest`);
     }
