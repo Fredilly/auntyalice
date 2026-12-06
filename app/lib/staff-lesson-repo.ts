@@ -6,7 +6,7 @@ import { validateReviewDecision } from "./review-flow.mjs";
 import { DatabaseNotConfiguredError, withDatabase, queryableDatabase, type Pool, type Queryable } from "./db.mjs";
 import {
   getLesson, getPublishedRevision, insertDraft, LessonWriteError, listLessonsForStaff,
-  listReviewQueue, requireActiveTeacher, transitionLesson, withTransaction,
+  listReviewQueue, listLessonRecords, requireActiveTeacher, transitionLesson, withTransaction,
 } from "./lesson-storage.mjs";
 import { workspaceUnavailable, type ExamTrack, type LessonBlock, type LessonDraft, type SyllabusMapping } from "./staff-workspace.mjs";
 
@@ -53,6 +53,7 @@ interface LessonRepository {
   // Reads return only records the actor is authorized to see.
   list(actor: StaffActor): Promise<Result<LessonSummary[]>>;
   get(actor: StaffActor, id: string): Promise<Result<StaffLesson>>;
+  curriculum(actor: StaffActor): Promise<Result<StaffLesson[]>>;
   create(actor: StaffActor, draft: LessonDraft, mappings: SyllabusMapping[]): Promise<Result<{ lessonId: string; revisionId: string }>>;
   save(actor: StaffActor, lesson: StaffLesson, draft: LessonDraft, action: "save" | "submit", mappings?: SyllabusMapping[]):
     Promise<Result<{ revisionId: string }>>;
@@ -130,18 +131,23 @@ function toDraft(content: Partial<Omit<LessonDraft, "slug" | "notes">> & { notes
   };
 }
 
+function toStaffLesson(row: NonNullable<Awaited<ReturnType<typeof getLesson>>>): StaffLesson {
+  const syllabusMappings: SyllabusMapping[] = row.mappings;
+  const draft = toDraft(row.content, row.slug, [...new Set(syllabusMappings.map(mapping => mapping.exam))]);
+  return {
+    id: row.id, ownerId: row.owner_id, authorId: row.author_id, revisionId: row.revision_id,
+    state: row.state, title: draft.title, draft, syllabusMappings,
+  };
+}
+
 export const staffLessons: LessonRepository = {
   list: actor => run(db => listLessonsForStaff(actor.id, actor.role, db)),
+  curriculum: actor => run(async db => (await listLessonRecords(actor, db)).map(toStaffLesson)),
   get: (actor, id) => run(async db => {
     if (!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id)) throw missing;
     const row = await getLesson(id, actor, db);
     if (!row) throw missing;
-    const syllabusMappings: SyllabusMapping[] = row.mappings;
-    const draft = toDraft(row.content, row.slug, [...new Set(syllabusMappings.map(mapping => mapping.exam))]);
-    return {
-      id: row.id, ownerId: row.owner_id, authorId: row.author_id, revisionId: row.revision_id,
-      state: row.state, title: draft.title, draft, syllabusMappings,
-    };
+    return toStaffLesson(row);
   }),
   create: (actor, draft, syllabusMappings) => runTransaction(db => withTransaction(db, async client => {
     await requireActiveTeacher(client, actor);
