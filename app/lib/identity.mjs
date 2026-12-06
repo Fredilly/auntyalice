@@ -40,21 +40,14 @@ async function fetchKeys(issuer) {
   return byId;
 }
 
-function getKeys(issuer) {
+async function getKeys(issuer) {
   if (jwksCache?.issuer === issuer && Date.now() < jwksCache.expiresAt) return jwksCache.keys;
 
-  // The Worker may cancel the request that started a refresh. Allow subsequent
-  // requests to retry even if that request's promise never settles.
-  const entry = { issuer, expiresAt: Date.now() + jwksFetchTimeoutMs };
-  entry.keys = fetchKeys(issuer).then(keys => {
-    entry.expiresAt = Date.now() + jwksTtlMs;
-    return keys;
-  }).catch(error => {
-    if (jwksCache === entry) jwksCache = undefined;
-    throw error;
-  });
-  jwksCache = entry;
-  return entry.keys;
+  // Workers isolate request-scoped I/O. Never share an in-flight fetch promise
+  // between requests; cache only completed, imported public keys.
+  const keys = await fetchKeys(issuer);
+  jwksCache = { issuer, keys, expiresAt: Date.now() + jwksTtlMs };
+  return keys;
 }
 
 function validClaims(claims, issuer, audience) {
@@ -80,6 +73,7 @@ export async function resolveIdentity(request, onDenial = () => {}) {
   if (!issuer || !/^https:\/\/[a-z0-9-]+\.cloudflareaccess\.com$/.test(issuer) || !audience) return deny("access_configuration_invalid");
   if (token.length > 16384 || !/^[\w-]+\.[\w-]+\.[\w-]+$/.test(token)) return deny("access_assertion_malformed");
 
+  let stage = "access_token_decode_failed";
   try {
     const [header, payload, signature] = token.split(".");
     const { alg, kid, crit } = JSON.parse(decoder.decode(decode(header)));
@@ -88,13 +82,15 @@ export async function resolveIdentity(request, onDenial = () => {}) {
     const claims = JSON.parse(decoder.decode(decode(payload)));
     if (!validClaims(claims, issuer, audience)) return deny("access_claims_invalid");
 
+    stage = "access_jwks_failed";
     const key = (await getKeys(issuer)).get(kid);
+    stage = "access_crypto_verify_failed";
     if (!key || !await crypto.subtle.verify(rsaAlgorithm, key, decode(signature), encoder.encode(`${header}.${payload}`))) {
       return deny("access_signature_invalid");
     }
     if (!validClaims(claims, issuer, audience)) return deny("access_claims_invalid");
     return { subject: claims.sub, email: typeof claims.email === "string" ? claims.email : null };
   } catch {
-    return deny("access_verification_failed");
+    return deny(stage);
   }
 }
