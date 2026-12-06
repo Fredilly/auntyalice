@@ -11,6 +11,12 @@
   },
   // Private media bucket. Never enable public access or an r2.dev route:
   // objects are served only through /media/[...path] in the Worker.
+  // Access identifiers are public configuration, not secrets: keeping them in the repository
+  // means a deploy cannot silently strip them, which would lock every reviewer out.
+  "vars": {
+    "CF_ACCESS_TEAM_DOMAIN": "https://article6.cloudflareaccess.com",
+    "CF_ACCESS_AUD": "49c2108c22209af19463eaf43ce074141a52953ad64e1dd4cce9294103d247d9"
+  },
   "r2_buckets": [
     {
       "binding": "MEDIA",
