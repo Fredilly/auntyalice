@@ -1,4 +1,5 @@
 import { resolveIdentity } from "./identity.mjs";
+import { candidateSubjects } from "./identity-contract.mjs";
 import { SESSION_VERSION, sign, verify } from "./session.mjs";
 import * as staffRepo from "./staff-repo.mjs";
 
@@ -20,8 +21,14 @@ export async function resolveActor(request, repository = staffRepo) {
   const identity = await resolveIdentity(request);
   if (!identity) return null;
 
-  const staff = await repository.findStaffBySubject(identity.subject);
-  return staff?.subject === identity.subject ? staffActor(staff) : null;
+  // Access's `sub` and the staff table's storage form are not guaranteed to match: one is the
+  // identity provider's subject, the other was provisioned as `staff:<email>`. Look up every form
+  // this identity could legitimately be stored under, in a single query.
+  const candidates = candidateSubjects(identity);
+  const staff = await repository.findStaffBySubject(candidates);
+  // The row must be one of the forms this identity is allowed to resolve to; anything else is a
+  // repository fault, not an authentication.
+  return staff && candidates.includes(staff.subject) ? staffActor(staff) : null;
 }
 
 export function readSessionActor(request) {

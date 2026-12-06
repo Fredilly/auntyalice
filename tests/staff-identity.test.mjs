@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { candidateSubjects } from "../app/lib/identity-contract.mjs";
 import { spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { before, test } from "node:test";
@@ -113,8 +114,11 @@ test("a verified subject must map to an active staff record with a supported rol
   const verified = request(await assertion());
   for (const record of [null, { ...staff, active: false }, { ...staff, role: null }, { ...staff, role: "guest" },
     { ...staff, subject: "different-subject" }]) {
-    const repo = { findStaffBySubject: async verifiedSubject => {
-      assert.equal(verifiedSubject, subject);
+    const repo = { findStaffBySubject: async lookup => {
+      // The lookup now carries every form the identity may be stored under; the verified subject
+      // must still be among them.
+      const forms = Array.isArray(lookup) ? lookup : [lookup];
+      assert.ok(forms.includes(subject), `lookup lost the verified subject: ${JSON.stringify(forms)}`);
       return record;
     } };
     assert.equal(await resolveActor(verified, repo), null);
@@ -161,8 +165,8 @@ test("session establishment queries the four real staff columns and signs a shor
   assert.equal(init.headers["Neon-Array-Mode"], "true");
   assert.equal(init.headers["Neon-Raw-Text-Output"], "true");
   assert.deepEqual(JSON.parse(init.body), {
-    query: "SELECT id, auth_subject, role, active FROM academy.staff WHERE auth_subject = $1",
-    params: [subject],
+    query: "SELECT id, auth_subject, role, active FROM academy.staff WHERE auth_subject = ANY($1::text[])",
+    params: [candidateSubjects({ subject, email })],
   });
 });
 
@@ -173,7 +177,7 @@ test("development identity is opt-in, still needs a staff mapping, and throws on
     import { establishSession, resolveActor } from ${JSON.stringify(authModule)};
     const request = new Request(${JSON.stringify(sessionUrl)});
     const staff = ${JSON.stringify(staff)};
-    const repository = { findStaffBySubject: async subject => subject === staff.subject ? staff : null };
+    const repository = { findStaffBySubject: async lookup => (Array.isArray(lookup) ? lookup : [lookup]).includes(staff.subject) ? staff : null };
     assert.equal(await resolveActor(request, { findStaffBySubject: async () => null }), null);
     assert.deepEqual(await resolveActor(request, repository), staff);
     assert.equal((await establishSession(request, repository)).status, 200);

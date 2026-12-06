@@ -2,6 +2,10 @@ if (typeof window !== "undefined") throw new Error("Staff repository is server-o
 
 // Neon SQL-over-HTTPS keeps this single lookup usable in the Worker without a driver dependency.
 export async function findStaffBySubject(subject) {
+  // `subject` may be one value or every form the identity could be stored under; the lookup is
+  // a single query either way, so call counts stay honest.
+  const candidates = (Array.isArray(subject) ? subject : [subject]).filter((v) => typeof v === "string" && v.length > 0);
+  if (candidates.length === 0) return null;
   const connectionString = process.env.DATABASE_URL;
   if (!connectionString) throw new Error("Staff repository not configured");
 
@@ -12,7 +16,7 @@ export async function findStaffBySubject(subject) {
       ["localhost", "127.0.0.1", "[::1]"].includes(database.hostname)) {
     const { withDatabase } = await import("./db.mjs");
     return withDatabase(async db => {
-      const { rows } = await db.query("SELECT id, auth_subject, role, active FROM academy.staff WHERE auth_subject = $1", [subject]);
+      const { rows } = await db.query("SELECT id, auth_subject, role, active FROM academy.staff WHERE auth_subject = ANY($1::text[])", [candidates]);
       if (!rows.length) return null;
       if (rows.length !== 1) throw new Error("Invalid staff lookup response");
       const row = rows[0];
@@ -37,8 +41,8 @@ export async function findStaffBySubject(subject) {
       "Neon-Array-Mode": "true",
     },
     body: JSON.stringify({
-      query: "SELECT id, auth_subject, role, active FROM academy.staff WHERE auth_subject = $1",
-      params: [subject],
+      query: "SELECT id, auth_subject, role, active FROM academy.staff WHERE auth_subject = ANY($1::text[])",
+      params: [candidates],
     }),
   });
   if (!response.ok) throw new Error("Staff lookup unavailable");
