@@ -153,7 +153,7 @@ export const staffLessons: LessonRepository = {
     await requireActiveTeacher(client, actor);
     return insertDraft(client, { slug: draft.slug, ownerId: actor.id, content: { ...draft, syllabusMappings } });
   })),
-  save: (actor, lesson, draft, action, mappings) => run(db => withTransaction(db, async client => {
+  save: (actor, lesson, draft, action, mappings) => runTransaction(db => withTransaction(db, async client => {
     if (!canEditLesson(actor, lesson)) throw new LessonWriteError(403, "Only the authoring teacher can edit this draft.");
     await requireActiveTeacher(client, actor);
     const syllabusMappings = mappings ?? lesson.syllabusMappings.filter(mapping => draft.examTracks.includes(mapping.exam));
