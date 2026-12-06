@@ -114,3 +114,20 @@ True coverage against the WAEC Core syllabus: **22/46 full · 5 partial · 19 mi
 
 True coverage against the WAEC Core syllabus: **22/46 full · 5 partial · 19 missing** — see
 `docs/MATHS-SYLLABUS-AUDIT.md`. Batch A (logarithms, surds, coordinate geometry) is next.
+
+## Phase: Mathematics release readiness + English syllabus
+
+**Mathematics** — content complete at **46/46** against the WAEC Core audit (0 partial, 0
+missing). Every lesson is SUBMITTED: none reviewed, none published. The work now is release:
+reviewer identities, the review queue, incremental publication and practice-bank inclusion.
+
+**English** — audited against the published scheme for the first time. Honest position:
+
+```
+7 of 38 objectives fully covered · 2 partial · 29 missing
+```
+
+The earlier "8 objectives, 6 implemented" list was a sketch, not the syllabus — the same mistake
+the Mathematics audit corrected. Batches start with Paper 1 structure (pronouns, prepositions,
+sentence patterns, punctuation) and Paper 2 Section A (narrative, descriptive, expository).
+Orals (6 items) is deferred until audio is available; it cannot be taught honestly in text alone.

@@ -114,3 +114,9 @@ Submitted v1 in development. Coverage 27/46. 132 tests pass. Not reviewed, not p
 Open gap: mobile verification for submitted lessons needs a preview route or a committed fixture
 harness — the reviewer editor renders blocks behind auth, and there is no unauthenticated page
 that shows an unpublished lesson.
+
+## English Language audit
+
+`scripts/waec-english-syllabus.mjs` holds the 38-item checklist (papers 1, 2A, 2B, 2C, 3), and
+`scripts/waec-english-audit.mjs` prints coverage: 7/38 full, 2 partial, 29 missing. Reviewed by
+nobody — a checklist is not approval.

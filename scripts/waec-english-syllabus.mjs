@@ -1,0 +1,73 @@
+/**
+ * WAEC English Language syllabus checklist.
+ *
+ * Structure follows the published scheme: Paper 1 (lexis and structure), Paper 2 (essay,
+ * comprehension, summary) and Paper 3 (orals). Each item names the lesson that teaches it, or
+ * null where nothing does. This is the honest denominator — the previous "8 objectives" list was
+ * a sketch I wrote myself, which is exactly the mistake the Mathematics audit corrected.
+ *
+ * A reviewer is expected to argue with this file. It is a checklist, not academic approval.
+ */
+export const WAEC_ENGLISH = [
+  { section: "Paper 1 — Lexis", items: [
+    { item: "Everyday vocabulary in context", slug: "english-vocabulary-in-context" },
+    { item: "Vocabulary of specific fields (health, law, government, science, agriculture…)", slug: null },
+    { item: "Idioms, collocations and figurative usage", slug: null },
+    { item: "Synonyms, antonyms, homonyms and sense relations", slug: null },
+  ]},
+  { section: "Paper 1 — Structure", items: [
+    { item: "Concord (subject–verb agreement)", slug: "english-concord" },
+    { item: "Tense and sequence of tenses", slug: "english-tenses" },
+    { item: "Pronouns and antecedents", slug: null },
+    { item: "Prepositions and structural words", slug: null },
+    { item: "Sentence patterns and clause types", slug: null },
+    { item: "Punctuation and spelling", slug: null },
+    { item: "Word formation: number, degree, derivation", slug: null },
+  ]},
+  { section: "Paper 2 Section A — Essay writing", items: [
+    { item: "Formal letters", slug: "english-formal-letters" },
+    { item: "Informal letters", slug: null },
+    { item: "Argumentative / debate essay", slug: "english-argumentative-essay" },
+    { item: "Narrative essay", slug: null },
+    { item: "Descriptive essay", slug: null },
+    { item: "Expository essay", slug: null },
+    { item: "Article writing", slug: null },
+    { item: "Report writing", slug: null },
+    { item: "Speech writing", slug: null },
+    { item: "Creative writing", slug: null },
+    { item: "Paragraphing, cohesion and length control (450 words)", slug: null },
+  ]},
+  { section: "Paper 2 Section B — Comprehension", items: [
+    { item: "Finding equivalents for words and phrases", slug: "english-vocabulary-in-context", partial: true },
+    { item: "Factual comprehension", slug: "english-main-idea" },
+    { item: "Inferential comprehension", slug: "english-inference" },
+    { item: "Tone, attitude and implied meaning", slug: null },
+    { item: "Identifying grammatical structures in context", slug: null },
+    { item: "Literary terms in context", slug: null },
+    { item: "Recasting phrases into grammatical alternatives", slug: null },
+  ]},
+  { section: "Paper 2 Section C — Summary", items: [
+    { item: "Extracting relevant points", slug: "english-summary-writing", partial: true },
+    { item: "Writing concisely without repetition", slug: null },
+    { item: "Summarising a specified portion of a passage", slug: null },
+  ]},
+  { section: "Paper 3 — Orals", items: [
+    { item: "Vowels: pure vowels and diphthongs", slug: null },
+    { item: "Consonants and consonant clusters", slug: null },
+    { item: "Rhymes", slug: null },
+    { item: "Word stress and syllable structure", slug: null },
+    { item: "Emphatic stress and intonation", slug: null },
+    { item: "Phonetic symbols", slug: null },
+  ]},
+];
+
+export function englishAudit() {
+  const all = WAEC_ENGLISH.flatMap((s) => s.items.map((i) => ({ ...i, section: s.section })));
+  return {
+    total: all.length,
+    covered: all.filter((i) => i.slug && !i.partial),
+    partial: all.filter((i) => i.slug && i.partial),
+    missing: all.filter((i) => !i.slug),
+    all,
+  };
+}
