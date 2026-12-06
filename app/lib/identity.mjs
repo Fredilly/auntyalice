@@ -17,26 +17,55 @@ function decode(segment) {
   return Uint8Array.from(atob(segment.replaceAll("-", "+").replaceAll("_", "/")), char => char.charCodeAt(0));
 }
 
-async function fetchKeys(issuer) {
-  const response = await fetch(`${issuer}/cdn-cgi/access/certs`, {
-    cache: "no-store",
-    redirect: "error",
-    signal: AbortSignal.timeout(jwksFetchTimeoutMs),
-  });
-  if (!response.ok) throw new Error("Access keys unavailable");
+class AccessKeysError extends Error {
+  constructor(code) {
+    super(code);
+    this.code = code;
+  }
+}
 
-  const { keys } = await response.json();
+async function fetchKeys(issuer) {
+  let response;
+  try {
+    // Do not rely on runtime-specific fetch cache or redirect-error options.
+    // Manual redirect handling refuses every redirect without following it.
+    response = await fetch(`${issuer}/cdn-cgi/access/certs`, {
+      headers: { Accept: "application/json", "Cache-Control": "no-cache" },
+      redirect: "manual",
+      signal: AbortSignal.timeout(jwksFetchTimeoutMs),
+    });
+  } catch (error) {
+    const code = error?.name === "TimeoutError" || error?.name === "AbortError"
+      ? "access_jwks_timeout" : "access_jwks_fetch_failed";
+    throw new AccessKeysError(code);
+  }
+  if (!response.ok || response.redirected) {
+    throw new AccessKeysError(`access_jwks_http_${response.status}`);
+  }
+
+  let keys;
+  try {
+    ({ keys } = await response.json());
+  } catch {
+    throw new AccessKeysError("access_jwks_json_invalid");
+  }
+  if (!Array.isArray(keys)) throw new AccessKeysError("access_jwks_shape_invalid");
   const byId = new Map();
   for (const key of keys) {
-    if (key.kty === "RSA" && key.kid &&
+    if (key?.kty === "RSA" && typeof key.kid === "string" && key.kid &&
         (key.alg === undefined || key.alg === "RS256") &&
-        (key.use === undefined || key.use === "sig")) {
-      byId.set(key.kid, await crypto.subtle.importKey(
-        "jwk", key, { name: rsaAlgorithm, hash: "SHA-256" }, false, ["verify"],
-      ));
+        (key.use === undefined || key.use === "sig") &&
+        typeof key.n === "string" && typeof key.e === "string") {
+      try {
+        byId.set(key.kid, await crypto.subtle.importKey(
+          "jwk", key, { name: rsaAlgorithm, hash: "SHA-256" }, false, ["verify"],
+        ));
+      } catch {
+        throw new AccessKeysError("access_jwks_import_failed");
+      }
     }
   }
-  if (byId.size === 0) throw new Error("Access keys unavailable");
+  if (byId.size === 0) throw new AccessKeysError("access_jwks_no_usable_keys");
   return byId;
 }
 
@@ -90,7 +119,7 @@ export async function resolveIdentity(request, onDenial = () => {}) {
     }
     if (!validClaims(claims, issuer, audience)) return deny("access_claims_invalid");
     return { subject: claims.sub, email: typeof claims.email === "string" ? claims.email : null };
-  } catch {
-    return deny(stage);
+  } catch (error) {
+    return deny(error instanceof AccessKeysError ? error.code : stage);
   }
 }
