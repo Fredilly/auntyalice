@@ -1,9 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { withDatabase } from "./db.mjs";
-
-const database = {
-  query: (sql, parameters) => withDatabase(db => db.query(sql, parameters)),
-};
+import { withDatabase, queryableDatabase as database } from "./db.mjs";
 
 const latestRevision = `
   FROM academy.lessons l
