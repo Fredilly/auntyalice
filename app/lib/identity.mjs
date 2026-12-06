@@ -66,34 +66,35 @@ function validClaims(claims, issuer, audience) {
     Number.isFinite(claims.nbf) && now >= claims.nbf;
 }
 
-export async function resolveIdentity(request) {
+export async function resolveIdentity(request, onDenial = () => {}) {
+  const deny = reason => { onDenial(reason); return null; };
   // A client reaching the Worker directly can fabricate Cf-Access-Authenticated-User-Email.
   // Only the signed assertion establishes a Cloudflare Access identity.
   const token = request.headers.get("Cf-Access-Jwt-Assertion");
   if (token === null) {
-    return staffDevIdentityEnabled ? { subject: devSubject, email: null } : null;
+    return staffDevIdentityEnabled ? { subject: devSubject, email: null } : deny("access_assertion_missing");
   }
 
   const issuer = process.env.CF_ACCESS_TEAM_DOMAIN?.replace(/\/$/, "");
   const audience = process.env.CF_ACCESS_AUD;
-  if (!issuer || !/^https:\/\/[a-z0-9-]+\.cloudflareaccess\.com$/.test(issuer) || !audience) return null;
-  if (token.length > 16384 || !/^[\w-]+\.[\w-]+\.[\w-]+$/.test(token)) return null;
+  if (!issuer || !/^https:\/\/[a-z0-9-]+\.cloudflareaccess\.com$/.test(issuer) || !audience) return deny("access_configuration_invalid");
+  if (token.length > 16384 || !/^[\w-]+\.[\w-]+\.[\w-]+$/.test(token)) return deny("access_assertion_malformed");
 
   try {
     const [header, payload, signature] = token.split(".");
     const { alg, kid, crit } = JSON.parse(decoder.decode(decode(header)));
-    if (alg !== "RS256" || typeof kid !== "string" || !kid || crit !== undefined) return null;
+    if (alg !== "RS256" || typeof kid !== "string" || !kid || crit !== undefined) return deny("access_header_invalid");
 
     const claims = JSON.parse(decoder.decode(decode(payload)));
-    if (!validClaims(claims, issuer, audience)) return null;
+    if (!validClaims(claims, issuer, audience)) return deny("access_claims_invalid");
 
     const key = (await getKeys(issuer)).get(kid);
     if (!key || !await crypto.subtle.verify(rsaAlgorithm, key, decode(signature), encoder.encode(`${header}.${payload}`))) {
-      return null;
+      return deny("access_signature_invalid");
     }
-    if (!validClaims(claims, issuer, audience)) return null;
+    if (!validClaims(claims, issuer, audience)) return deny("access_claims_invalid");
     return { subject: claims.sub, email: typeof claims.email === "string" ? claims.email : null };
   } catch {
-    return null;
+    return deny("access_verification_failed");
   }
 }
