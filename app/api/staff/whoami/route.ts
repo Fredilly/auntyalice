@@ -18,7 +18,16 @@ export async function GET(request: Request) {
     return Response.json({ authenticated: false, reason: denial },
       { status: 401, headers: { "Cache-Control": "no-store" } });
   }
-  const staff = await resolveStaffForIdentity(identity);
+  let staff;
+  try {
+    staff = await resolveStaffForIdentity(identity);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "";
+    const reason = /^(staff_database_not_configured|staff_database_url_invalid|staff_lookup_transport_failed|staff_lookup_response_invalid|staff_lookup_http_[1-5][0-9]{2})$/.test(message)
+      ? message : "staff_lookup_unavailable";
+    return Response.json({ authenticated: true, staff: null, reason },
+      { status: 503, headers: { "Cache-Control": "no-store" } });
+  }
   return Response.json({
     authenticated: true,
     subject: identity.subject,
