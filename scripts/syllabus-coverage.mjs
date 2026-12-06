@@ -47,6 +47,11 @@ export const SYLLABUS = [
   { area: "Geometry", topic: "Transformations", slug: "transformations" },
   { area: "Geometry", topic: "Mensuration: area and volume", slug: "mensuration" },
   { area: "Geometry", topic: "Bearings", slug: "bearings" },
+  { area: "Geometry", topic: "Constructions and loci", slug: "constructions-and-loci" },
+  { area: "Geometry", topic: "Integers and rational numbers", slug: "integers-and-rational-numbers" },
+  { area: "Geometry", topic: "Angles of elevation and depression", slug: "angles-of-elevation-and-depression" },
+  { area: "Geometry", topic: "Trigonometry 0 to 360 and graphs", slug: "trigonometry-0-to-360" },
+  { area: "Geometry", topic: "Frequency distributions and histograms", slug: "frequency-distributions-and-histograms" },
   { area: "Geometry", topic: "Coordinate geometry of straight lines", slug: "coordinate-geometry" },
 
   { area: "Trigonometry", topic: "Right-angled triangles (SOHCAHTOA)", slug: "trigonometry-sohcahtoa" },
