@@ -1,7 +1,7 @@
 import { headers } from "next/headers";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { readCurrentSessionActor } from "../../lib/staff-auth.mjs";
+import { currentStaffActor } from "../../lib/staff-auth.mjs";
 import { staffLessons, type StaffLesson } from "../../lib/staff-lesson-repo";
 import { MathBlock, Prose } from "../../components/math";
 import type { Block } from "../../components/lesson-experience";
@@ -59,7 +59,7 @@ function InspectionBlock({ block }: { block: Block }) {
 }
 
 export default async function CurriculumReview() {
-  const actor = await readCurrentSessionActor(new Request("https://staff.internal/curriculum", { headers: await headers() }));
+  const actor = await currentStaffActor({ headers: await headers() });
   if (!actor) redirect("/staff/login");
   const result = await staffLessons.curriculum(actor);
   if (!result.ok) return <><h1>Curriculum review</h1><p className="staff-alert">{result.error}</p></>;

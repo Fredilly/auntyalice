@@ -37,6 +37,23 @@ export async function resolveActor(request, repository = staffRepo, onDenial = (
   return actor;
 }
 
+/**
+ * The actor for a staff page or API call, from whichever credential is present.
+ *
+ * Access protects these paths, so the signed Access JWT arrives on every request and is the
+ * primary credential. The short-lived cookie is only a fallback: relying on it alone meant a
+ * reviewer who navigated straight to /staff/review — or who had been signed in for more than
+ * fifteen minutes — was refused with a 403 while Access still considered them authenticated.
+ */
+export async function currentStaffActor(request, repository = staffRepo) {
+  const identity = await resolveIdentity(request);
+  if (identity) {
+    const viaAccess = await resolveStaffForIdentity(identity, repository);
+    if (viaAccess) return viaAccess;
+  }
+  return readCurrentSessionActor(request, repository);
+}
+
 export function readSessionActor(request) {
   const cookies = request.headers.get("cookie");
   if (!cookies) return null;
