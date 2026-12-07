@@ -174,3 +174,13 @@ Green CI is necessary and insufficient. Before reporting any feature as delivere
 
 Every audit row must state implementation, testing, deployment, accessibility, usability,
 evidence and outstanding work — the same seven columns as the matrix.
+
+## The queue governs
+
+`ROADMAP.md` is the work queue: ordered, with an owner and a checkable definition of done per
+item. History belongs in `STATUS.md`; acceptance detail in `PRODUCT-ACCEPTANCE.md`.
+
+- One item in progress. Do not start a second until the first is merged and verified.
+- Name the item number in every report. A cycle that cannot name one did not advance the roadmap.
+- Work requested out of order is appended to the queue, not jumped.
+- "Done" is a request, a database read or a browser — never a passing build alone.
