@@ -98,11 +98,14 @@ test("validates known exam tracks, the slug and distinct answer options", () => 
   assert.deepEqual(Object.keys(result.errors), ["slug", "examTracks", "questions.0.options"]);
 });
 
-test("lesson route modules import and call the session actor resolver", () => {
+test("lesson route modules use the shared staff resolver, not a cookie-only one", () => {
   for (const path of ["[id]", "video-preview"]) {
     const source = readFileSync(new URL(`../app/api/staff/lessons/${path}/route.ts`, import.meta.url), "utf8");
-    assert.match(source, /import\s*\{\s*readCurrentSessionActor\s*\}\s*from\s*["'][^"']+\/staff-auth\.mjs["']/);
-    assert.match(source, /await\s+readCurrentSessionActor\(request\)/);
+    // The Access JWT is the primary credential; the cookie is only a fallback, so a route that
+    // reads the cookie alone refuses a legitimate reviewer whose session has lapsed.
+    assert.match(source, /currentStaffActor/, `${path} does not use the shared resolver`);
+    assert.doesNotMatch(source, /readCurrentSessionActor/, `${path} regressed to cookie-only resolution`);
+    assert.match(source, /sameOriginOk\(request\)/, `${path} has no cross-origin guard`);
   }
 });
 

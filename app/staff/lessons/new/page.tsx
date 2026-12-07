@@ -1,7 +1,7 @@
 import { headers } from "next/headers";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { readCurrentSessionActor } from "../../../lib/staff-auth.mjs";
+import { currentStaffActor } from "../../../lib/staff-auth.mjs";
 import NewLessonForm from "./new-lesson-form";
 
 export const dynamic = "force-dynamic";
@@ -14,7 +14,7 @@ export const metadata = { title: "New lesson · Teacher Studio" };
  */
 export default async function NewLesson() {
   const request = new Request("https://staff.internal/lessons/new", { headers: await headers() });
-  const actor = await readCurrentSessionActor(request);
+  const actor = await currentStaffActor(request);
   if (!actor) redirect("/staff/login");
   if (actor.role !== "teacher") {
     return (

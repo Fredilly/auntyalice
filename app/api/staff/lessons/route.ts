@@ -1,6 +1,6 @@
 import "server-only";
 
-import { resolveActor } from "../../../lib/staff-auth.mjs";
+import { resolveActor, sameOriginOk } from "../../../lib/staff-auth.mjs";
 import { staffLessons } from "../../../lib/staff-lesson-repo";
 import { validateDraft, validateSyllabusMappings } from "../../../lib/staff-workspace.mjs";
 
@@ -8,6 +8,7 @@ const json = (body: object, status: number) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
 export async function POST(request: Request) {
+  if (!sameOriginOk(request)) return Response.json({ error: "Cross-origin request refused." }, { status: 403 });
   const actor = await resolveActor(request);
   if (!actor) return json({ error: "Staff session required" }, 401);
   if (actor.role !== "teacher") return json({ error: "Only teachers can create lesson drafts." }, 403);

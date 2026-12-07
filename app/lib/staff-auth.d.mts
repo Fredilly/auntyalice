@@ -26,5 +26,6 @@ export function establishSession(request: Request, repository?: StaffRepository)
 export function logout(): Response;
 export function me(request: Request, repository?: StaffRepository): Promise<Response>;
 
+export function sameOriginOk(request: Pick<Request, "headers">): boolean;
 export function currentStaffActor(request: Pick<Request, "headers">, repository?: StaffRepository): Promise<StaffActor | null>;
 export function readCurrentSessionActor(request: Pick<Request, "headers">, repository?: StaffRepository): Promise<StaffActor | null>;

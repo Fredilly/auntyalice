@@ -54,6 +54,25 @@ export async function currentStaffActor(request, repository = staffRepo) {
   return readCurrentSessionActor(request, repository);
 }
 
+/**
+ * CSRF guard for mutating staff endpoints.
+ *
+ * The cookie session is a fallback credential, and a cookie is exactly what a cross-site request
+ * can carry. Browsers send Origin on cross-origin POSTs; a mismatch is refused. Requests with no
+ * Origin header (curl, server-to-server) are allowed because no browser is involved.
+ */
+export function sameOriginOk(request) {
+  const origin = request.headers.get("origin");
+  if (origin === null) return true;
+  const host = request.headers.get("host");
+  if (!host) return false;
+  try {
+    return new URL(origin).host === host;
+  } catch {
+    return false;
+  }
+}
+
 export function readSessionActor(request) {
   const cookies = request.headers.get("cookie");
   if (!cookies) return null;
@@ -127,6 +146,6 @@ export function logout() {
 }
 
 export async function me(request, repository = staffRepo) {
-  const actor = await readCurrentSessionActor(request, repository);
+  const actor = await currentStaffActor(request, repository);
   return actor ? actorResponse(actor) : errorResponse(401, "Staff session required");
 }
