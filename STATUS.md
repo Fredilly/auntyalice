@@ -120,3 +120,7 @@ that shows an unpublished lesson.
 `scripts/waec-english-syllabus.mjs` holds the 38-item checklist (papers 1, 2A, 2B, 2C, 3), and
 `scripts/waec-english-audit.mjs` prints coverage: 7/38 full, 2 partial, 29 missing. Reviewed by
 nobody — a checklist is not approval.
+
+
+## 2026-12-07 — Production staff workspace recovery
+Owner confirmed live whoami resolves admin and /staff shows Role admin after configuring STAFF_SESSION_SECRET. Production Neon br-cool-dew-bej2nnqi: imported 80 latest prepared lessons with 80 mappings and 80 submitted events, zero public lessons, excluding four fixtures/incomplete drafts. Inactive imported author preserves independence; no development approvals transferred. Restricted academy_app read verified. Workspace query path moved to Neon HTTPS, including atomic advance_review; interactive teacher authoring retains existing pg transaction path and remains unverified on Worker. Curriculum bulk read avoids 80 concurrent queries. CI and signed-in live workspace/queue acceptance pending; no approval or publication performed.

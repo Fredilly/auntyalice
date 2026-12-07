@@ -1,9 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { withDatabase } from "./db.mjs";
-
-const database = {
-  query: (sql, parameters) => withDatabase(db => db.query(sql, parameters)),
-};
+import { withDatabase, queryableDatabase as database } from "./db.mjs";
 
 const latestRevision = `
   FROM academy.lessons l
@@ -33,7 +29,7 @@ export async function listLessonsForStaff(staffId, role, db = database) {
   return rows;
 }
 
-export async function getLesson(id, actor = null, db = database) {
+async function readLessonRows(id, actor, db) {
   const { rows } = await db.query(`
     SELECT l.id, l.slug, l.owner_id, l.published_revision_id, l.created_at,
       r.id AS revision_id, r.version, r.author_id, r.created_at AS revision_created_at, r.content, ${state} AS state,
@@ -45,9 +41,20 @@ export async function getLesson(id, actor = null, db = database) {
         FROM academy.syllabus_mappings WHERE revision_id = r.id
       ), '[]'::jsonb) AS mappings
     ${latestRevision}
-    WHERE l.id = $3 AND ($1::uuid IS NULL OR (${activeStaff} AND ${visible}))`,
+    WHERE ($3::uuid IS NULL OR l.id = $3) AND ($1::uuid IS NULL OR (${activeStaff} AND ${visible}))
+    ORDER BY r.created_at DESC, l.id`,
   [actor?.id ?? null, actor?.role ?? null, id]);
-  return rows[0] ?? null;
+  return rows;
+}
+
+export async function getLesson(id, actor = null, db = database) {
+  if (!id) return null;
+  return (await readLessonRows(id, actor, db))[0] ?? null;
+}
+
+export async function listLessonRecords(actor, db = database) {
+  if (!actor?.id || !actor?.role) throw new LessonWriteError(403, "An active staff session is required.");
+  return readLessonRows(null, actor, db);
 }
 
 export async function listReviewQueue(staffId, role, db = database) {
