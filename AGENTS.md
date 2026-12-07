@@ -174,3 +174,14 @@ Green CI is necessary and insufficient. Before reporting any feature as delivere
 
 Every audit row must state implementation, testing, deployment, accessibility, usability,
 evidence and outstanding work — the same seven columns as the matrix.
+
+## Documentation structure — read these, in this order
+
+1. **`NEXT.md`** — the engineering queue. Take the highest item that is unblocked and work only that.
+2. **`STATUS.md`** — what is verified true today, with the command that proves it.
+3. **`ROADMAP.md`** — milestones and what "done" means. Do not invent work outside it.
+4. **`PRODUCT-ACCEPTANCE.md`** — per-feature evidence before claiming a feature is delivered.
+
+Rules: do not start a second queue item; do not append history to `ROADMAP.md` or `STATUS.md`
+(replace the state, keep the evidence); if a task is not in the queue and not in the roadmap, say so
+and ask rather than improvise. Never report a milestone complete on a green build alone.

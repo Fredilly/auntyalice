@@ -1,133 +1,134 @@
-# Delivery roadmap
-Acceptance-based, not time estimates. GitHub issues #1–#16 are canonical work items; see STATUS.md for evidence. Merged does not mean complete. Next: Design System V2 and proper cards/navigation, before additional teaching functionality. Maintain institutional design and academy functionality as two coordinated tracks.
+# Roadmap — Aunty Alice
 
-M0 #1: repository, Next/OpenNext, CI and runtime smoke tests implemented; commit verified lockfile/pin dependencies, production smoke automation outstanding. #2: verify school facts/assets/domain/teacher pilot/reviewer. M1 #3: phone-first reusable components, product launcher, cinematic poster-first hero, actual 320/360/390 then 768/1440 tests and performance report; initial shell merged, V2 and footage pending. #4: distinct primary/secondary experiences, trusted hostname routing and canonical URLs; initial pages merged. #5: verified admissions/contact, clubs, approved media and supervised joining; placeholders only. #6: five exam pages, search/subject taxonomy initial implementation; improve cards, local navigation, verified syllabus mappings and honest coverage. Acceptance: no overflow, usable navigation, no fabricated content, accessibility, build/runtime and live release checks.
+Long-term product strategy: what the product is for, and what "done" means at each stage. It does
+not track current state (`STATUS.md`) or list the next task (`NEXT.md`).
 
-M2 #7: staff auth, roles, CMS, draft-review-publish, rights/audit and leakage tests. #8: canonical mathematics prototype merged (#20), teacher-reviewed content, syllabus verification, approved video/text alternative, original practice and browser tests still needed. #9: verified clubs/news and book/uniform catalogue, WhatsApp orders first. Acceptance: teacher submits and reviewer publishes without developer; notes/practice usable without video, private drafts inaccessible, academic signoff.
+---
 
-M3 #10 WAEC, #11 JAMB/CBT, #12 NECO/BECE/Common Entrance, #13 offline/revision: official syllabus coverage, reviewed questions/explanations, timed autosave mocks, public offline notes/quizzes, documented rights; optional accounts only after review. M4 #14 portal discovery/pilot, #15 School Ledger and payments: interview stakeholders, highest-value workflow first, roles/audit, import/export, reconciliation and rollback, verified real workflow and permissions. M5 #16 mastery, revision, aggregate competitions, moderated Q&A, partnerships and premium services after demand validation.
+## What this product is
 
-Discovery checklist: official name/levels/history, logo, address, contacts/WhatsApp, admissions/fees policy, verified results, subjects/curriculum, staff/clubs/facilities, consent and approved photos/video, domain/webmaster, school YouTube access, teacher equipment/reviewer, current record/payment workflows, book/uniform inventory, School Ledger interface, mobile/data constraints and top stakeholder problems. Record source/date; do not block neutral preview work on missing facts.
+A school website parents can trust, plus a free exam-preparation Academy that works on a Nigerian
+3G connection, plus the publishing workflow that lets the school's own teachers keep it true.
+Anything that does not serve one of those three is out of scope, however interesting.
 
-## Progressive disclosure acceptance
-For public UX changes, check a first-time prospective parent's admissions path and a learner's exam-to-lesson path at 360px without instructions or mandatory onboarding. Check direct subject and lesson entry, returning learner resume, clearing recent history, storage-disabled behavior, keyboard/focus and 320/390px then wider layouts. Record actual evidence; do not mark acceptance complete solely on implementation.
+## The constraint that shapes everything
 
-## M2 — functionally accepted (2026-11-26)
+**Nobody has approved a single lesson.** 84 authored, 0 published. The bottleneck is not content,
+design or infrastructure — it is academic review and publication, and every milestone below is
+ordered around that fact.
 
-Accepted: draft → submit → independent review → publish → anonymous read, verified
-against Neon with two separate legitimate identities, including draft isolation
-(404 before publication, 200 after).
+---
 
-**Mandatory staff-onboarding gate:** permission *revocation* is unverified and must
-be proven before any real staff account is issued. The app role holds SELECT only on
-`academy.staff`, so revocation is an owner action:
+## Milestones
 
-    UPDATE academy.staff SET active = false WHERE auth_subject = '<staff subject>';
+### M0 · Foundation — *complete*
+Repository, Next/OpenNext on Workers, CI, custom domain, private media bucket, database
+provisioning, Cloudflare Access on `/staff` and `/api/staff`.
 
-Expected: `/api/staff/me` and `/staff/review` both refuse while the flag is false.
-Do not onboard real teachers until this has been demonstrated.
+**Met:** deploys from `main`; anonymous requests to `/staff/*` and `/api/staff/*` redirect to
+one-time PIN; the owner reaches the staff area.
 
-## M2 acceptance evidence — 2026-11-26
+### M1 · Public product — *substantially complete, one gap*
+Homepage, Primary, Secondary, Admissions with enquiry, School Life, Academy discovery, six labelled
+preview lessons, CBT, past papers, diagnostic.
 
-Run against the Neon development branch with two **separate legitimate identities**
-(teacher `dev:teacher@`, reviewer `dev:reviewer@`), each establishing its own
-session through `/api/staff/session`. No forged cookies, no auth bypass, no
-weakened checks.
+**Gap:** publication. The Academy is a shell until lessons a teacher approved appear inside it.
 
-| Step | Result |
-|---|---|
-| Teacher session established | 200, role `teacher` |
-| Create draft | 201, lesson + revision UUIDs |
-| Draft isolation before publish | `/learn/lesson/m2-acceptance` → **404** |
-| Submit for review | 200, new revision id |
-| Reviewer session established | 200, role `reviewer`, distinct staff id |
-| Reviewer queue page | 200 |
-| Approve (five-item checklist) | 200, `state: approved` |
-| Publish | 200, `state: published` |
-| Anonymous student read | 200, lesson + practice question rendered |
-| Teacher cookie still valid alongside reviewer | 200 |
+**Completion criteria**
+- Any published lesson is reachable at its URL, in its subject listing, in search and in a practice
+  paper — all four, without the preview banner.
+- A parent completes the enquiry journey and the school receives it.
+- No public page shows a placeholder or an empty shelf to a first-time visitor.
 
-Outstanding: **permission revocation** is not verified, and cannot be exercised
-from this side. The upgrade was attempted and failed with `42501 permission denied
-for table staff` — the application role holds SELECT only on `academy.staff`, so it
-cannot deactivate anyone. That is correct privilege separation, not a bug: revocation
-is an owner-level action.
+### M2 · Publishing workflow — *built, unproven in production*
+Draft → submit → independent review → approve → publish, with revision-specific approval, role
+separation (a teacher cannot approve; a reviewer cannot approve their own work), audit trail, and a
+publishing script that refuses anything unreviewed.
 
-To close it, the owner runs one statement and I assert the result:
+**Completion criteria**
+- One lesson reviewed, approved and published by two different people, with the audit trail showing
+  both.
+- Revocation proven: deactivating a staff row refuses them at `/staff/review` and `/api/staff/me`.
+- A teacher who has never seen the code can submit and see it reviewed.
 
-    UPDATE academy.staff SET active = false WHERE auth_subject = 'dev:reviewer@auntyalice.test';
+### M3 · Curriculum — *Mathematics complete, English two-thirds*
+Mathematics 46/46 WAEC Core objectives, English 32/38. Both measured against objective maps in
+`scripts/waec-*-syllabus.mjs`, never against lesson counts.
 
-Expected: `/api/staff/me` and `/staff/review` both refuse while the flag is false.
+**Completion criteria**
+- English reaches 32/38 written and the 6 Oral objectives are delivered with teacher audio.
+- Every objective points at a lesson that is **reviewed**, not merely written.
+- The practice bank draws only from published content and holds enough for a full paper.
 
-## M3 — Academy depth (in progress)
+### M4 · School operations — *not started*
+Shop catalogue and orders, parent/student portal, School Ledger integration, payments.
 
-- [x] One complete subject started: WAEC Mathematics, four published lessons with worked examples, common mistakes and explained questions.
-- [x] Past-paper schema, rights guard, ingestion loader and coverage view.
-- [x] Legitimate sources catalogued (`docs/PAST_PAPER_SOURCES.md`): official platforms exist and are linkable — WAEC e-Learning, JAMB IBASS (syllabus + CBT), NECO ɪɡzam. Openly licensed material: Siyavula (CC BY for unbranded editions, CC BY-ND for branded), Kolibri channels.
-- [x] `db/seeds/past_papers_link_only.json` — five LINK_ONLY records ready for the loader.
-- [ ] **Owner decision:** redistribution rights. Official platforms solve *access* by linking; hosting five years of paper text still needs a licence. Two commercial candidates worth approaching (SmarTest, CBT Past Questions) — a licensing conversation, not a scrape.
-- [ ] Timed CBT mode over original exam-style questions (no rights dependency, can proceed).
-- [ ] Diagnostic test, topic-level progress, targeted revision.
-- [ ] English expansion after Mathematics.
+**Deliberately unbuilt.** These need information only the school can supply: stock and prices,
+current record-keeping practice, and who may see a pupil's record. Building them now would produce
+confident software solving an imagined problem.
 
-## English Language (M3, in progress)
+**Gate:** M1–M3 complete, plus written answers on ledger/payment workflow and data ownership.
 
-- [x] Reading for the Main Idea
-- [x] Summary Writing
-- [ ] Comprehension: inference and vocabulary in context
-- [ ] Letter writing (formal and informal)
-- [ ] Essay: argumentative and narrative
-- [ ] Concord and tense
-- [ ] Idioms and figures of speech
+### M5 · Growth — *not started*
+NECO/BECE/Common Entrance, JAMB, mastery tracking, competitions, moderated Q&A, partnerships.
 
-## Public Showcase V1 — frozen
+**Gate:** three subjects genuinely published and reviewed, with evidence students use them.
 
-Design is frozen as of the four-width production acceptance (CI run 47503180685: 28 captures,
-seven public pages, zero overflow, zero undecoded images). Further visual work is a decision,
-not a routine cycle.
+---
 
-## Academy V2 — in progress
+## Ecosystem coverage
 
-Coverage is measured against objective maps, not lesson counts. Mathematics is 27/27 against
-its mapped syllabus; English and Biology have no map yet, so their coverage is unknown —
-see `docs/CURRICULUM-AUDIT.md`. Objective maps come before lessons.
+| Area | State | Milestone |
+|---|---|---|
+| Institutional site + admissions | Built; enquiry delivery unverified | M1 |
+| Primary / Secondary experiences | Built; copy awaiting school facts | M1 |
+| Academy discovery, search, subjects | Built; empty until publication | M1 |
+| Interactive lessons, figures, practice | Built; 6 public demos | M1 |
+| CBT, mock, past papers, diagnostic | Built; bank limited to published content | M3 |
+| Teacher / reviewer publishing | Built; production unproven | M2 |
+| Library / shop | Page exists; no catalogue, no orders | M4 |
+| Parent / student portal | Not built | M4 |
+| Admin, payments, School Ledger | Not built | M4 |
+| Infrastructure, security, accessibility | Solid: Access, allowlisted media, CI gates | ongoing |
 
-## Queue (take from the top)
+---
 
-1. Audit the 27 Mathematics mappings against the official WAEC syllabus wording — our topic
-   list is not the syllabus, and this is the only subject where coverage currently claims
-   completeness.
-2. Biology batch 1: transport across membranes (osmosis), then nutrition. Each needs a worked
-   example, a diagram in the existing sanitiser-safe form, original questions with explanations.
-3. English batch 3: oral English (stress, vowels) and figures of speech — the two mapped gaps.
-4. Curriculum dashboard: mapped / implemented / tested / reviewed / published per subject, read
-   from the database rather than hand-maintained.
-5. Reviewer onboarding execution: create production identities, prove the self-approval guard
-   refuses, stage, review, publish. Blocked on the owner supplying reviewer identity.
+## Dependencies
 
-## Mathematics alignment (audit complete, batches pending)
+**Owner decisions outstanding**
+1. Approve the first lesson — blocks M1 and M2.
+2. A second human for review: separation is enforced in code, but today one person holds both roles.
+3. Audio recordings for Oral English (`docs/ORAL-RECORDING-PACK.md`).
+4. Answers on ledger/payment workflow before any portal or shop-order work.
+5. Redistribution rights, only if past-paper text is ever hosted rather than linked.
 
-True coverage against the WAEC Core syllabus: **22/46 full · 5 partial · 19 missing** — see
-`docs/MATHS-SYLLABUS-AUDIT.md`. Batch A (logarithms, surds, coordinate geometry) is next.
+**External**
+- School facts: verified staff names, fees policy, consented photographs, club list.
+- Teacher time for review and recording.
 
-## Mathematics alignment (audit complete, batches pending)
+---
 
-True coverage against the WAEC Core syllabus: **22/46 full · 5 partial · 19 missing** — see
-`docs/MATHS-SYLLABUS-AUDIT.md`. Batch A (logarithms, surds, coordinate geometry) is next.
+## Delivery principles
 
-## Phase: Mathematics release readiness + English syllabus
+1. **Publish before authoring.** A reviewed lesson is worth ten unreviewed ones. No new lesson
+   batches until the queue is moving.
+2. **Journeys, not features.** "A parent can enquire and the school replies" beats "admissions form
+   built".
+3. **Coverage against syllabus objectives**, never lesson counts.
+4. **No new infrastructure** without a defect that requires it.
+5. **Claims are verified or labelled.** Not fetched, clicked or queried means not reported as
+   working.
 
-**Mathematics** — content complete at **46/46** against the WAEC Core audit (0 partial, 0
-missing). Every lesson is SUBMITTED: none reviewed, none published. The work now is release:
-reviewer identities, the review queue, incremental publication and practice-bank inclusion.
+## Judgement calls recorded
 
-**English** — audited against the published scheme for the first time. Honest position:
-
-```
-7 of 38 objectives fully covered · 2 partial · 29 missing
-```
-
-The earlier "8 objectives, 6 implemented" list was a sketch, not the syllabus — the same mistake
-the Mathematics audit corrected. Batches start with Paper 1 structure (pronouns, prepositions,
-sentence patterns, punctuation) and Paper 2 Section A (narrative, descriptive, expository).
-Orals (6 items) is deferred until audio is available; it cannot be taught honestly in text alone.
+- **Content sequencing was wrong.** 84 lessons were written before one had been published end to
+  end. The material is not wasted, but it is unverified, and the Academy has looked broken for
+  weeks. Corrected by making publication the critical path.
+- **The issue tracker describes a bigger product than exists.** Issues #14–#16 assume a portal,
+  payments and national growth; none should be worked before M1–M3 are real.
+- **Biology is a sample, not a subject.** Nine objectives mapped, one lesson written. It stays out
+  of the active plan.
+- **Teacher Studio authoring UI is parked.** The existing flow can onboard a teacher once M2 is
+  proven; a richer editor is not on the critical path.
+- **Public design is frozen.** It passed a four-width production check; further visual work is a
+  decision, not a routine cycle.
