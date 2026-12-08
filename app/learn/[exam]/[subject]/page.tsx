@@ -50,8 +50,15 @@ export default async function Subject({ params }: { params: Promise<{ exam: stri
             description="Twenty exam-style questions with explanations and a topic breakdown." icon="target" tag="Free · no account" action="Sit a paper" />
           <AcademyCard href="/learn/past-papers" title="Past papers"
             description="Where to find official past papers, and what we may host ourselves." icon="book" tag="Links to official sources" action="Browse" />
-          <AcademyCard href="/learn/diagnostic" title="Diagnostic"
-            description="Find out which topics are costing you marks before you revise." icon="target" tag="About five minutes" action="Check my level" />
+          {/* The diagnostic needs published questions to exist; offering it before then sends a
+              learner to an empty page, which is the failure this whole item is about. */}
+          {lessons.length > 0 ? (
+            <AcademyCard href="/learn/diagnostic" title="Diagnostic"
+              description="Find out which topics are costing you marks before you revise." icon="target" tag="About five minutes" action="Check my level" />
+          ) : (
+            <AcademyCard href="/learn/past-papers" title="Diagnostic — not yet available"
+              description="It ranks you by topic, so it needs published lessons to draw from. Use the past papers meanwhile." icon="target" tag="Available once lessons publish" action="Browse past papers" />
+          )}
           <AcademyCard href="/learn" title="Published lessons"
             description="Lessons appear here as teachers approve them. Everything else is still in review." icon="book" tag="Grows with review" action="Back to the Academy" />
         </div>
