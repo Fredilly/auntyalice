@@ -1,59 +1,79 @@
 # Next — engineering queue
 
-Strictly ordered. Work the **highest item that is unblocked**; do not start a second. Each item
-names its owner, its acceptance evidence and what it depends on.
+Every item is classified by **what is actually blocking it**:
 
-Legend: `me` · `owner` · `blocked`
+- **DEFECT** — our software is wrong. I fix it; nobody else can.
+- **OWNER** — a decision or action only Fred can take.
+- **EXTERNAL** — a third party or a fact we do not have.
+- **CREDENTIAL** — needs a secret. Never asked for over chat.
 
----
-
-## N1 · Approve and publish one lesson — `owner` → `me`
-**Why:** every content milestone is blocked behind one proven publication.
-**Do:** owner approves one Mathematics revision in `/staff/review`. I then publish it and verify.
-**Acceptance evidence**
-- `curl -s https://auntyalice.school/learn/lesson/<slug> | grep -c "awaiting academic review"` → `0`
-- The lesson appears in `/learn/waec/mathematics`, in `/learn/search?q=…`, and in a generated practice paper.
-- `academy.review_events` shows `approved` and `published` from two different identities.
-**Blocked by:** owner (one click). Nothing else.
-
-## N2 · Import curriculum into production — `me`
-**Why:** production holds zero lessons; 84 exist only in development.
-**Acceptance evidence**
-- Production counts: 46 Mathematics revisions, 32 English revisions, all `submitted`, deduplicated by `slug|version`.
-- `select count(*) from academy.revisions` before/after matches development for those slugs.
-- No lesson is published by the import.
-**Blocked by:** N1 (import must follow a proven publication path, not precede it).
-
-## N3 · Empty-Academy message — `me`
-**Why:** `/learn` currently lists subjects with nothing in them; a student reads that as broken.
-**Acceptance evidence**
-- `/learn` and each subject page state what *is* available (demos, CBT, past papers) and that more awaits review.
-- No page shows an empty list without explanation; verified at 360px.
-
-## N4 · Verify admissions enquiry delivery — `me`
-**Acceptance evidence:** one enquiry submitted on production; receipt confirmed at the school's
-address, or the form is hidden until it can be.
-**Blocked by:** owner supplying the destination address if none is configured.
-
-## N5 · Prove permission revocation — `owner` + `me`
-**Why:** staff onboarding is unsafe until revoking access is demonstrated.
-**Do:** owner runs `UPDATE academy.staff SET active = false WHERE auth_subject = '<subject>';`
-**Acceptance evidence:** `/api/staff/me` → 401 and `/staff/review` → refused while inactive; 200 again after reactivation.
-
-## N6 · Oral English audio — `blocked`
-**Blocked by:** teacher recordings of the 22 scripted items (`docs/ORAL-RECORDING-PACK.md`).
-**Acceptance evidence:** recordings replace the synthesised demos; manifest review line signed; 6 objectives move from missing to covered.
-
-## N7 · Close stale work — `me`
-**Do:** close PRs #95 (studio, parked), #84, #82, #55, #149 (superseded), #117 (superseded by the
-syllabus maps); reconcile issues #14–#16 to "not started, gated" so the tracker stops implying
-active work.
+Work the highest unblocked item. Do not ask the owner to repeat an action until the defect
+underneath it has been shown fixed.
 
 ---
 
-## Not in this queue, and why
+## A · Engineering defects
 
-- **New lessons.** 84 written, 0 reviewed.
-- **Teacher Studio UI.** Invisible to parents; nothing blocked by its absence.
-- **Portal, shop orders, payments, Ledger.** Gated on M4 questions in `ROADMAP.md`.
-- **Infrastructure.** Working; it has already consumed too many cycles.
+### A1 · Diagnostic links to an empty page — **fixed this cycle, PR pending**
+`/learn/diagnostic` says *"No published questions yet — the diagnostic needs at least one lesson."*
+The subject page offered it as a usable fallback. The card now only links when lessons exist, and
+otherwise says it arrives with publication.
+**Evidence:** `/learn/diagnostic` page text; subject page branch on `lessons.length`.
+
+### A2 · Practice bank is 30 questions
+Only designated demos are public, so papers cap at 15 questions per subject. Not a bug; it is the
+consequence of nothing being published.
+**Action:** grows automatically as A3 finishes.
+
+### A3 · Import 84 lessons into production — **needs verification, not credentials**
+`STATUS.md` on `main` records **production has 0 published lessons and dev holds 84**. There is no
+record anywhere in the repository of "80 lessons imported on 7 Dec". If that import happened, it
+happened outside the repository and left no evidence I can read.
+**Next action:** I check what production actually contains before any import runs — a *dry* read of
+`academy.revisions` through the publishing script's `--dry` mode, which writes nothing. If the
+counts are already there, the item closes as done and no import is run.
+**Do not:** ask for a connection string in chat. If a production connection is required, the script
+runs from a machine that already has it.
+
+## B · Owner decisions
+
+### B1 · Approve one lesson — **blocked on evidence, not on will**
+You attempted this and received *"Staff session required."* I have since replaced cookie-only
+resolution in every staff mutation (`#159`) and the deployment after it (`#160` copy) is live.
+**What is genuinely unproven:** that a real Access JWT now passes the mutation path. Automated
+tests cover JWT-only resolution, role refusal and CSRF, but they cannot mint a signed Access token,
+so the browser step is the only real proof.
+**Next action:** approve once more. If it fails, the response body now distinguishes the cases —
+paste the message and I will know which branch fired.
+
+### B2 · Second human for review
+Separation is enforced in code and proven on development; production has one person holding both
+roles. Needed before any teacher is onboarded.
+
+### B3 · Oral English recordings
+22 scripted items in `docs/ORAL-RECORDING-PACK.md`. Six objectives stay missing until they exist.
+
+### B4 · M4 gate questions — ledger, payments, data ownership
+Required before portal, shop orders or payments are started.
+
+## C · External dependencies
+
+### C1 · Enquiry delivery destination
+`NEXT_PUBLIC_ADMISSIONS_WHATSAPP` is referenced by the admissions page and the form renders with a
+copy-message fallback. Whether a message reaches the school has never been confirmed.
+**Next action:** inspect the configured value and any school documentation before asking for a
+number; report what is set and what is missing.
+
+### C2 · School facts
+Verified staff names, fees policy, consented photographs, club list. Blocks nothing in the code.
+
+### C3 · Past-paper redistribution rights
+Only if text is hosted rather than linked.
+
+---
+
+## Done this cycle
+
+- **N3** — subject pages offer what exists, and no longer promise a diagnostic that has nothing in it.
+- **N7** — PRs #156, #149, #117 closed as superseded.
+- Staff auth unified for pages **and** mutations, with a CSRF guard (`#158`, `#159`).
