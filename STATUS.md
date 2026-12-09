@@ -61,3 +61,28 @@ command or URL that produces them. Previous reports are not evidence.
 - This file replaced a 1,300-line append log with a verified snapshot.
 - `NEXT.md` created so the queue is separate from strategy and from history.
 - `PRODUCT-ACCEPTANCE.md` remains the per-feature evidence matrix and is still accurate.
+
+## Production contents — verified externally, 7 Dec
+
+Verified against Neon by ChatGPT's authorised connector. I could not read production from this
+host, and my earlier "production holds zero lessons" was wrong: it held zero *published* lessons,
+which is a different fact.
+
+| | |
+|---|---|
+| Project / branch | `ancient-truth-19554780` / `br-cool-dew-bej2nnqi` |
+| Non-fixture lessons | **80** |
+| Review events (`submitted`) | **80** |
+| Published lessons | **0** |
+| Import timestamp | `2026-12-06T23:41:59.688Z` |
+| Development lessons | 84 |
+
+**Four development slugs are absent from production, and all four are explained:**
+
+- `isolation-probe`, `m2-acceptance` — test fixtures, skipped deliberately by
+  `scripts/publish-production-content.mjs` (`FIXTURES` set and `isFixture` prefix rules).
+- `photosynthesis` — a stub: 0 blocks, 0 questions. Nothing to import; it needs writing.
+- `solving-quadratic-equations` — legacy duplicate, one question, never approved on development.
+  Its material is covered by `quadratic-equations`.
+
+**The import is done. It must not be repeated.** What remains is review, not loading.
