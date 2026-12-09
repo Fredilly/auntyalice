@@ -32,7 +32,9 @@ one-time PIN; the owner reaches the staff area.
 Homepage, Primary, Secondary, Admissions with enquiry, School Life, Academy discovery, six labelled
 preview lessons, CBT, past papers, diagnostic.
 
-**Gap:** publication. The Academy is a shell until lessons a teacher approved appear inside it.
+**Production holds 80 submitted lessons and 0 published** (verified externally, 7 Dec). The content
+is loaded; the gap is approval. Until one lesson is approved and published, the Academy shows only
+its labelled demos.
 
 **Completion criteria**
 - Any published lesson is reachable at its URL, in its subject listing, in search and in a practice
@@ -40,7 +42,7 @@ preview lessons, CBT, past papers, diagnostic.
 - A parent completes the enquiry journey and the school receives it.
 - No public page shows a placeholder or an empty shelf to a first-time visitor.
 
-### M2 · Publishing workflow — *built, unproven in production*
+### M2 · Publishing workflow — *built, import complete, unproven end to end*
 Draft → submit → independent review → approve → publish, with revision-specific approval, role
 separation (a teacher cannot approve; a reviewer cannot approve their own work), audit trail, and a
 publishing script that refuses anything unreviewed.

@@ -7,6 +7,9 @@ Every item is classified by **what is actually blocking it**:
 - **EXTERNAL** — a third party or a fact we do not have.
 - **CREDENTIAL** — needs a secret. Never asked for over chat.
 
+Database verification is not an owner blocker: ChatGPT holds an authorised Neon connector and can
+read production on request. I do not ask for connection strings.
+
 Work the highest unblocked item. Do not ask the owner to repeat an action until the defect
 underneath it has been shown fixed.
 
@@ -25,15 +28,16 @@ Only designated demos are public, so papers cap at 15 questions per subject. Not
 consequence of nothing being published.
 **Action:** grows automatically as A3 finishes.
 
-### A3 · Import 84 lessons into production — **needs verification, not credentials**
-`STATUS.md` on `main` records **production has 0 published lessons and dev holds 84**. There is no
-record anywhere in the repository of "80 lessons imported on 7 Dec". If that import happened, it
-happened outside the repository and left no evidence I can read.
-**Next action:** I check what production actually contains before any import runs — a *dry* read of
-`academy.revisions` through the publishing script's `--dry` mode, which writes nothing. If the
-counts are already there, the item closes as done and no import is run.
-**Do not:** ask for a connection string in chat. If a production connection is required, the script
-runs from a machine that already has it.
+### A3 · Import — **closed, done**
+Production holds **80 non-fixture lessons and 80 submitted review events**, imported
+`2026-12-06T23:41:59Z` (verified in Neon, branch `br-cool-dew-bej2nnqi`). Development holds 84.
+**Do not re-run the import.**
+
+### A4 · Two excluded educational lessons — **investigated**
+- `photosynthesis` — 0 blocks, 0 questions. A stub, correctly skipped. It needs writing, not importing.
+- `solving-quadratic-equations` — one question, never approved on development; superseded by
+  `quadratic-equations`. Either withdraw it or fold its question into the surviving lesson.
+Neither is a defect in the import.
 
 ## B · Owner decisions
 
@@ -72,8 +76,9 @@ Only if text is hosted rather than linked.
 
 ---
 
-## Done this cycle
+## Done
 
-- **N3** — subject pages offer what exists, and no longer promise a diagnostic that has nothing in it.
+- **N3** — subject pages offer what exists; the diagnostic is no longer promised before it works.
 - **N7** — PRs #156, #149, #117 closed as superseded.
 - Staff auth unified for pages **and** mutations, with a CSRF guard (`#158`, `#159`).
+- Import verified complete; production request removed from the blocker list.
