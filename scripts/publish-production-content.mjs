@@ -32,6 +32,9 @@ const PUBLISH = [
   { slug: "mean-median-mode", exam: "waec", edition: "2021-2025", objective: "Statistics: measures of central tendency" },
 ];
 
+// Deliberately not imported: superseded by `quadratic-equations`, which carries the same material
+// with a full block set. Recorded here so its absence is a decision, not an omission.
+const WITHHELD = new Set(["solving-quadratic-equations"]);
 const FIXTURES = new Set(["m2-acceptance", "isolation-probe", "submit-practice", "smoke"]);
 const isFixture = (slug) => FIXTURES.has(slug) || /^(m2-|isolation-|test-|fixture-)/.test(slug);
 
@@ -76,6 +79,7 @@ if (teacher.auth_subject === reviewer) fail("author and reviewer are the same id
 let published = 0;
 for (const item of PUBLISH) {
   if (isFixture(item.slug)) { console.warn("skip fixture:", item.slug); continue; }
+  if (WITHHELD.has(item.slug)) { console.warn("skip withheld (superseded):", item.slug); continue; }
 
   if (MODE === "publish") {
     // Publish the exact latest revision already approved by a human reviewer.

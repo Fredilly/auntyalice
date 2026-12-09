@@ -33,11 +33,12 @@ Production holds **80 non-fixture lessons and 80 submitted review events**, impo
 `2026-12-06T23:41:59Z` (verified in Neon, branch `br-cool-dew-bej2nnqi`). Development holds 84.
 **Do not re-run the import.**
 
-### A4 · Two excluded educational lessons — **investigated**
-- `photosynthesis` — 0 blocks, 0 questions. A stub, correctly skipped. It needs writing, not importing.
-- `solving-quadratic-equations` — one question, never approved on development; superseded by
-  `quadratic-equations`. Either withdraw it or fold its question into the surviving lesson.
-Neither is a defect in the import.
+### A4 · Two excluded educational lessons — **resolved this cycle**
+- `photosynthesis` — **written** (v3, 7 blocks, 5 explained questions, two figures: leaf gas exchange
+  and the light-intensity plateau). It was an empty row; it is now a lesson awaiting review, and the
+  Biology objective *Nutrition in plants and animals* has something real behind it.
+- `solving-quadratic-equations` — **withheld deliberately**. The importer now carries a `WITHHELD`
+  set so its absence is a recorded decision (superseded by `quadratic-equations`), not an omission.
 
 ## B · Owner decisions
 
