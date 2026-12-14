@@ -35,6 +35,20 @@ export default function SchoolLife() {
           <a href="/admissions" className="cta life-action">Ask about a school visit <IconArrow /></a>
         </div>
       </section>
+      <section id="gallery" className="life-gallery" aria-labelledby="party-heading">
+        <header>
+          <p className="eyebrow">School gallery</p>
+          <h2 id="party-heading">End-of-Year Party 2026</h2>
+          <p>With balloons, colourful tents and a special guest, our courtyard became a dance floor.</p>
+        </header>
+        <figure>
+          <img src="/media/campus/end-of-year/mascot.webp" width={768} height={1024} loading="lazy" decoding="async" alt="A child holding a green balloon meets a giant blue mascot in the school courtyard." />
+        </figure>
+        <figure>
+          <video controls playsInline preload="none" width={640} height={360} poster="/media/campus/end-of-year/poster.webp" src="/media/campus/end-of-year/party.mp4" aria-label="Pupils dancing between the tents at the end-of-year party" />
+          <figcaption>Watch the courtyard dance · 14 seconds</figcaption>
+        </figure>
+      </section>
       <section className="life-activities" aria-labelledby="activities-heading">
         <header>
           <p className="eyebrow">BEYOND LESSONS</p>
