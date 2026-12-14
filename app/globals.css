@@ -463,6 +463,15 @@ footer a, .footer-inner a { max-width: 100%; overflow-wrap: anywhere; }
 .life-intro>p:last-child,.life-activities header>p:last-child{max-width:60ch;line-height:1.6;color:#514c47}
 .life-campus,.life-family{display:grid;gap:18px;background:#fff4e8;border-radius:20px;overflow:hidden;min-width:0}
 .life-campus figure{margin:0;min-width:0}
+.life-gallery{display:grid;gap:18px;padding:clamp(16px,3vw,32px);border-radius:20px;background:#eef7ff;min-width:0;scroll-margin-top:6rem}
+.life-gallery figure{margin:0;min-width:0}
+.life-gallery :is(img,video){display:block;width:100%;height:auto;border-radius:14px}
+.life-gallery figcaption{font-size:.9rem;margin-top:8px;color:#37485b}
+@media(min-width:760px){
+  .life-gallery{grid-template-columns:2fr 3fr;align-content:center;column-gap:32px}
+  .life-gallery figure:first-of-type{grid-column:1;grid-row:1/3;align-self:center}
+  .life-gallery header{align-self:end}
+}
 .life-campus figure img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#eee8de}
 .life-campus figcaption{font-size:.85rem;color:#655d55;padding:10px 16px}
 .life-campus-copy,.life-family>div{padding:20px;min-width:0}
