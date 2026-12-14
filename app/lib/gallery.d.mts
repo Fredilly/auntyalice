@@ -1,1 +1,0 @@
-export function galleryResponse(role: string | undefined, file: string, bucket: { get(key: string): Promise<{ arrayBuffer(): Promise<ArrayBuffer> } | null> }, range: string | null): Promise<Response>;

@@ -17,6 +17,7 @@ const TYPES = {
   ogg: "audio/ogg",
   mp3: "audio/mpeg",
   m4a: "audio/mp4",
+  mp4: "video/mp4",
 };
 
 export function resolveKey(raw) {

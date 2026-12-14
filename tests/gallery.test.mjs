@@ -1,15 +1,25 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {resolveKey} from '../app/lib/media-keys.mjs';
-import {galleryResponse} from '../app/lib/gallery.mjs';
-test('private gallery excludes other roles, originals and arbitrary keys',async()=>{
-  const bucket={get:()=>assert.fail('unauthorised read')};
-  for(const role of [null,'teacher','reviewer']) assert.equal((await galleryResponse(role,'party.mp4',bucket)).status,403);
-  for(const file of ['original.mp4','../party.mp4','constructor','gallery.html']) assert.equal((await galleryResponse('admin',file,bucket)).status,404);
-  assert.equal(resolveKey('private/end-of-year/party.mp4').ok,false);
+import {readFileSync} from 'node:fs';
+import {resolveKey, contentTypeFor} from '../app/lib/media-keys.mjs';
+
+test('public gallery media resolves under the allowlisted campus prefix', () => {
+  assert.equal(contentTypeFor('campus/end-of-year/party.mp4'), 'video/mp4');
+  assert.equal(contentTypeFor('campus/end-of-year/mascot.webp'), 'image/webp');
+  for (const f of ['mascot.webp', 'poster.webp', 'party.mp4']) {
+    assert.equal(resolveKey('campus/end-of-year/' + f).ok, true, f);
+  }
+  assert.equal(resolveKey('campus/end-of-year/../../secret').ok, false);
 });
-test('admin can seek video without caching private content',async()=>{
-  const res=await galleryResponse('admin','party.mp4',{get:key=>{assert.equal(key,'private/end-of-year/party.mp4');return new Response('abcd')}},'bytes=1-2');
-  assert.equal(res.status,206);assert.equal(res.headers.get('content-range'),'bytes 1-2/4');
-  assert.match(res.headers.get('cache-control'), /no-store/);assert.equal(await res.text(),'bc');
+
+test('school life publishes the 2026 party gallery with deferred video', () => {
+  const page = readFileSync('app/school-life/page.tsx', 'utf8');
+  assert.match(page, /End-of-Year Party 2026/);
+  assert.match(page, /id="gallery"/);
+  for (const f of ['mascot.webp', 'poster.webp', 'party.mp4']) {
+    assert.ok(page.includes('/media/campus/end-of-year/' + f), f);
+  }
+  assert.match(page, /preload="none"/);
+  assert.doesNotMatch(page, /autoplay/i);
+  assert.match(page, /width=\{640\} height=\{360\}/);
 });
