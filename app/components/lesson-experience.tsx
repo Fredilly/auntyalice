@@ -95,7 +95,7 @@ export default function LessonExperience({ slug, blocks, preview = false }: { sl
         if (block.type === "section") {
           return (
             <section className="lx-section" key={i}>
-              <h2>{block.heading}</h2>
+              <h2><InlineProse text={block.heading} /></h2>
               {block.paras?.map((p) => <Prose key={p} text={p} />)}
               {block.math ? <MathBlock tex={block.math} /> : null}
               {block.note ? <Prose className="lx-note" text={block.note} /> : null}
@@ -138,8 +138,8 @@ export default function LessonExperience({ slug, blocks, preview = false }: { sl
         if (block.type === "essay") {
           return (
             <section className="lx-essay" key={i} aria-label={block.title}>
-              <h2>{block.title}</h2>
-              <p className="lx-essay-prompt">{block.prompt}</p>
+              <h2><InlineProse text={block.title} /></h2>
+              <Prose className="lx-essay-prompt" text={block.prompt} />
               {block.paragraphs.map((para, n) => (
                 <article className="lx-essay-para" key={n}>
                   <div className="lx-essay-body"><Prose text={para.text} /></div>
@@ -161,10 +161,10 @@ export default function LessonExperience({ slug, blocks, preview = false }: { sl
               <div className="lx-rubric-grid">
                 {block.criteria.map((c) => (
                   <article className="lx-rubric-row" key={c.name}>
-                    <h3>{c.name} <span className="lx-rubric-weight">{c.weight}</span></h3>
-                    <p><strong>Examiner looks for:</strong> {c.looks}</p>
-                    <p className="lx-rubric-weak"><strong>Weak:</strong> {c.weak}</p>
-                    <p className="lx-rubric-strong"><strong>Strong:</strong> {c.strong}</p>
+                    <h3><InlineProse text={c.name} /> <span className="lx-rubric-weight">{c.weight}</span></h3>
+                    <p><strong>Examiner looks for:</strong> <InlineProse text={c.looks} /></p>
+                    <p className="lx-rubric-weak"><strong>Weak:</strong> <InlineProse text={c.weak} /></p>
+                    <p className="lx-rubric-strong"><strong>Strong:</strong> <InlineProse text={c.strong} /></p>
                   </article>
                 ))}
               </div>
@@ -176,13 +176,13 @@ export default function LessonExperience({ slug, blocks, preview = false }: { sl
           return (
             <section className="lx-assignment" key={i}>
               <h2>Your turn</h2>
-              <p className="lx-task">{block.task}</p>
-              <ul className="lx-guidance">{block.guidance.map((g) => <li key={g}>{g}</li>)}</ul>
+              <Prose className="lx-task" text={block.task} />
+              <ul className="lx-guidance">{block.guidance.map((g) => <li key={g}><InlineProse text={g} /></li>)}</ul>
               <details className="lx-model">
                 <summary>Show a model response once you have written yours</summary>
                 {block.model.map((m) => (
                   <div key={m.heading}>
-                    <h3>{m.heading}</h3>
+                    <h3><InlineProse text={m.heading} /></h3>
                     <Prose text={m.text} />
                   </div>
                 ))}
@@ -197,7 +197,7 @@ export default function LessonExperience({ slug, blocks, preview = false }: { sl
               {/* preload="none": the clip is fetched only when the learner presses play, so a
                   lesson does not pull half a megabyte of audio nobody asked to hear. */}
               <figcaption>
-                <strong>{block.label}</strong>
+                <strong><InlineProse text={block.label} /></strong>
                 {block.note ? <Prose className="lx-audio-note" text={block.note} /> : null}
               </figcaption>
               <audio controls preload="none" aria-label={block.label}>
@@ -208,7 +208,7 @@ export default function LessonExperience({ slug, blocks, preview = false }: { sl
               {block.transcript ? (
                 <details className="lx-audio-transcript">
                   <summary>What this clip is</summary>
-                  <p>{block.transcript}</p>
+                  <Prose text={block.transcript} />
                 </details>
               ) : null}
             </figure>
@@ -226,7 +226,7 @@ export default function LessonExperience({ slug, blocks, preview = false }: { sl
                 src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(sanitizeSvg(block.svg))}`}
                 style={{ maxWidth: "100%", height: "auto" }}
               />
-              {block.caption ? <figcaption>{block.caption}</figcaption> : null}
+              {block.caption ? <figcaption><InlineProse text={block.caption} /></figcaption> : null}
             </figure>
           );
         }
