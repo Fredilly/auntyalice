@@ -1,6 +1,6 @@
 "use client";
 
-import { MathBlock, Prose } from "../../../components/math";
+import { MathBlock, InlineProse, Prose } from "../../../components/math";
 import { sanitizeSvg } from "../../../lib/sanitize-svg.mjs";
 import type { LessonBlock } from "../../../lib/staff-workspace.mjs";
 
@@ -43,7 +43,7 @@ export default function BlocksPreview({ blocks }: { blocks: LessonBlock[] }) {
               <img className="lx-figure-art" alt={block.caption ?? "Lesson diagram"}
                 src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(sanitizeSvg(block.svg ?? ""))}`}
                 style={{ maxWidth: "100%", height: "auto" }} />
-              {block.caption ? <figcaption>{block.caption}</figcaption> : null}
+              {block.caption ? <figcaption><InlineProse text={block.caption} /></figcaption> : null}
             </figure>
           );
         }

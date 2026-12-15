@@ -76,7 +76,11 @@ for (const [width, height, label] of WIDTHS) {
     const markdown = await js("(() => { const t = document.body.innerText || ''; const hits = []; if (/\\*\\*[^*\\n]+\\*\\*/.test(t)) hits.push('**bold**'); if (/(^|[^*])\\*[^*\\n]+\\*(?!\\*)/.test(t)) hits.push('*italic*'); if (/^#{1,3} /m.test(t)) hits.push('#heading'); return hits; })()");
     note(markdown.length === 0, `${name}: no visible Markdown`, markdown.join(", "));
 
-    const rawTex = await js("(() => { const t = document.body.innerText || ''; const m = t.match(/\\[a-zA-Z]+(\\{|\\s|$)/g); return m ? m.slice(0,3) : []; })()");
+    const rawTex = await js(`(() => { const t = document.body.innerText || ""; const hits = [];
+      for (const m of t.matchAll(/\\\\([a-zA-Z]{2,})/g)) hits.push(m[1]);
+      for (const m of t.matchAll(/\\$([^$\\n]{1,60})\\$/g)) { const inner = m[1];
+        if (/[\\\\^_=]/.test(inner) || /^[a-zA-Z][a-zA-Z0-9]*$/.test(inner)) hits.push("$" + inner + "$"); }
+      return hits.slice(0, 3); })()`);
     note(rawTex.length === 0, `${name}: no raw TeX`, rawTex.join(" "));
 
     if (label === "phone") {

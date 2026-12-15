@@ -182,6 +182,12 @@ try {
       const brokenFigures = figs.length - figures;
       const matches = [...text.matchAll(/\\\\([a-zA-Z]{2,})/g)];
       const rawTexMatches = matches.map((m) => m[1]);
+      // "$f(x) = 3x - 2$" renders as literal dollars when a field skips the maths
+      // renderer and carries no backslash command, so match inline-maths spans too.
+      // Money ("$10 to $20") is skipped: no operator and not a bare symbol.
+      const dollarMatches = [...text.matchAll(/\\$([^$\\n]{1,60})\\$/g)].map((m) => m[1])
+        .filter((inner) => /[\\^_=]/.test(inner) || /^[a-zA-Z][a-zA-Z0-9]*$/.test(inner))
+        .map((inner) => "$" + inner + "$");
       // the surrounding words identify which block leaked, not just which command
       const rawTexContext = matches[0] ? text.slice(Math.max(0, matches[0].index - 45), matches[0].index + 25).replace(/\\s+/g, " ") : "";
       // name the element that actually overflows, rather than guessing at the cause
@@ -192,7 +198,7 @@ try {
           widest = { sel: el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : ''), w: Math.round(r.width) };
         }
       }
-      return { counts, figures, brokenFigures, workedBlocks, widest, rawTex: rawTexMatches.length > 0, rawTexSample: rawTexMatches.slice(0, 3).join(","), rawTexContext, docWidth, viewWidth, mistakes, objectives, reveals, h1: document.querySelector('h1')?.textContent?.trim() ?? '' };
+      return { counts, figures, brokenFigures, workedBlocks, widest, rawTex: rawTexMatches.length > 0 || dollarMatches.length > 0, rawTexSample: [...rawTexMatches, ...dollarMatches].slice(0, 3).join(","), rawTexContext, docWidth, viewWidth, mistakes, objectives, reveals, h1: document.querySelector('h1')?.textContent?.trim() ?? '' };
     })()`);
 
     check(`${lesson.slug}: renders`, report.h1.length > 0, report.h1);
