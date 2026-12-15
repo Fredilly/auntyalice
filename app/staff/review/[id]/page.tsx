@@ -1,5 +1,6 @@
 import { forbidden, notFound } from "next/navigation";
 import LessonVideo from "../../../components/lesson-video";
+import { InlineProse, Prose } from "../../../components/math";
 import { exams } from "../../../lib/catalog";
 import { staffLessons } from "../../../lib/staff-lesson-repo";
 import { isIndependentReviewer } from "../../../lib/review-flow.mjs";
@@ -35,20 +36,20 @@ export default async function ReviewLessonPage({ params }: {
         </section>
         <section className="staff-panel">
           <h2>Lesson notes</h2>
-          <p className="staff-review-notes">{draft.notes}</p>
+          <div className="staff-review-notes"><Prose text={draft.notes} /></div>
         </section>
         <details className="staff-panel staff-review-disclosure">
           <summary>Practice questions and answers ({draft.questions.length})</summary>
           <ol className="staff-review-questions">
             {draft.questions.map(question => (
               <li key={question.id}>
-                <h3>{question.prompt}</h3>
+                <h3><InlineProse text={question.prompt} /></h3>
                 <ul>
                   {question.options.map((option, index) => (
-                    <li key={option}>{index === question.answer ? <strong>{option} (correct)</strong> : option}</li>
+                    <li key={option}><InlineProse text={index === question.answer ? option + " (correct)" : option} /></li>
                   ))}
                 </ul>
-                <p>{question.explanation}</p>
+                <p><InlineProse text={question.explanation} /></p>
               </li>
             ))}
           </ol>
