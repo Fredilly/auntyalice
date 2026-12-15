@@ -2,7 +2,9 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { exams } from "../../../lib/catalog";
 import { resolveSubject } from "../../../lib/subject-aliases.mjs";
-import { lessonsForTrack } from "../../../lib/lessons";
+import { listLearningLessons } from "../../../lib/public-lessons.mjs";
+import { SUBJECTS, subjectOfLesson } from "../../../lib/subjects.mjs";
+import { slugify } from "../../../lib/subject-aliases.mjs";
 import { AcademyCard } from "../../../components/academy-ui";
 
 /**
@@ -16,7 +18,20 @@ export default async function Subject({ params }: { params: Promise<{ exam: stri
   const s = e ? resolveSubject(e.subjects, subject) : null;
   if (!e || !s) notFound();
 
-  const lessons = lessonsForTrack(exam, subject);
+  // Published lessons come from the same catalogue as /learn and search. The old static
+  // demo list linked to a lesson that 404s once it is no longer a public demo.
+  const subjectId = SUBJECTS.find(x => x.id === slugify(s) || slugify(x.name) === slugify(s))?.id
+    ?? (slugify(s).startsWith("english") ? "english" : slugify(s));
+  type Row = { slug: string; title: string; subject?: string | null; preview?: boolean; questions?: number; examTracks?: string[] };
+  let all: Row[] = [];
+  let unavailable = false;
+  try {
+    all = (await listLearningLessons()) as unknown as Row[];
+  } catch {
+    unavailable = true;
+  }
+  const lessons = all.filter(l => subjectOfLesson(l) === subjectId
+    && (l.preview ? ["waec", "neco", "jamb"].includes(exam) : (l.examTracks ?? []).includes(exam)));
 
   return (
     <main id="main">
@@ -37,7 +52,8 @@ export default async function Subject({ params }: { params: Promise<{ exam: stri
           <div className="av-grid">
             {lessons.map((l) => (
               <AcademyCard key={l.slug} href={`/learn/lesson/${l.slug}`} title={l.title}
-                description={l.objective} icon="book" tag={`${l.topic} · Development sample`} action="Study and practise" />
+                description={`${l.questions ?? 0} explained practice questions.`} icon="book"
+                tag={l.preview ? "Development sample · not yet reviewed" : "Reviewed and published"} action="Study and practise" />
             ))}
           </div>
         </section>
