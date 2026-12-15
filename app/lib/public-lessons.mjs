@@ -40,6 +40,7 @@ export async function listPublishedLessons() {
         title: content.title ?? row.slug,
         questions: Array.isArray(content.questions) ? content.questions.length : 0,
         exam: exams.length ? exams.map((e) => String(e).toUpperCase()).join(", ") : "Academy",
+        examTracks: exams.map((e) => String(e).toLowerCase()),
       };
     });
   } catch (error) {
@@ -77,5 +78,5 @@ export async function listPublishedQuestions() {
 export async function listLearningLessons() {
   const approved = await listPublishedLessons();
   const existing = new Set(approved.map(row => row.slug));
-  return [...approved, ...previewLessons.filter(row => !existing.has(row.slug) && isPublicDemo(row.slug)).map(({slug,content}) => ({slug, subject: content.subject ?? null, title: content.title ?? slug, questions: Array.isArray(content.questions) ? content.questions.length : 0, exam: "Learning preview", preview: true}))];
+  return [...approved, ...previewLessons.filter(row => !existing.has(row.slug) && isPublicDemo(row.slug)).map(({slug,content}) => ({slug, subject: content.subject ?? null, title: content.title ?? slug, questions: Array.isArray(content.questions) ? content.questions.length : 0, exam: "Learning preview", preview: true, examTracks: Array.isArray(content.examTracks) ? content.examTracks.map((e) => String(e).toLowerCase()) : []}))];
 }
