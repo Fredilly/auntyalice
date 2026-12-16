@@ -1,0 +1,65 @@
+/**
+ * WAEC Physics syllabus, as sections and items, each mapped to the lesson that teaches it
+ * (null where nothing does yet). First pass from the published WAEC Physics structure —
+ * a checklist for reviewers, to be corrected by a physics teacher.
+ */
+export const WAEC_PHYSICS = [
+  { section: "Measurement and units", items: [
+    { item: "Fundamental and derived quantities; SI units", slug: "physics-measurement" },
+    { item: "Measuring length, mass, time, volume and temperature", slug: "physics-measurement" },
+    { item: "Density and relative density", slug: "physics-measurement" },
+    { item: "Dimensions and dimensional analysis", slug: null },
+  ]},
+  { section: "Motion", items: [
+    { item: "Distance, displacement, speed, velocity and acceleration", slug: "physics-motion" },
+    { item: "Equations of uniformly accelerated motion", slug: "physics-motion" },
+    { item: "Distance–time and velocity–time graphs", slug: "physics-motion" },
+    { item: "Projectile motion", slug: null },
+    { item: "Circular motion and angular speed", slug: null },
+    { item: "Simple harmonic motion", slug: null },
+  ]},
+  { section: "Forces and Newton's laws", items: [
+    { item: "Types of force; contact and field forces", slug: "physics-forces" },
+    { item: "Newton's three laws of motion and inertia", slug: "physics-forces" },
+    { item: "Mass, weight and the gravitational field", slug: "physics-forces" },
+    { item: "Friction", slug: "physics-forces" },
+    { item: "Momentum and impulse", slug: "physics-forces" },
+    { item: "Equilibrium of forces; resultant and resolution", slug: null },
+    { item: "Moments and conditions for equilibrium", slug: null },
+  ]},
+  { section: "Work, energy, power and machines", items: [
+    { item: "Work and energy; conservation of energy", slug: "physics-energy" },
+    { item: "Kinetic and potential energy; power", slug: "physics-energy" },
+    { item: "Machines: mechanical advantage, velocity ratio, efficiency", slug: "physics-energy" },
+  ]},
+  { section: "Heat", items: [
+    { item: "Temperature and thermometers; heat and temperature difference", slug: null },
+    { item: "Heat capacity, specific heat capacity, latent heat", slug: null },
+    { item: "Change of state; gas laws", slug: null },
+    { item: "Heat transfer: conduction, convection, radiation", slug: null },
+  ]},
+  { section: "Waves and sound", items: [
+    { item: "Wave parameters: wavelength, frequency, speed", slug: null },
+    { item: "Sound waves; speed of sound; echoes; resonance", slug: null },
+    { item: "Light: reflection, refraction, lenses and mirrors", slug: null },
+    { item: "Dispersion and colour; optical instruments", slug: null },
+    { item: "Electromagnetic waves and their uses", slug: null },
+  ]},
+  { section: "Electricity and magnetism", items: [
+    { item: "Electrostatics: charges, fields, capacitors", slug: null },
+    { item: "Current, potential difference, resistance and Ohm's law", slug: null },
+    { item: "Resistors in series and parallel; internal resistance", slug: null },
+    { item: "Work, power and energy in electric circuits", slug: null },
+    { item: "Magnetic fields and electromagnets; motors and generators", slug: null },
+    { item: "Transformers and power transmission", slug: null },
+  ]},
+  { section: "Modern physics", items: [
+    { item: "Atomic structure, electrons and the nucleus", slug: null },
+    { item: "Radioactivity: types, decay, half-life, uses and hazards", slug: null },
+    { item: "Photoelectric effect and wave–particle duality", slug: null },
+    { item: "Nuclear fission and fusion; energy from the nucleus", slug: null },
+  ]},
+];
+
+export const PHYSICS_COVERED = WAEC_PHYSICS.reduce((n, s) => n + s.items.filter((i) => i.slug).length, 0);
+export const PHYSICS_TOTAL = WAEC_PHYSICS.reduce((n, s) => n + s.items.length, 0);

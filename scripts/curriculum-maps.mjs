@@ -30,6 +30,12 @@ export const MAPS = {
     { id: "bio-ecology", topic: "Ecology and ecosystems", weight: "core" },
     { id: "bio-micro", topic: "Micro-organisms and disease", weight: "supporting" },
   ],
+  physics: [
+    { id: "phy-measurement", topic: "Measurement and units", weight: "core" },
+    { id: "phy-motion", topic: "Motion: speed, velocity, acceleration", weight: "core" },
+    { id: "phy-forces", topic: "Forces and Newton's laws", weight: "core" },
+    { id: "phy-energy", topic: "Work, energy, power and machines", weight: "core" },
+  ],
 };
 
 /** Which objectives a published slug satisfies. Keyword matching, deliberately conservative. */
@@ -54,6 +60,12 @@ export const MATCHERS = {
     [/genetic|heredity|mendel/, ["bio-genetics"]],
     [/ecology|ecosystem|food-chain/, ["bio-ecology"]],
     [/micro|bacteria|virus|disease/, ["bio-micro"]],
+  ],
+  physics: [
+    [/measurement|unit/, ["phy-measurement"]],
+    [/motion|kinematic|velocity|acceleration/, ["phy-motion"]],
+    [/force|newton|friction|momentum/, ["phy-forces"]],
+    [/energy|power|machine|work/, ["phy-energy"]],
   ],
 };
 
