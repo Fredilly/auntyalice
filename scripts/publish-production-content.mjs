@@ -30,6 +30,16 @@ const PUBLISH = [
   { slug: "quadratic-equations", exam: "waec", edition: "2021-2025", objective: "Algebra: quadratic equations" },
   { slug: "simple-interest", exam: "waec", edition: "2021-2025", objective: "Number: simple interest" },
   { slug: "mean-median-mode", exam: "waec", edition: "2021-2025", objective: "Statistics: measures of central tendency" },
+  // Biology track: the submitted revisions staged in development. Each still enters
+  // production as "submitted" — this script never approves; a reviewer does.
+  { slug: "photosynthesis", exam: "waec", edition: "2021-2025", objective: "Biology: nutrition in plants — photosynthesis" },
+  { slug: "biology-transport", exam: "waec", edition: "2021-2025", objective: "Biology: transport across membranes; osmosis" },
+  { slug: "biology-respiration", exam: "waec", edition: "2021-2025", objective: "Biology: respiration and gaseous exchange" },
+  { slug: "biology-excretion", exam: "waec", edition: "2021-2025", objective: "Biology: excretion and homeostasis" },
+  { slug: "biology-reproduction", exam: "waec", edition: "2021-2025", objective: "Biology: reproduction in plants and animals" },
+  { slug: "biology-genetics", exam: "waec", edition: "2021-2025", objective: "Biology: genetics and variation" },
+  { slug: "biology-ecology", exam: "waec", edition: "2021-2025", objective: "Biology: ecology and ecosystems" },
+  { slug: "biology-microorganisms", exam: "waec", edition: "2021-2025", objective: "Biology: micro-organisms and disease" },
 ];
 
 // Deliberately not imported: superseded by `quadratic-equations`, which carries the same material
@@ -103,8 +113,16 @@ for (const item of PUBLISH) {
     continue;
   }
 
-  const source = (await dev.query("select content from academy.public_lessons where slug=$1", [item.slug])).rows[0];
-  if (!source) { console.warn("skip (not published on development):", item.slug); continue; }
+  // Latest revision on development — submitted or later. public_lessons only exposes
+  // published revisions, which hid every newly submitted lesson from this staging step.
+  const source = (await dev.query(
+    `select r.content, r.state
+       from academy.lessons l
+       join lateral (select * from academy.revisions where lesson_id=l.id order by version desc limit 1) r on true
+      where l.slug=$1 and r.state in ('submitted','approved','published')`,
+    [item.slug],
+  )).rows[0];
+  if (!source) { console.warn("skip (no submitted revision on development):", item.slug); continue; }
 
   // production must hold only reviewed, non-fixture rows
   const existing = await prod.query("select id, is_fixture from academy.lessons where slug=$1", [item.slug]);

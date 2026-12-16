@@ -7,6 +7,10 @@
  * teacher. A map that nobody has argued with is not yet trustworthy — but it is far better than
  * counting lessons and calling it coverage.
  */
+import { WAEC_BIOLOGY } from "./waec-biology-syllabus.mjs";
+
+const biologyMap = WAEC_BIOLOGY.flatMap((s) => s.items.map((i) => ({ id: i.id, topic: i.item, weight: "core", slug: i.slug })));
+
 export const MAPS = {
   mathematics: JSON.parse(process.env.MATHS_MAP || "[]"),
   english: [
@@ -19,17 +23,7 @@ export const MAPS = {
     { id: "eng-formal", topic: "Continuous writing: formal letters and articles", weight: "core" },
     { id: "eng-figures", topic: "Figures of speech and literary devices", weight: "supporting" },
   ],
-  biology: [
-    { id: "bio-cell", topic: "Cell structure and organisation", weight: "core" },
-    { id: "bio-transport", topic: "Transport across membranes; osmosis", weight: "core" },
-    { id: "bio-nutrition", topic: "Nutrition in plants and animals", weight: "core" },
-    { id: "bio-respiration", topic: "Respiration and gaseous exchange", weight: "core" },
-    { id: "bio-excretion", topic: "Excretion and homeostasis", weight: "core" },
-    { id: "bio-reproduction", topic: "Reproduction in plants and animals", weight: "core" },
-    { id: "bio-genetics", topic: "Genetics and variation", weight: "core" },
-    { id: "bio-ecology", topic: "Ecology and ecosystems", weight: "core" },
-    { id: "bio-micro", topic: "Micro-organisms and disease", weight: "supporting" },
-  ],
+  biology: biologyMap,
   physics: [
     { id: "phy-measurement", topic: "Measurement and units", weight: "core" },
     { id: "phy-motion", topic: "Motion: speed, velocity, acceleration", weight: "core" },
@@ -50,17 +44,7 @@ export const MATCHERS = {
     [/formal|letter|article/, ["eng-formal"]],
     [/figure|metaphor|simile|literary/, ["eng-figures"]],
   ],
-  biology: [
-    [/cell/, ["bio-cell"]],
-    [/osmosis|diffusion|transport|membrane/, ["bio-transport"]],
-    [/nutrition|photosynthesis|digestion/, ["bio-nutrition"]],
-    [/respiration|gaseous/, ["bio-respiration"]],
-    [/excretion|homeostasis|kidney/, ["bio-excretion"]],
-    [/reproduction|flower|pollination|genital/, ["bio-reproduction"]],
-    [/genetic|heredity|mendel/, ["bio-genetics"]],
-    [/ecology|ecosystem|food-chain/, ["bio-ecology"]],
-    [/micro|bacteria|virus|disease/, ["bio-micro"]],
-  ],
+  biology: biologyMap.filter((m) => m.slug).map((m) => [new RegExp(`^${m.slug}$`), [m.id]]),
   physics: [
     [/measurement|unit/, ["phy-measurement"]],
     [/motion|kinematic|velocity|acceleration/, ["phy-motion"]],
