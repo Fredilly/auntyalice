@@ -13,8 +13,8 @@
  *               who is not the author. Lessons not yet approved are skipped.
  *
  * Refuses to run unless DATABASE_URL (production) and DEV_DATABASE_URL (read-only source) are
- * set, point at different databases, and production has one active teacher and one distinct
- * active reviewer.
+ * set and point at different databases. --stage needs an active teacher (to submit); --publish
+ * publishes only revisions approved by an active reviewer or admin who is not author or owner.
  *
  * Usage:
  *   DATABASE_URL="$PROD_APP_URL" DEV_DATABASE_URL="$DEV_READONLY_URL" \
@@ -27,7 +27,7 @@ import { WAEC_ENGLISH } from "./waec-english-syllabus.mjs";
 import { WAEC_BIOLOGY } from "./waec-biology-syllabus.mjs";
 import { WAEC_PHYSICS } from "./waec-physics-syllabus.mjs";
 import { WAEC_CHEMISTRY } from "./waec-chemistry-syllabus.mjs";
-import { neonEndpointOf, planStaging, summarisePlan, verifyConnectionIdentity } from "./lib/staging-plan.mjs";
+import { neonEndpointOf, planStaging, staffGateProblems, summarisePlan, summariseStaff, verifyConnectionIdentity } from "./lib/staging-plan.mjs";
 
 const DEV_BRANCH_MARKER = "br-lucky-cloud-be62md6i";
 
@@ -98,18 +98,24 @@ const devIdentity = await identityOf(dev);
 const problems = verifyConnectionIdentity({ prodUrl, devUrl, prodIdentity, devIdentity });
 if (problems.length) fail(`identity verification failed: ${problems.join("; ")}`);
 
-const teacher = (await prod.query("select id, auth_subject from academy.staff where role='teacher' and active limit 1")).rows[0];
-const reviewer = (await prod.query("select auth_subject from academy.staff where role='reviewer' and active limit 1")).rows[0]?.auth_subject;
-if (!teacher || !reviewer) fail("production needs one active teacher and one active reviewer (run db/production/20_staff.sql)");
-if (teacher.auth_subject === reviewer) fail("author and reviewer are the same identity");
+// Staff gates differ by mode: dry-run is read-only and needs no active staff; staging needs an
+// active teacher; publishing is gated per lesson by a genuine approval from an active reviewer or
+// admin who is neither author nor owner. No account is ever created, activated or changed here.
+const staffRows = (await prod.query("select role, active from academy.staff")).rows;
+const staff = summariseStaff(staffRows);
+const teacher = MODE === "stage"
+  ? (await prod.query("select id, auth_subject from academy.staff where role='teacher' and active order by id limit 1")).rows[0]
+  : null;
 
 console.log(JSON.stringify({
   mode: MODE,
   production: { database: prodIdentity.db, role: prodIdentity.usr, server: prodIdentity.server, neonEndpoint: neonEndpointOf(prodUrl), branch: prodIdentity.branch ?? "not reported", sameClusterSystemId: prodIdentity.system === devIdentity.system, schemaTables: prodIdentity.tables.length, masked: mask(prodUrl) },
   development: { database: devIdentity.db, role: devIdentity.usr, server: devIdentity.server, neonEndpoint: neonEndpointOf(devUrl), branch: devIdentity.branch ?? "not reported", schemaTables: devIdentity.tables.length, masked: mask(devUrl) },
-  staff: { activeTeachers: (await prod.query("select count(*)::int n from academy.staff where active and role='teacher'")).rows[0].n,
-           activeReviewers: (await prod.query("select count(*)::int n from academy.staff where active and role='reviewer'")).rows[0].n },
+  staff,
 }, null, 2));
+
+const staffProblems = staffGateProblems(MODE, staff);
+if (staffProblems.length) fail(staffProblems.join("; "));
 
 async function latestMap(client) {
   const rows = (await client.query(`
@@ -143,8 +149,10 @@ async function reportCounts(client, label) {
     } else unmapped.push({ slug, state: row.state, version: row.version });
   }
   const publicCount = (await client.query("select count(*)::int as n from academy.public_lessons")).rows[0].n;
-  console.log(JSON.stringify({ label, totals: { lessons: Object.keys(latest).length, states, publicLessons: publicCount, mappedSlugs: PUBLISH.length }, bySubject, unmapped }, null, 2));
-  return { latest, states, bySubject, unmapped, publicCount };
+  const mappedPresent = PUBLISH.filter((item) => Object.hasOwn(latest, item.slug));
+  const mappedMissing = PUBLISH.filter((item) => !Object.hasOwn(latest, item.slug)).map((item) => ({ slug: item.slug, subject: item.subject }));
+  console.log(JSON.stringify({ label, totals: { lessons: Object.keys(latest).length, states, publicLessons: publicCount, mappedSlugs: PUBLISH.length, mappedPresent: mappedPresent.length, mappedMissing: mappedMissing.length }, bySubject, mappedMissing, unmapped }, null, 2));
+  return { latest, states, bySubject, unmapped, publicCount, mappedMissing };
 }
 
 if (MODE === "dry-run") {
@@ -221,7 +229,7 @@ if (MODE === "dry-run") {
        join lateral (select * from academy.review_events where revision_id=r.id order by id desc limit 1) e on true
        join academy.staff s on s.id=e.actor_id
        where l.slug=$1 and e.action='approved'
-         and s.active and s.role='reviewer' and s.id<>r.author_id and s.id<>l.owner_id`,
+         and s.active and s.role IN ('reviewer','admin') and s.id<>r.author_id and s.id<>l.owner_id`,
       [item.slug],
     );
     if (!approved) { console.warn("not approved yet:", item.slug); continue; }

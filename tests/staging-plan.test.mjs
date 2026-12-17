@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
-import { NEON_ENDPOINTS, canonicalJson, neonEndpointOf, planStaging, summarisePlan, verifyConnectionIdentity } from "../scripts/lib/staging-plan.mjs";
+import { NEON_ENDPOINTS, canonicalJson, neonEndpointOf, planStaging, staffGateProblems, summarisePlan, summariseStaff, verifyConnectionIdentity } from "../scripts/lib/staging-plan.mjs";
 
 const candidates = [
   { subject: "mathematics", slug: "laws-of-indices" },
@@ -143,4 +143,36 @@ test("neonEndpointOf extracts the endpoint id from pooled and direct hosts only"
   assert.equal(neonEndpointOf("postgresql://u:p@ep-steep-wave-bewhdhwc-evil.neon.tech/neondb"), "");
   assert.equal(neonEndpointOf("postgresql://u:p@ep-steep-wave-bewhdhwc.neon.tech.evil.com/neondb"), "");
   assert.equal(neonEndpointOf("not a url"), "");
+});
+
+test("staff gates: dry-run needs no active staff; staging needs an active teacher; admins cannot submit", () => {
+  const none = summariseStaff([{ role: "admin", active: true }, { role: "teacher", active: false }]);
+  assert.deepEqual(none, { activeTeachers: 0, activeReviewers: 0, activeAdmins: 1, inactiveTeachers: 1, inactiveReviewers: 0, inactiveAdmins: 0 });
+  assert.deepEqual(staffGateProblems("dry-run", none), []);
+  assert.ok(staffGateProblems("stage", none).some((p) => /no active teacher/.test(p)));
+  assert.ok(staffGateProblems("stage", none).some((p) => /must not be re-activated or duplicated without the owner deciding/.test(p)));
+
+  const teacherOnly = summariseStaff([{ role: "teacher", active: true }, { role: "admin", active: true }]);
+  assert.deepEqual(staffGateProblems("stage", teacherOnly), []);
+
+  // Publishing is gated per lesson by the approval query, not by this pre-check.
+  assert.deepEqual(staffGateProblems("publish", none), []);
+});
+
+test("publish accepts approvals from an independent admin as well as a reviewer", () => {
+  const source = readFileSync(new URL("../scripts/publish-production-content.mjs", import.meta.url), "utf8");
+  assert.match(source, /s\.role IN \('reviewer','admin'\)/);
+  assert.match(source, /s\.id<>r\.author_id and s\.id<>l\.owner_id/);
+  // dry-run must be runnable on a production database with no active staff
+  assert.doesNotMatch(source, /if \(!teacher \|\| !reviewer\) fail\("production needs one active teacher and one active reviewer/);
+  assert.match(source, /staffGateProblems\(MODE, staff\)/);
+});
+
+test("reconciliation reports the provisioning shape of staff rows without printing identities", () => {
+  const source = readFileSync(new URL("../scripts/reconcile-content.mjs", import.meta.url), "utf8");
+  assert.match(source, /staff-prefixed/);
+  assert.match(source, /'bare'/);
+  assert.match(source, /lessons_owned/);
+  assert.match(source, /revisions_authored/);
+  assert.doesNotMatch(source, /console\.log\(.*auth_subject/);
 });

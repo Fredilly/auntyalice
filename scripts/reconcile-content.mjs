@@ -36,8 +36,24 @@ const identity = (await client.query(`
          (select count(*)::int from academy.staff where active) as active_staff,
          (select count(*)::int from academy.staff where active and role='teacher') as teachers,
          (select count(*)::int from academy.staff where active and role='reviewer') as reviewers,
-         (select count(*)::int from academy.staff where active and role='admin') as admins
+         (select count(*)::int from academy.staff where active and role='admin') as admins,
+         (select count(*)::int from academy.staff where not active and role='teacher') as inactive_teachers,
+         (select count(*)::int from academy.staff where not active and role='reviewer') as inactive_reviewers
 `)).rows[0];
+
+// Staff configuration, without printing the identities themselves. subject_kind exposes the
+// provisioning shape (staff:-prefixed vs bare email vs dev/test) so duplicate rows can be spotted.
+const staffProfile = (await client.query(`
+  select s.role, s.active,
+         case when s.auth_subject ~ '^(dev:|test:)' then 'dev/test'
+              when s.auth_subject ilike 'staff:%' then 'staff-prefixed'
+              else 'bare' end as subject_kind,
+         (select count(*)::int from academy.lessons l where l.owner_id = s.id) as lessons_owned,
+         (select count(*)::int from academy.lessons l where l.owner_id = s.id and l.published_revision_id is not null) as published_owned,
+         (select count(*)::int from academy.revisions r where r.author_id = s.id) as revisions_authored
+  from academy.staff s
+  order by s.role, s.active desc, s.id
+`)).rows;
 
 const rows = (await client.query(`
   select l.slug, false as is_fixture, r.version, coalesce(e.action,'draft') as state,
@@ -72,7 +88,9 @@ for (const slug of slugToSubject.keys()) {
 
 console.log(JSON.stringify({
   identity: { host, database: identity.db, user: identity.usr, server: identity.server_addr,
-    activeStaff: { total: identity.active_staff, teachers: identity.teachers, reviewers: identity.reviewers, admins: identity.admins } },
+    activeStaff: { total: identity.active_staff, teachers: identity.teachers, reviewers: identity.reviewers, admins: identity.admins },
+    inactiveStaff: { teachers: identity.inactive_teachers, reviewers: identity.inactive_reviewers } },
+  staffProfile,
   totals: { lessons: rows.length, states, publicLessons: published, mappedSlugs: slugToSubject.size, objectives: objectiveCount },
   bySubject,
   mappedMissing,
