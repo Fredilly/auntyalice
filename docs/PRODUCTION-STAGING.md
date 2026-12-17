@@ -55,10 +55,21 @@ nothing deletes or rewrites them.
 - `--publish` — publish only revisions carrying a genuine independent reviewer approval; lessons
   not yet approved are skipped, so one subject can be approved and published on its own.
 
-Identity checks (`scripts/lib/staging-plan.mjs`): requires `DATABASE_URL` and `DEV_DATABASE_URL`;
-refuses equal URLs, equal hosts, equal database roles, equal `pg_control_system()` identifiers,
-and a missing `academy.lessons` table. Production must have one active teacher and one distinct,
-active reviewer. Secrets are masked in output.
+Identity checks (`scripts/lib/staging-plan.mjs`): requires `DATABASE_URL` and `DEV_DATABASE_URL`
+and verifies the exact Neon endpoint-to-branch mapping. Neon production and development branches
+share one PostgreSQL cluster (system identifier `7711955725371589550`), so the shared system
+identifier is accepted; the endpoint host must instead match:
+
+| Environment | Neon branch | Endpoint |
+|---|---|---|
+| Production | `br-cool-dew-bej2nnqi` | `ep-steep-wave-bewhdhwc` |
+| Development | `br-lucky-cloud-be62md6i` | `ep-curly-term-bev67zfn` |
+
+The guard refuses swapped environments, any other or lookalike endpoint, equal URLs/hosts, the
+same database role on both sides, a non-matching branch reported by the server, and a missing
+`academy.lessons` table. Production must have one active teacher and one distinct, active
+reviewer. Secrets are masked in output. Regression tests in `tests/staging-plan.test.mjs` cover
+shared system identifiers, swapped environments, lookalike/incorrect endpoints and wrong roles.
 
 Tests: `tests/staging-plan.test.mjs` covers the 142-remaining plan, idempotent second run,
 changed-content restage, preserved approved/published revisions, missing dev source, identity

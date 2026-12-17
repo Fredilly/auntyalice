@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
-import { canonicalJson, planStaging, summarisePlan, verifyConnectionIdentity } from "../scripts/lib/staging-plan.mjs";
+import { NEON_ENDPOINTS, canonicalJson, neonEndpointOf, planStaging, summarisePlan, verifyConnectionIdentity } from "../scripts/lib/staging-plan.mjs";
 
 const candidates = [
   { subject: "mathematics", slug: "laws-of-indices" },
@@ -66,46 +66,65 @@ test("the 142 remaining mapped lessons plan to stage when one is already publish
   assert.deepEqual(summary, { "preserve-published": 1, stage: 142 });
 });
 
-test("connection identity verification refuses same host, same role or same system", () => {
-  const good = verifyConnectionIdentity({
-    prodUrl: "postgresql://app:secret@prod.example.neon.tech/neondb",
-    devUrl: "postgresql://app_dev:secret@dev.example.neon.tech/neondb",
-    prodIdentity: { db: "neondb", usr: "academy_app", system: "111", tables: ["academy.lessons"] },
-    devIdentity: { db: "neondb", usr: "academy_app_dev", system: "222", tables: ["academy.lessons"] },
-  });
-  assert.deepEqual(good, []);
+const PROD_URL = "postgresql://academy_app:secret@ep-steep-wave-bewhdhwc-pooler.c-2.us-east-2.aws.neon.tech/neondb";
+const DEV_URL = "postgresql://academy_app_dev:secret@ep-curly-term-bev67zfn-pooler.c-9.us-east-2.aws.neon.tech/neondb";
+// Neon production and development branches share one PostgreSQL cluster and system identifier.
+const SHARED_SYSTEM = "7711955725371589550";
+const prodIdentity = { db: "neondb", usr: "academy_app", system: SHARED_SYSTEM, tables: ["academy.lessons"] };
+const devIdentity = { db: "neondb", usr: "academy_app_dev", system: SHARED_SYSTEM, tables: ["academy.lessons"] };
 
-  const sameHost = verifyConnectionIdentity({
-    prodUrl: "postgresql://app:secret@same.example.neon.tech/neondb",
-    devUrl: "postgresql://app_dev:secret@same.example.neon.tech/neondb",
-    prodIdentity: { db: "neondb", usr: "academy_app", system: "111", tables: ["academy.lessons"] },
-    devIdentity: { db: "neondb", usr: "academy_app_dev", system: "222", tables: ["academy.lessons"] },
-  });
-  assert.ok(sameHost.some((p) => /same database host/.test(p)));
+test("exact Neon endpoint-to-branch mapping passes even when both branches share a system identifier", () => {
+  assert.deepEqual(verifyConnectionIdentity({ prodUrl: PROD_URL, devUrl: DEV_URL, prodIdentity, devIdentity }), []);
+  assert.equal(prodIdentity.system, devIdentity.system, "the fixture must model the shared cluster");
+});
 
+test("swapped environments are refused", () => {
+  const swapped = verifyConnectionIdentity({ prodUrl: DEV_URL, devUrl: PROD_URL, prodIdentity, devIdentity });
+  assert.ok(swapped.some((p) => /DATABASE_URL points at the development Neon endpoint ep-curly-term-bev67zfn/.test(p)), swapped.join("; "));
+  assert.ok(swapped.some((p) => /DEV_DATABASE_URL points at the production Neon endpoint ep-steep-wave-bewhdhwc/.test(p)), swapped.join("; "));
+});
+
+test("incorrect or lookalike endpoints are refused", () => {
+  const wrongProd = verifyConnectionIdentity({
+    prodUrl: DEV_URL.replace("ep-curly-term-bev67zfn", "ep-some-other-branch"), devUrl: DEV_URL, prodIdentity, devIdentity,
+  });
+  assert.ok(wrongProd.some((p) => /DATABASE_URL endpoint is ep-some-other-branch/.test(p) && /expected production endpoint ep-steep-wave-bewhdhwc/.test(p)), wrongProd.join("; "));
+
+  const wrongDev = verifyConnectionIdentity({
+    prodUrl: PROD_URL, devUrl: DEV_URL.replace("ep-curly-term-bev67zfn", "ep-some-other-branch"), prodIdentity, devIdentity,
+  });
+  assert.ok(wrongDev.some((p) => /DEV_DATABASE_URL endpoint is ep-some-other-branch/ && /expected development endpoint ep-curly-term-bev67zfn/.test(p)), wrongDev.join("; "));
+
+  const lookalike = verifyConnectionIdentity({
+    prodUrl: "postgresql://app:secret@ep-steep-wave-bewhdhwc-extra.c-2.us-east-2.aws.neon.tech/neondb",
+    devUrl: DEV_URL, prodIdentity, devIdentity,
+  });
+  assert.ok(lookalike.some((p) => /DATABASE_URL endpoint is .*expected production endpoint ep-steep-wave-bewhdhwc/.test(p)), lookalike.join("; "));
+
+  const notNeon = verifyConnectionIdentity({
+    prodUrl: "postgresql://app:secret@prod.example.com/neondb", devUrl: DEV_URL, prodIdentity, devIdentity,
+  });
+  assert.ok(notNeon.some((p) => /DATABASE_URL endpoint is not a Neon endpoint/.test(p)), notNeon.join("; "));
+});
+
+test("same role, wrong schema and contradictory branch reports still fail", () => {
   const sameRole = verifyConnectionIdentity({
-    prodUrl: "postgresql://app:secret@prod.example.neon.tech/neondb",
-    devUrl: "postgresql://app_dev:secret@dev.example.neon.tech/neondb",
-    prodIdentity: { db: "neondb", usr: "academy_app", system: "111", tables: ["academy.lessons"] },
-    devIdentity: { db: "neondb", usr: "academy_app", system: "222", tables: ["academy.lessons"] },
+    prodUrl: PROD_URL, devUrl: DEV_URL, prodIdentity,
+    devIdentity: { ...devIdentity, usr: "academy_app" },
   });
-  assert.ok(sameRole.some((p) => /same database role/.test(p)));
-
-  const sameSystem = verifyConnectionIdentity({
-    prodUrl: "postgresql://app:secret@prod.example.neon.tech/neondb",
-    devUrl: "postgresql://app_dev:secret@dev.example.neon.tech/neondb",
-    prodIdentity: { db: "neondb", usr: "academy_app", system: "111", tables: ["academy.lessons"] },
-    devIdentity: { db: "neondb", usr: "academy_app_dev", system: "111", tables: ["academy.lessons"] },
-  });
-  assert.ok(sameSystem.some((p) => /same database system identifier/.test(p)));
+  assert.ok(sameRole.some((p) => /same database role/.test(p)), sameRole.join("; "));
 
   const wrongSchema = verifyConnectionIdentity({
-    prodUrl: "postgresql://app:secret@prod.example.neon.tech/neondb",
-    devUrl: "postgresql://app_dev:secret@dev.example.neon.tech/neondb",
-    prodIdentity: { db: "neondb", usr: "academy_app", system: "111", tables: [] },
-    devIdentity: { db: "neondb", usr: "academy_app_dev", system: "222", tables: ["academy.lessons"] },
+    prodUrl: PROD_URL, devUrl: DEV_URL,
+    prodIdentity: { ...prodIdentity, tables: [] }, devIdentity,
   });
-  assert.ok(wrongSchema.some((p) => /production is missing academy\.lessons/.test(p)));
+  assert.ok(wrongSchema.some((p) => /production is missing academy\.lessons/.test(p)), wrongSchema.join("; "));
+
+  const wrongBranch = verifyConnectionIdentity({
+    prodUrl: PROD_URL, devUrl: DEV_URL,
+    prodIdentity: { ...prodIdentity, branch: "br-lucky-cloud-be62md6i" }, devIdentity,
+  });
+  assert.ok(wrongBranch.some((p) => /production server reports branch br-lucky-cloud-be62md6i/.test(p)), wrongBranch.join("; "));
 });
 
 test("publish mode skips unapproved lessons instead of failing, so one subject can publish alone", () => {
@@ -115,4 +134,13 @@ test("publish mode skips unapproved lessons instead of failing, so one subject c
   assert.match(source, /--stage/);
   assert.match(source, /--publish/);
   assert.match(source, /planStaging\(PUBLISH, devNow, prodNow\)/);
+});
+
+test("neonEndpointOf extracts the endpoint id from pooled and direct hosts only", () => {
+  assert.equal(neonEndpointOf(PROD_URL), "ep-steep-wave-bewhdhwc");
+  assert.equal(neonEndpointOf("postgresql://u:p@ep-steep-wave-bewhdhwc.c-2.us-east-2.aws.neon.tech/neondb"), "ep-steep-wave-bewhdhwc");
+  assert.equal(neonEndpointOf(DEV_URL), NEON_ENDPOINTS.development.endpoint);
+  assert.equal(neonEndpointOf("postgresql://u:p@ep-steep-wave-bewhdhwc-evil.neon.tech/neondb"), "");
+  assert.equal(neonEndpointOf("postgresql://u:p@ep-steep-wave-bewhdhwc.neon.tech.evil.com/neondb"), "");
+  assert.equal(neonEndpointOf("not a url"), "");
 });
