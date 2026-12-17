@@ -1,0 +1,128 @@
+{
+  "generatedAt": "2026-12-17T08:35:58.044Z",
+  "coverage": {
+    "mathematics": {
+      "objectives": 46,
+      "mapped": 46,
+      "missing": [],
+      "lessons": 45
+    },
+    "english": {
+      "objectives": 38,
+      "mapped": 38,
+      "missing": [],
+      "lessons": 33
+    },
+    "biology": {
+      "objectives": 30,
+      "mapped": 30,
+      "missing": [],
+      "lessons": 20
+    },
+    "physics": {
+      "objectives": 40,
+      "mapped": 40,
+      "missing": [],
+      "lessons": 22
+    },
+    "chemistry": {
+      "objectives": 29,
+      "mapped": 29,
+      "missing": [],
+      "lessons": 22
+    }
+  },
+  "lessons": 148,
+  "totalFlags": 6,
+  "byCode": {
+    "unmapped": 6
+  },
+  "flagged": [
+    {
+      "slug": "english-vowel-contrasts",
+      "title": "Oral English: Vowel Contrasts",
+      "subject": null,
+      "words": 374,
+      "questions": 5,
+      "issues": [
+        {
+          "code": "unmapped",
+          "message": "Slug is not referenced by any WAEC syllabus map"
+        }
+      ],
+      "source": "seed-waec-english-oral-pilot.mjs"
+    },
+    {
+      "slug": "compound-interest",
+      "title": "Compound Interest",
+      "subject": null,
+      "words": 343,
+      "questions": 5,
+      "issues": [
+        {
+          "code": "unmapped",
+          "message": "Slug is not referenced by any WAEC syllabus map"
+        }
+      ],
+      "source": "seed-waec-maths-batch12.mjs"
+    },
+    {
+      "slug": "probability",
+      "title": "Probability",
+      "subject": null,
+      "words": 269,
+      "questions": 5,
+      "issues": [
+        {
+          "code": "unmapped",
+          "message": "Slug is not referenced by any WAEC syllabus map"
+        }
+      ],
+      "source": "seed-waec-maths-batch4.mjs"
+    },
+    {
+      "slug": "angles-and-parallel-lines",
+      "title": "Angles and Parallel Lines",
+      "subject": null,
+      "words": 378,
+      "questions": 5,
+      "issues": [
+        {
+          "code": "unmapped",
+          "message": "Slug is not referenced by any WAEC syllabus map"
+        }
+      ],
+      "source": "seed-waec-maths-batch5.mjs"
+    },
+    {
+      "slug": "approximation-and-rounding",
+      "title": "Approximation and Rounding",
+      "subject": null,
+      "words": 282,
+      "questions": 5,
+      "issues": [
+        {
+          "code": "unmapped",
+          "message": "Slug is not referenced by any WAEC syllabus map"
+        }
+      ],
+      "source": "seed-waec-maths-batch6.mjs"
+    },
+    {
+      "slug": "triangles-and-congruence",
+      "title": "Triangles and Congruence",
+      "subject": null,
+      "words": 362,
+      "questions": 5,
+      "issues": [
+        {
+          "code": "unmapped",
+          "message": "Slug is not referenced by any WAEC syllabus map"
+        }
+      ],
+      "source": "seed-waec-maths-batch7.mjs"
+    }
+  ],
+  "duplicates": [],
+  "problems": []
+}

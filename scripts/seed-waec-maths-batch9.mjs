@@ -170,6 +170,10 @@ const LESSONS = [
       { type: "section", heading: "Reading the graph", paras: [
         "To find the median, go to half the total frequency on the vertical axis, across to the curve, then down to the horizontal axis. The lower quartile is at one quarter, the upper at three quarters.",
       ], note: "Always plot against the upper class boundary, not the midpoint." },
+            { type: "worked", title: "For 60 students the ogive reads Q₁ = 30 marks, median = 42 marks and Q₃ = 55 marks. Find the interquartile range.", steps: [
+        { text: "The interquartile range is the upper quartile minus the lower quartile.", math: "\\text{IQR} = Q_{3} - Q_{1}" },
+        { text: "Substitute the readings from the curve.", math: "55 - 30 = 25" },
+      ], answer: "Interquartile range = 25 marks (the middle 50% of students scored between 30 and 55)." },
       { type: "mistakes", items: [
         { wrong: "Reading the median from the midpoint of the classes", why: "The ogive is plotted at upper boundaries, so the reading must come off the curve.", right: "Use the curve, not the table." },
         { wrong: "Plotting against class midpoints", why: "Cumulative frequency reaches its value at the end of a class, not its middle.", right: "Use upper boundaries." },
