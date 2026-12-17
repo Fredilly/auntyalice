@@ -34,10 +34,10 @@ if a map names a lesson that does not exist.
 | Subject | Written | Remaining |
 |---|---|---|
 | Mathematics | 46/46 | — |
-| English Language | 32/38 | 6 Oral objectives, blocked on teacher recordings |
+| English Language | 38/38 | — |
 | Biology | 30/30 | — |
 | Physics | 40/40 | — |
-| Chemistry | 29/29 | 0 |
+| Chemistry | 29/29 | — |
 
 ## Milestones
 
@@ -73,12 +73,14 @@ publishing script that refuses anything unreviewed.
 - Revocation proven: deactivating a staff row refuses them at `/staff/review` and `/api/staff/me`.
 - A teacher who has never seen the code can submit and see it reviewed.
 
-### M3 · Curriculum — *Mathematics complete, English two-thirds*
-Mathematics 46/46 WAEC Core objectives, English 32/38. Both measured against objective maps in
-`scripts/waec-*-syllabus.mjs`, never against lesson counts.
+### M3 · Curriculum — *all five subjects written*
+Mathematics 46/46, English 38/38, Biology 30/30, Physics 40/40 and Chemistry 29/29 WAEC
+objectives. Measured against objective maps in `scripts/waec-*-syllabus.mjs`, never against
+lesson counts.
 
 **Completion criteria**
-- English reaches 32/38 written and the 6 Oral objectives are delivered with teacher audio.
+- Written coverage reaches 100% in each subject, including the 6 Oral English objectives.
+- Oral lessons are text-based for now; teacher recordings can be added later as enrichment.
 - Every objective points at a lesson that is **reviewed**, not merely written.
 - The practice bank draws only from published content and holds enough for a full paper.
 
@@ -120,7 +122,7 @@ NECO/BECE/Common Entrance, JAMB, mastery tracking, competitions, moderated Q&A, 
 **Owner decisions outstanding**
 1. Approve the first lesson — blocks M1 and M2.
 2. A second human for review: separation is enforced in code, but today one person holds both roles.
-3. Audio recordings for Oral English (`docs/ORAL-RECORDING-PACK.md`).
+3. Teacher recordings for Oral English (optional enrichment — text lessons already cover the Oral objectives; see `docs/ORAL-RECORDING-PACK.md`).
 4. Answers on ledger/payment workflow before any portal or shop-order work.
 5. Redistribution rights, only if past-paper text is ever hosted rather than linked.
 

@@ -52,12 +52,12 @@ export const WAEC_ENGLISH = [
     { item: "Summarising a specified portion of a passage", slug: "english-summary-technique" },
   ]},
   { section: "Paper 3 — Orals", items: [
-    { item: "Vowels: pure vowels and diphthongs", slug: null },
-    { item: "Consonants and consonant clusters", slug: null },
-    { item: "Rhymes", slug: null },
-    { item: "Word stress and syllable structure", slug: null },
-    { item: "Emphatic stress and intonation", slug: null },
-    { item: "Phonetic symbols", slug: null },
+    { item: "Vowels: pure vowels and diphthongs", slug: "english-oral-vowels" },
+    { item: "Consonants and consonant clusters", slug: "english-oral-consonants" },
+    { item: "Rhymes", slug: "english-oral-rhymes" },
+    { item: "Word stress and syllable structure", slug: "english-oral-stress" },
+    { item: "Emphatic stress and intonation", slug: "english-oral-intonation" },
+    { item: "Phonetic symbols", slug: "english-oral-phonetic-symbols" },
   ]},
 ];
 
