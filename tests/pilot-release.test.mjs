@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
 import { SUBJECTS, subjectOf, subjectOfLesson, subjectName } from "../app/lib/subjects.mjs";
+import { nextLessonInSubject } from "../app/lib/next-lesson.mjs";
 import { WAEC_MATHS } from "../scripts/waec-maths-syllabus.mjs";
 import { WAEC_ENGLISH } from "../scripts/waec-english-syllabus.mjs";
 import { WAEC_BIOLOGY } from "../scripts/waec-biology-syllabus.mjs";
@@ -43,4 +44,22 @@ test("the production staging script is driven by all five maps and never approve
   assert.doesNotMatch(source, /advance_review\([^)]*"approved"/s);
   assert.match(source, /"--stage"/);
   assert.match(source, /"--publish"/);
+});
+
+test("next lesson stays inside the same subject and never crosses between preview and published", () => {
+  const lessons = [
+    { slug: "physics-atomic", title: "Atomic", subject: "physics" },
+    { slug: "physics-waves", title: "Waves", subject: "physics" },
+    { slug: "chemistry-organic", title: "Organic", subject: "chemistry" },
+    { slug: "algebraic-expressions", title: "Algebraic Expressions", preview: true },
+    { slug: "laws-of-indices", title: "Laws of Indices", preview: true },
+    { slug: "biology-cell-structure", title: "Cell Structure", preview: true },
+  ];
+  assert.deepEqual(nextLessonInSubject(lessons, "physics-atomic", { subject: "physics" }), { subject: "physics", next: { slug: "physics-waves", title: "Waves" } });
+  assert.deepEqual(nextLessonInSubject(lessons, "physics-waves", { subject: "physics" }), { subject: "physics", next: { slug: "physics-atomic", title: "Atomic" } });
+  assert.equal(nextLessonInSubject(lessons, "chemistry-organic", { subject: "chemistry" }).next, null);
+  assert.deepEqual(nextLessonInSubject(lessons, "algebraic-expressions", { preview: true }).next, { slug: "laws-of-indices", title: "Laws of Indices" });
+  assert.deepEqual(nextLessonInSubject(lessons, "laws-of-indices", { preview: true }).next, { slug: "algebraic-expressions", title: "Algebraic Expressions" });
+  // a published lesson must not jump to a preview demo
+  assert.equal(nextLessonInSubject(lessons, "physics-atomic", { preview: false, subject: "physics" }).next?.slug, "physics-waves");
 });
