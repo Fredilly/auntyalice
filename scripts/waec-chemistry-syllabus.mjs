@@ -17,14 +17,14 @@ export const WAEC_CHEMISTRY = [
   { section: "Atomic structure and the periodic table", items: [
     { id: "chem-atomic", item: "Atomic structure: protons, neutrons, electrons, isotopes", slug: "chemistry-atomic" },
     { id: "chem-electrons", item: "Electronic configuration and periodicity", slug: "chemistry-atomic" },
-    { id: "chem-periodic", item: "The periodic table: groups, periods, trends", slug: null },
-    { id: "chem-bonding", item: "Chemical bonding: ionic, covalent, metallic", slug: null },
+    { id: "chem-periodic", item: "The periodic table: groups, periods, trends", slug: "chemistry-periodic" },
+    { id: "chem-bonding", item: "Chemical bonding: ionic, covalent, metallic", slug: "chemistry-bonding" },
   ]},
   { section: "Stoichiometry and the mole", items: [
-    { id: "chem-mole", item: "Mole concept, Avogadro constant, molar mass", slug: null },
-    { id: "chem-formulae", item: "Empirical and molecular formulae; percentage composition", slug: null },
-    { id: "chem-equations", item: "Balancing equations and calculations from equations", slug: null },
-    { id: "chem-solutions", item: "Solutions: concentration, molarity, dilution, titration", slug: null },
+    { id: "chem-mole", item: "Mole concept, Avogadro constant, molar mass", slug: "chemistry-mole" },
+    { id: "chem-formulae", item: "Empirical and molecular formulae; percentage composition", slug: "chemistry-mole" },
+    { id: "chem-equations", item: "Balancing equations and calculations from equations", slug: "chemistry-equations" },
+    { id: "chem-solutions", item: "Solutions: concentration, molarity, dilution, titration", slug: "chemistry-solutions" },
   ]},
   { section: "Energy and reaction rates", items: [
     { id: "chem-energetics", item: "Energy changes: exothermic, endothermic, enthalpy", slug: null },
