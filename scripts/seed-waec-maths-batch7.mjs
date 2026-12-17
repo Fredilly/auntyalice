@@ -147,6 +147,10 @@ const LESSONS = [
       { type: "section", heading: "Angles in the same segment", paras: [
         "Two angles standing on the same chord, from the same side of it, are equal. Points on a circle looking at the same chord see it at the same angle.",
       ]},
+            { type: "worked", title: "AB is a diameter. C is on the circle and angle ABC = 35°. Find angle BAC.", steps: [
+        { text: "The angle in a semicircle is a right angle.", math: "\\angle ACB = 90" },
+        { text: "Angles of a triangle add to 180°.", math: "\\angle BAC = 180 - 90 - 35 = 55" },
+      ], answer: "Angle BAC = 55°." },
       { type: "mistakes", items: [
         { wrong: "Assuming the angle in a semicircle is 90 for any chord", why: "The 90 only holds when the chord passes through the centre — that is, when it is a diameter.", right: "Check the chord goes through O before using 90." },
         { wrong: "Treating the tangent as perpendicular to any line", why: "Only the radius to the point of contact is perpendicular.", right: "Draw the radius to the touching point, then use 90." },
