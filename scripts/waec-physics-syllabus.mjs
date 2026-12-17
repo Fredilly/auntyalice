@@ -8,7 +8,7 @@ export const WAEC_PHYSICS = [
     { item: "Fundamental and derived quantities; SI units", slug: "physics-measurement" },
     { item: "Measuring length, mass, time, volume and temperature", slug: "physics-measurement" },
     { item: "Density and relative density", slug: "physics-measurement" },
-    { item: "Dimensions and dimensional analysis", slug: null },
+    { item: "Dimensions and dimensional analysis", slug: "physics-dimensions" },
   ]},
   { section: "Motion", items: [
     { item: "Distance, displacement, speed, velocity and acceleration", slug: "physics-motion" },
@@ -36,7 +36,7 @@ export const WAEC_PHYSICS = [
     { item: "Temperature and thermometers; heat and temperature difference", slug: "physics-heat" },
     { item: "Heat capacity, specific heat capacity, latent heat", slug: "physics-heat" },
     { item: "Change of state: melting, boiling, latent heat", slug: "physics-heat" },
-    { item: "Gas laws: Boyle, Charles, general gas equation", slug: null },
+    { item: "Gas laws: Boyle, Charles, general gas equation", slug: "physics-gas-laws" },
     { item: "Heat transfer: conduction, convection, radiation", slug: "physics-heat-transfer" },
   ]},
   { section: "Waves and sound", items: [
@@ -44,7 +44,7 @@ export const WAEC_PHYSICS = [
     { item: "Sound waves; speed of sound; echoes; resonance", slug: "physics-waves" },
     { item: "Light: reflection, refraction, lenses and mirrors", slug: "physics-light" },
     { item: "Dispersion and colour; optical instruments", slug: "physics-light" },
-    { item: "Electromagnetic waves and their uses", slug: null },
+    { item: "Electromagnetic waves and their uses", slug: "physics-em-waves" },
   ]},
   { section: "Electricity and magnetism", items: [
     { item: "Electrostatics: charges, fields, capacitors", slug: "physics-electrostatics" },
@@ -55,10 +55,10 @@ export const WAEC_PHYSICS = [
     { item: "Transformers and power transmission", slug: "physics-transformers" },
   ]},
   { section: "Modern physics", items: [
-    { item: "Atomic structure, electrons and the nucleus", slug: null },
-    { item: "Radioactivity: types, decay, half-life, uses and hazards", slug: null },
-    { item: "Photoelectric effect and wave–particle duality", slug: null },
-    { item: "Nuclear fission and fusion; energy from the nucleus", slug: null },
+    { item: "Atomic structure, electrons and the nucleus", slug: "physics-atomic" },
+    { item: "Radioactivity: types, decay, half-life, uses and hazards", slug: "physics-radioactivity" },
+    { item: "Photoelectric effect and wave–particle duality", slug: "physics-atomic" },
+    { item: "Nuclear fission and fusion; energy from the nucleus", slug: "physics-radioactivity" },
   ]},
 ];
 
