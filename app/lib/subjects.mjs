@@ -10,6 +10,8 @@ export const SUBJECTS = [
   { id: "mathematics", name: "Mathematics" },
   { id: "english", name: "English Language" },
   { id: "biology", name: "Biology" },
+  { id: "physics", name: "Physics" },
+  { id: "chemistry", name: "Chemistry" },
 ];
 
 /**
@@ -22,7 +24,12 @@ export function subjectOfLesson(lesson) {
 }
 
 export function subjectOf(slug) {
-  return String(slug ?? "").startsWith("english-") ? "english" : "mathematics";
+  const value = String(slug ?? "");
+  if (value.startsWith("english-") || /^(comprehension|summary|vocabulary|essay|letter|speech|report|article)/.test(value)) return "english";
+  if (value.startsWith("biology-") || value === "photosynthesis") return "biology";
+  if (value.startsWith("physics-")) return "physics";
+  if (value.startsWith("chemistry-")) return "chemistry";
+  return "mathematics";
 }
 
 export function subjectName(id) {

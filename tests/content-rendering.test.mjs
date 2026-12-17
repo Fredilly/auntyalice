@@ -75,11 +75,9 @@ test("seeded lessons stage for review instead of approving themselves", () => {
 
 test("the production publisher covers every published lesson", () => {
   const publish = readFileSync("scripts/publish-production-content.mjs", "utf8");
-  const listed = [...publish.matchAll(/slug: "([a-z0-9-]+)"/g)].map((m) => m[1]);
-  for (const slug of [
-    "laws-of-indices", "percentages-and-profit", "simultaneous-equations",
-    "quadratic-equations", "simple-interest", "mean-median-mode",
-  ]) {
-    assert.ok(listed.includes(slug), `publisher omits ${slug}`);
+  // The candidate list is derived from the five WAEC maps, not a hand-maintained slug list.
+  for (const marker of ["WAEC_MATHS", "WAEC_ENGLISH", "WAEC_BIOLOGY", "WAEC_PHYSICS", "WAEC_CHEMISTRY"]) {
+    assert.match(publish, new RegExp(`import \\{ ${marker} \\}`), `publisher omits ${marker}`);
   }
+  assert.match(publish, /item\.slug/);
 });

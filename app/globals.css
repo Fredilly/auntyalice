@@ -525,3 +525,5 @@ footer a, .footer-inner a { max-width: 100%; overflow-wrap: anywhere; }
 .lx-audio-note { font-size: 0.9rem; color: #5A6B67; margin: 4px 0 0; }
 .lx-audio audio { width: 100%; max-width: 420px; }
 .lx-audio-transcript summary { cursor: pointer; font-size: 0.9rem; color: #0F7B6C; }
+.lx-next-lesson{margin:12px 0 0}
+.lx-next-lesson .lx-next{display:inline-flex;align-items:center;text-decoration:none}

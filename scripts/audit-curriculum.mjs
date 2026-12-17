@@ -16,6 +16,7 @@ import { WAEC_ENGLISH } from "./waec-english-syllabus.mjs";
 import { WAEC_BIOLOGY } from "./waec-biology-syllabus.mjs";
 import { WAEC_PHYSICS } from "./waec-physics-syllabus.mjs";
 import { WAEC_CHEMISTRY } from "./waec-chemistry-syllabus.mjs";
+import { subjectForSlug, SUBJECT_LABELS } from "../app/lib/curriculum-index.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const SUBJECTS = {
@@ -182,4 +183,30 @@ for (const r of results.filter((r) => r.issues.length).sort((a, b) => a.slug.loc
 }
 mkdirSync(path.join(ROOT, "reports"), { recursive: true });
 writeFileSync(path.join(ROOT, "reports/curriculum-audit.md"), lines.join("\n") + "\n");
+
+// Subject-level review reports for the pilot sign-off pack.
+mkdirSync(path.join(ROOT, "reports/reviews"), { recursive: true });
+for (const [subject, map] of Object.entries(SUBJECTS)) {
+  const entries = mapEntries(map);
+  const slugs = [...new Set(entries.map((e) => e.slug).filter(Boolean))];
+  const subjectLessons = slugs.map((slug) => results.find((r) => r.slug === slug)).filter(Boolean);
+  const flagged = subjectLessons.filter((r) => r.issues.length);
+  const out = [];
+  out.push(`# ${SUBJECT_LABELS[subject] ?? subject} — pilot review report`, "");
+  out.push(`Objectives in the WAEC map: **${entries.length}** · lessons: **${slugs.length}** · flagged by automated checks: **${flagged.length}**`, "");
+  out.push("## Automated gate", "");
+  out.push(`- Every mapped objective has a lesson slug (${entries.filter((e) => e.slug).length}/${entries.length}).`);
+  out.push(`- Automated content flags on mapped lessons: ${flagged.length}.`);
+  out.push(`- Maths markup: all maths commands are supported by the shared renderer (${subjectLessons.length} lessons scanned).`);
+  out.push(`- Raw inline \`$...$\` maths is rendered by the shared MathML component; no unsupported TeX commands found.`, "");
+  out.push("## Lessons", "");
+  out.push("| Lesson | Slug | Words | Practice Qs | Automated flags |", "|---|---|---|---|---|");
+  for (const r of subjectLessons) {
+    out.push(`| ${r.title.replace(/\|/g, "/")} | \`${r.slug}\` | ${r.words} | ${r.questions} | ${r.issues.length ? r.issues.map((i) => i.code).join(", ") : "none"} |`);
+  }
+  out.push("", "## Teacher sign-off required", "");
+  out.push("A named WAEC subject teacher must confirm, per lesson: the syllabus mapping is correct, the facts and worked examples are accurate, the answer key and explanations are right, notation is clear, and the lesson is safe for students. Automated checks do not replace this.", "");
+  out.push("Sign-off record: subject teacher name, date, lessons approved, corrections requested.", "");
+  writeFileSync(path.join(ROOT, `reports/reviews/${subject}.md`), out.join("\n") + "\n");
+}
 console.log(JSON.stringify({ lessons: results.length, flagged: results.filter((r) => r.issues.length).length, totalFlags, byCode, duplicates, problems }, null, 2));

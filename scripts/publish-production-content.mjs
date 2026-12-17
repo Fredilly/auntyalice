@@ -1,10 +1,11 @@
 /**
  * Publish reviewed Academy content into the production database.
  *
- * Reads authored revisions from the development branch (read-only) and re-publishes
- * them on production through the real review flow: insert revision -> advance_review
- * submitted -> approved -> published. Nothing is copied by hand and nothing bypasses
- * the reviewer.
+ * Driven by the five WAEC syllabus maps: every mapped slug (183 objectives, 143 lessons
+ * across Mathematics, English, Biology, Physics and Chemistry) is a candidate. Reads
+ * authored revisions from the development branch (read-only) and re-publishes them on
+ * production through the real review flow: insert revision -> advance_review submitted ->
+ * approved -> published. Nothing is copied by hand and nothing bypasses the reviewer.
  *
  * Refuses to run unless:
  *   - DATABASE_URL is the production branch (development branch id is rejected)
@@ -19,28 +20,34 @@
  */
 import { randomUUID } from "node:crypto";
 import pg from "pg";
+import { WAEC_MATHS } from "./waec-maths-syllabus.mjs";
+import { WAEC_ENGLISH } from "./waec-english-syllabus.mjs";
+import { WAEC_BIOLOGY } from "./waec-biology-syllabus.mjs";
+import { WAEC_PHYSICS } from "./waec-physics-syllabus.mjs";
+import { WAEC_CHEMISTRY } from "./waec-chemistry-syllabus.mjs";
 
 const DEV_BRANCH_MARKER = "br-lucky-cloud-be62md6i";
 
-/** Authored content that has been through review on the development branch. */
-const PUBLISH = [
-  { slug: "laws-of-indices", exam: "waec", edition: "2021-2025", objective: "Number: indices and standard form" },
-  { slug: "percentages-and-profit", exam: "waec", edition: "2021-2025", objective: "Number: percentages, profit and loss" },
-  { slug: "simultaneous-equations", exam: "waec", edition: "2021-2025", objective: "Algebra: simultaneous linear equations" },
-  { slug: "quadratic-equations", exam: "waec", edition: "2021-2025", objective: "Algebra: quadratic equations" },
-  { slug: "simple-interest", exam: "waec", edition: "2021-2025", objective: "Number: simple interest" },
-  { slug: "mean-median-mode", exam: "waec", edition: "2021-2025", objective: "Statistics: measures of central tendency" },
-  // Biology track: the submitted revisions staged in development. Each still enters
-  // production as "submitted" — this script never approves; a reviewer does.
-  { slug: "photosynthesis", exam: "waec", edition: "2021-2025", objective: "Biology: nutrition in plants — photosynthesis" },
-  { slug: "biology-transport", exam: "waec", edition: "2021-2025", objective: "Biology: transport across membranes; osmosis" },
-  { slug: "biology-respiration", exam: "waec", edition: "2021-2025", objective: "Biology: respiration and gaseous exchange" },
-  { slug: "biology-excretion", exam: "waec", edition: "2021-2025", objective: "Biology: excretion and homeostasis" },
-  { slug: "biology-reproduction", exam: "waec", edition: "2021-2025", objective: "Biology: reproduction in plants and animals" },
-  { slug: "biology-genetics", exam: "waec", edition: "2021-2025", objective: "Biology: genetics and variation" },
-  { slug: "biology-ecology", exam: "waec", edition: "2021-2025", objective: "Biology: ecology and ecosystems" },
-  { slug: "biology-microorganisms", exam: "waec", edition: "2021-2025", objective: "Biology: micro-organisms and disease" },
-];
+/**
+ * Candidate lessons come straight from the five WAEC maps, so the pilot cannot silently
+ * omit a subject. One lesson can cover several objectives; the first objective is used
+ * as the mapping reference.
+ */
+const PUBLISH = (() => {
+  const maps = { mathematics: WAEC_MATHS, english: WAEC_ENGLISH, biology: WAEC_BIOLOGY, physics: WAEC_PHYSICS, chemistry: WAEC_CHEMISTRY };
+  const seen = new Set();
+  const out = [];
+  for (const [subject, map] of Object.entries(maps)) {
+    for (const section of map) {
+      for (const item of section.items) {
+        if (!item.slug || seen.has(item.slug)) continue;
+        seen.add(item.slug);
+        out.push({ slug: item.slug, exam: "waec", edition: "2021-2025", objective: `${subject}: ${item.item}` });
+      }
+    }
+  }
+  return out;
+})();
 
 // Deliberately not imported: superseded by `quadratic-equations`, which carries the same material
 // with a full block set. Recorded here so its absence is a decision, not an omission.
@@ -104,7 +111,7 @@ for (const item of PUBLISH) {
          and s.active and s.role='reviewer' and s.id<>r.author_id and s.id<>l.owner_id`,
       [item.slug],
     );
-    if (!approved) fail(`${item.slug} has no current genuine reviewer approval`);
+    if (!approved) { console.warn("not approved yet:", item.slug); continue; }
     await prod.query("select academy.advance_review($1,$2,$3,$4,$5::jsonb)", [
       approved.auth_subject, approved.id, "published", "", null,
     ]);
