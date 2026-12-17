@@ -14,9 +14,9 @@ export const WAEC_PHYSICS = [
     { item: "Distance, displacement, speed, velocity and acceleration", slug: "physics-motion" },
     { item: "Equations of uniformly accelerated motion", slug: "physics-motion" },
     { item: "Distance–time and velocity–time graphs", slug: "physics-motion" },
-    { item: "Projectile motion", slug: null },
-    { item: "Circular motion and angular speed", slug: null },
-    { item: "Simple harmonic motion", slug: null },
+    { item: "Projectile motion", slug: "physics-projectile" },
+    { item: "Circular motion and angular speed", slug: "physics-circular-motion" },
+    { item: "Simple harmonic motion", slug: "physics-shm" },
   ]},
   { section: "Forces and Newton's laws", items: [
     { item: "Types of force; contact and field forces", slug: "physics-forces" },
@@ -24,8 +24,8 @@ export const WAEC_PHYSICS = [
     { item: "Mass, weight and the gravitational field", slug: "physics-forces" },
     { item: "Friction", slug: "physics-forces" },
     { item: "Momentum and impulse", slug: "physics-forces" },
-    { item: "Equilibrium of forces; resultant and resolution", slug: null },
-    { item: "Moments and conditions for equilibrium", slug: null },
+    { item: "Equilibrium of forces; resultant and resolution", slug: "physics-equilibrium" },
+    { item: "Moments and conditions for equilibrium", slug: "physics-moments" },
   ]},
   { section: "Work, energy, power and machines", items: [
     { item: "Work and energy; conservation of energy", slug: "physics-energy" },
