@@ -8,8 +8,8 @@
  */
 export const WAEC_BIOLOGY = [
   { section: "Diversity of organisms", items: [
-    { id: "bio-living", item: "Characteristics of living organisms", slug: null },
-    { id: "bio-classification", item: "Classification: kingdoms, binomial nomenclature", slug: null },
+    { id: "bio-living", item: "Characteristics of living organisms", slug: "biology-classification" },
+    { id: "bio-classification", item: "Classification: kingdoms, binomial nomenclature", slug: "biology-classification" },
     { id: "bio-viruses", item: "Viruses: structure, reproduction, diseases", slug: "biology-microorganisms" },
     { id: "bio-bacteria", item: "Bacteria: structure, nutrition, economic importance", slug: "biology-microorganisms" },
     { id: "bio-fungi", item: "Fungi: structure, reproduction, uses and harm", slug: "biology-microorganisms" },
@@ -20,14 +20,14 @@ export const WAEC_BIOLOGY = [
   { section: "Form and function", items: [
     { id: "bio-cell", item: "Cell structure and organisation; cell properties", slug: "biology-cell-structure" },
     { id: "bio-transport", item: "Transport across membranes: diffusion, osmosis, active transport", slug: "biology-transport" },
-    { id: "bio-plant-transport", item: "Transport in plants: xylem, phloem, root absorption, transpiration", slug: null },
-    { id: "bio-animal-transport", item: "Transport in animals: blood, circulation, lymphatic system", slug: null },
+    { id: "bio-plant-transport", item: "Transport in plants: xylem, phloem, root absorption, transpiration", slug: "biology-plant-transport" },
+    { id: "bio-animal-transport", item: "Transport in animals: blood, circulation, lymphatic system", slug: "biology-animal-transport" },
     { id: "bio-nutrition-plants", item: "Nutrition in plants: photosynthesis, mineral requirements", slug: "photosynthesis" },
-    { id: "bio-nutrition-animals", item: "Nutrition in animals: dentition, digestion, food substances", slug: null },
+    { id: "bio-nutrition-animals", item: "Nutrition in animals: dentition, digestion, food substances", slug: "biology-animal-nutrition" },
     { id: "bio-respiration", item: "Respiration and gaseous exchange", slug: "biology-respiration" },
     { id: "bio-excretion", item: "Excretion and homeostasis", slug: "biology-excretion" },
-    { id: "bio-coordination", item: "Coordination: nervous system, sense organs, hormones", slug: null },
-    { id: "bio-support", item: "Support and movement: skeleton, muscles, joints", slug: null },
+    { id: "bio-coordination", item: "Coordination: nervous system, sense organs, hormones", slug: "biology-coordination" },
+    { id: "bio-support", item: "Support and movement: skeleton, muscles, joints", slug: "biology-support-movement" },
     { id: "bio-reproduction-plants", item: "Reproduction in plants: flowers, pollination, seeds, fruits", slug: "biology-reproduction" },
     { id: "bio-reproduction-animals", item: "Reproduction in animals and humans; menstrual cycle, growth", slug: "biology-reproduction" },
     { id: "bio-health", item: "Health and disease: pathogens, immunity, drugs, first aid", slug: "biology-microorganisms" },
