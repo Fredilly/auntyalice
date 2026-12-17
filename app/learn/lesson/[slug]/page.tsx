@@ -14,7 +14,7 @@ import { resolveIdentity } from "../../../lib/identity.mjs";
 import { headers } from "next/headers";
 import type { PublishedLesson } from "../../../lib/staff-lesson-repo";
 import { databaseReachable, listLearningLessons } from "../../../lib/public-lessons.mjs";
-import { subjectOfLesson } from "../../../lib/subjects.mjs";
+import { nextLessonInSubject } from "../../../lib/next-lesson.mjs";
 
 export const dynamic = "force-dynamic";
 
@@ -55,18 +55,20 @@ export default async function LessonPage({ params }: {
     );
   }
 
-  // Next lesson within the same subject: only published lessons, so a pilot reader is never
-  // sent to an unreviewed lesson. Falls back to the subject page when this is the only one.
+  // Next lesson within the same subject: published lessons continue to published lessons,
+  // preview demos to preview demos. The same function decides both, so the button can never
+  // carry a learner from reviewed content into an unreviewed lesson.
   let nextLesson: { slug: string; title: string } | null = null;
   let subjectId: string | null = null;
-  if (approved) {
+  if (approved || preview) {
     try {
       const all = await listLearningLessons();
-      const subject = subjectOfLesson({ slug, subject: (approved as { subject?: string | null }).subject, examTracks: approved.examTracks });
-      subjectId = subject;
-      const siblings = all.filter(row => !row.preview && subjectOfLesson(row) === subject);
-      const at = siblings.findIndex(row => row.slug === slug);
-      if (at >= 0 && siblings.length > 1) nextLesson = { slug: siblings[(at + 1) % siblings.length].slug, title: siblings[(at + 1) % siblings.length].title };
+      const plan = nextLessonInSubject(all, slug, {
+        preview: Boolean(preview),
+        subject: (approved ?? preview?.content)?.subject ?? undefined,
+      });
+      subjectId = plan.subject;
+      nextLesson = plan.next;
     } catch { /* the lesson still renders if the sibling list is unavailable */ }
   }
 
