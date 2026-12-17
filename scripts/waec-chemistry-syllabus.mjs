@@ -5,18 +5,18 @@
  */
 export const WAEC_CHEMISTRY = [
   { section: "Separation techniques and laboratory practice", items: [
-    { id: "chem-lab", item: "Laboratory safety, apparatus and basic techniques", slug: null },
-    { id: "chem-separation", item: "Separation techniques: filtration, crystallisation, distillation, chromatography", slug: null },
-    { id: "chem-purity", item: "Criteria of purity; melting and boiling points", slug: null },
+    { id: "chem-lab", item: "Laboratory safety, apparatus and basic techniques", slug: "chemistry-separation" },
+    { id: "chem-separation", item: "Separation techniques: filtration, crystallisation, distillation, chromatography", slug: "chemistry-separation" },
+    { id: "chem-purity", item: "Criteria of purity; melting and boiling points", slug: "chemistry-purity" },
   ]},
   { section: "Particulate nature of matter", items: [
-    { id: "chem-particles", item: "Atoms, molecules, ions; kinetic theory", slug: null },
-    { id: "chem-states", item: "States of matter and changes of state", slug: null },
-    { id: "chem-gas-laws", item: "Gas laws: Boyle, Charles, general gas equation", slug: null },
+    { id: "chem-particles", item: "Atoms, molecules, ions; kinetic theory", slug: "chemistry-matter" },
+    { id: "chem-states", item: "States of matter and changes of state", slug: "chemistry-matter" },
+    { id: "chem-gas-laws", item: "Gas laws: Boyle, Charles, general gas equation", slug: "chemistry-gas-laws" },
   ]},
   { section: "Atomic structure and the periodic table", items: [
-    { id: "chem-atomic", item: "Atomic structure: protons, neutrons, electrons, isotopes", slug: null },
-    { id: "chem-electrons", item: "Electronic configuration and periodicity", slug: null },
+    { id: "chem-atomic", item: "Atomic structure: protons, neutrons, electrons, isotopes", slug: "chemistry-atomic" },
+    { id: "chem-electrons", item: "Electronic configuration and periodicity", slug: "chemistry-atomic" },
     { id: "chem-periodic", item: "The periodic table: groups, periods, trends", slug: null },
     { id: "chem-bonding", item: "Chemical bonding: ionic, covalent, metallic", slug: null },
   ]},

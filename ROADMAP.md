@@ -37,7 +37,7 @@ if a map names a lesson that does not exist.
 | English Language | 32/38 | 6 Oral objectives, blocked on teacher recordings |
 | Biology | 30/30 | — |
 | Physics | 40/40 | — |
-| Chemistry | 0/29 | 29 |
+| Chemistry | 8/29 | 21 |
 
 ## Milestones
 
