@@ -13,9 +13,9 @@ export const WAEC_BIOLOGY = [
     { id: "bio-viruses", item: "Viruses: structure, reproduction, diseases", slug: "biology-microorganisms" },
     { id: "bio-bacteria", item: "Bacteria: structure, nutrition, economic importance", slug: "biology-microorganisms" },
     { id: "bio-fungi", item: "Fungi: structure, reproduction, uses and harm", slug: "biology-microorganisms" },
-    { id: "bio-protists", item: "Protists (Protozoa, algae): features and examples", slug: null },
-    { id: "bio-plants-diversity", item: "Plants: thallophytes, bryophytes, pteridophytes, spermatophytes", slug: null },
-    { id: "bio-animals-diversity", item: "Animals: invertebrates and vertebrates, major phyla", slug: null },
+    { id: "bio-protists", item: "Protists (Protozoa, algae): features and examples", slug: "biology-protists" },
+    { id: "bio-plants-diversity", item: "Plants: thallophytes, bryophytes, pteridophytes, spermatophytes", slug: "biology-plant-diversity" },
+    { id: "bio-animals-diversity", item: "Animals: invertebrates and vertebrates, major phyla", slug: "biology-animal-diversity" },
   ]},
   { section: "Form and function", items: [
     { id: "bio-cell", item: "Cell structure and organisation; cell properties", slug: "biology-cell-structure" },
@@ -37,13 +37,13 @@ export const WAEC_BIOLOGY = [
     { id: "bio-ecofactors", item: "Ecological factors: abiotic and biotic; population estimation", slug: "biology-ecology" },
     { id: "bio-energy-flow", item: "Food chains, webs, trophic levels and energy flow", slug: "biology-ecology" },
     { id: "bio-cycles", item: "Nutrient cycles: carbon, nitrogen, water", slug: "biology-ecology" },
-    { id: "bio-conservation", item: "Conservation and pollution; effects of human activity", slug: null },
+    { id: "bio-conservation", item: "Conservation and pollution; effects of human activity", slug: "biology-conservation" },
   ]},
   { section: "Genetics and evolution", items: [
     { id: "bio-variation", item: "Variation: continuous, discontinuous, causes", slug: "biology-genetics" },
     { id: "bio-heredity", item: "Heredity: monohybrid and test crosses, sex determination", slug: "biology-genetics" },
     { id: "bio-mutation", item: "Mutation and genetic disorders", slug: "biology-genetics" },
-    { id: "bio-adaptation", item: "Adaptation and evolution; natural selection", slug: null },
+    { id: "bio-adaptation", item: "Adaptation and evolution; natural selection", slug: "biology-adaptation-evolution" },
   ]},
 ];
 
