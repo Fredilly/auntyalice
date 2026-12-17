@@ -21,7 +21,10 @@ export type Block =
   | { type: "assignment"; task: string; guidance: string[]; model: { heading: string; text: string }[] }
   | { type: "audio"; src: string; mp3?: string; label: string; note?: string; transcript?: string };
 
-export default function LessonExperience({ slug, blocks, preview = false }: { slug: string; blocks: Block[]; preview?: boolean }) {
+export default function LessonExperience({ slug, blocks, preview = false, nextLesson = null, subjectHref }: {
+  slug: string; blocks: Block[]; preview?: boolean;
+  nextLesson?: { slug: string; title: string } | null; subjectHref?: string;
+}) {
   const practice = useMemo(
     () => blocks.find((b): b is Extract<Block, { type: "practice" }> => b.type === "practice"),
     [blocks],
@@ -298,7 +301,13 @@ export default function LessonExperience({ slug, blocks, preview = false }: { sl
               <div className="lx-done-actions">
                 <button className="lx-next" onClick={() => { navigationPending.current = true; setIndex(0); setChosen(null); setResults([]); }}>Practise again</button>
                 <Link className="lx-link" href={preview ? "/learn/preview" : "/learn/mock"}>{preview ? "Other previews" : "Timed mock"}</Link>
+                {subjectHref && <Link className="lx-link" href={subjectHref}>Subject overview</Link>}
               </div>
+              {nextLesson && (
+                <p className="lx-next-lesson">
+                  <Link className="lx-next" href={`/learn/lesson/${nextLesson.slug}`}>Next lesson: {nextLesson.title}</Link>
+                </p>
+              )}
             </div>
           )}
         </section>

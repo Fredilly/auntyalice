@@ -13,7 +13,8 @@ import { isPublicDemo } from "../../../lib/preview-designation.mjs";
 import { resolveIdentity } from "../../../lib/identity.mjs";
 import { headers } from "next/headers";
 import type { PublishedLesson } from "../../../lib/staff-lesson-repo";
-import { databaseReachable } from "../../../lib/public-lessons.mjs";
+import { databaseReachable, listLearningLessons } from "../../../lib/public-lessons.mjs";
+import { subjectOfLesson } from "../../../lib/subjects.mjs";
 
 export const dynamic = "force-dynamic";
 
@@ -52,6 +53,21 @@ export default async function LessonPage({ params }: {
         <p><a className="text-link" href="/learn">Back to the Academy</a></p>
       </main>
     );
+  }
+
+  // Next lesson within the same subject: only published lessons, so a pilot reader is never
+  // sent to an unreviewed lesson. Falls back to the subject page when this is the only one.
+  let nextLesson: { slug: string; title: string } | null = null;
+  let subjectId: string | null = null;
+  if (approved) {
+    try {
+      const all = await listLearningLessons();
+      const subject = subjectOfLesson({ slug, subject: (approved as { subject?: string | null }).subject, examTracks: approved.examTracks });
+      subjectId = subject;
+      const siblings = all.filter(row => !row.preview && subjectOfLesson(row) === subject);
+      const at = siblings.findIndex(row => row.slug === slug);
+      if (at >= 0 && siblings.length > 1) nextLesson = { slug: siblings[(at + 1) % siblings.length].slug, title: siblings[(at + 1) % siblings.length].title };
+    } catch { /* the lesson still renders if the sibling list is unavailable */ }
   }
 
   const tracks = published && exams.filter(exam => published.examTracks.includes(exam.slug)).map(exam => exam.name);
@@ -94,7 +110,8 @@ export default async function LessonPage({ params }: {
         </section>
       )}
       {Array.isArray((published as { blocks?: unknown })?.blocks) ? (
-        <LessonExperience slug={slug} preview={Boolean(preview)} blocks={(published as unknown as { blocks: Block[] }).blocks} />
+        <LessonExperience slug={slug} preview={Boolean(preview)} blocks={(published as unknown as { blocks: Block[] }).blocks}
+          nextLesson={nextLesson} subjectHref={subjectId ? `/learn/subject/${subjectId}` : undefined} />
       ) : (
         <Practice key={lessonKey} questions={lesson.questions} lessonKey={lessonKey} showAnswers={Boolean(published)} />
       )}
