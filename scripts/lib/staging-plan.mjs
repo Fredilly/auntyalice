@@ -122,3 +122,27 @@ export function verifyConnectionIdentity({ prodUrl, devUrl, prodIdentity, devIde
   }
   return problems;
 }
+
+/**
+ * Staff gate per mode. Reads never require an author or reviewer; staging needs one active
+ * teacher to submit revisions; publishing relies on the per-lesson approval query (an approval
+ * must come from an active reviewer or admin who is neither author nor owner).
+ * Inactive rows are counted so a missing active teacher is diagnosable without guessing.
+ */
+export function staffGateProblems(mode, staff) {
+  const problems = [];
+  if (mode === "stage" && !((staff?.activeTeachers ?? 0) > 0)) {
+    problems.push("production has no active teacher — submitting revisions requires a genuine active teacher account. An administrator cannot submit, and the inactive teacher row must not be re-activated or duplicated without the owner deciding whether it is a real person.");
+  }
+  return problems;
+}
+
+/** Staff summary from rows of { role, active }. */
+export function summariseStaff(rows) {
+  const summary = { activeTeachers: 0, activeReviewers: 0, activeAdmins: 0, inactiveTeachers: 0, inactiveReviewers: 0, inactiveAdmins: 0 };
+  for (const row of rows ?? []) {
+    const key = `${row.active ? "active" : "inactive"}${row.role === "teacher" ? "Teachers" : row.role === "reviewer" ? "Reviewers" : row.role === "admin" ? "Admins" : ""}`;
+    if (Object.hasOwn(summary, key)) summary[key] += 1;
+  }
+  return summary;
+}

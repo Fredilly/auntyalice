@@ -133,3 +133,48 @@ Only published revisions and the six designated public demos resolve publicly.
    only blocker to staging the 142 lessons; the tooling and identity guards are tested.
 2. **Academic sign-off** — the five PDF packs need teacher review before batch approval. Approval
    and publication remain human decisions.
+
+## 8 · Production staff gate (17 Dec 2026)
+
+Production was reported through Neon as: 80 lessons (79 awaiting review, 1 published),
+1 active administrator, 1 inactive teacher, 0 active reviewers. The staging script stopped at its
+pre-check because it required an active teacher and an active reviewer before any mode ran.
+
+Changes:
+
+- `--dry-run` is read-only and now runs with any staff configuration; it prints staff counts
+  (active **and** inactive), the 143-slug reconciliation (`mappedPresent`, `mappedMissing`), the
+  plan and the unmapped legacy list. No account is created, activated or changed.
+- `--stage` requires one active teacher (the SQL function only accepts a submission from an
+  active `teacher` who owns the lesson and authored the revision). It no longer requires a
+  reviewer; the reviewer is only needed at approval/publish time.
+- `--publish` accepts approvals from an active `reviewer` **or** active `admin` who is neither
+  author nor owner (matching `advance_review()`); unapproved lessons are skipped so subjects can
+  publish independently.
+- `scripts/reconcile-content.mjs` adds `staffProfile`: role, active, `subject_kind`
+  (`staff-prefixed` / `bare` / `dev/test`), lessons owned, published owned and revisions authored
+  — enough to spot duplicate provisioning rows without printing identities.
+
+### Safest resolution for the missing active teacher
+
+The SQL guard is intentional: submission requires an active teacher; approval requires an
+independent active reviewer or admin. No row may be fabricated, and reactivating or duplicating an
+account is an owner decision.
+
+1. Run the read-only reconciliation to confirm who the inactive teacher is:
+   `node scripts/reconcile-content.mjs` (or `publish-production-content.mjs --dry-run`).
+   - If the inactive teacher is **`staff-prefixed`** and owns/authoried the existing lessons, it is
+     the real teacher identity whose access lapsed: with owner authorisation, re-activate that
+     same row (`update academy.staff set active = true where id = ...`) — no new account, no
+     duplicate. Then `--stage` works.
+   - If the inactive teacher is **`bare`** (the owner-document duplicate `fredilly@gmail.com`
+     created before the `staff:` admin row): do **not** re-activate it as the author. Add one
+     genuine teacher row for the serving subject teacher with their real school email
+     (`on conflict (auth_subject) do nothing`, never a second row for an existing address).
+     Leave the old row inactive; it still owns the 79 old lessons and must not be deleted.
+2. **Review independence.** The single active admin can technically approve (schema allows it),
+   but if the inactive teacher is the same human, admin approval of those 79 lessons would be
+   self-review. For genuine independent academic approval, provision one real reviewer (a WAEC
+   subject teacher with a real email, role `reviewer`, active) for sign-off of the packs.
+3. After the staff decision, run the three staging commands (`--dry-run`, `--stage`, `--dry-run`)
+   described in section 4. Nothing in this repository changes permissions itself.
