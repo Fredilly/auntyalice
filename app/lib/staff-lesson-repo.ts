@@ -9,6 +9,8 @@ import {
   listReviewQueue, listLessonRecords, requireActiveTeacher, transitionLesson, withTransaction,
 } from "./lesson-storage.mjs";
 import { workspaceUnavailable, type ExamTrack, type LessonBlock, type LessonDraft, type SyllabusMapping } from "./staff-workspace.mjs";
+import { lessonFlags } from "./review-queue.mjs";
+import { subjectForSlug } from "./curriculum-index.mjs";
 
 export { getLesson, listLessonsForStaff, renameLesson, saveDraft, transitionLesson } from "./lesson-storage.mjs";
 
@@ -36,6 +38,11 @@ export interface ReviewQueueLesson extends LessonSummary {
   submittedAt: string;
   examTracks: LessonDraft["examTracks"];
   summary: string;
+  revisionId: string;
+  authorId: string;
+  ownerId: string;
+  subject: string;
+  flags: { code: string; label: string }[];
 }
 
 export interface PublishedLesson extends LessonDraft {
@@ -172,6 +179,8 @@ export const staffLessons: LessonRepository = {
     return rows.map(row => ({
       id: row.id, title: row.title, state: row.state, submittedAt: row.submitted_at.toISOString(),
       examTracks: row.exam_tracks ?? row.mapped_exams, summary: notesText(row.notes).split(/\n\s*\n/, 1)[0],
+      revisionId: row.revision_id, authorId: row.author_id, ownerId: row.owner_id,
+      subject: subjectForSlug(row.lesson_slug ?? ""), flags: lessonFlags({ blocks: row.blocks, questions: row.questions }),
     }));
   }),
   transition: (actor, lesson, action, decision) => run(async db => {

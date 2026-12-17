@@ -93,3 +93,71 @@ export async function getPublishedLesson(repository, slug) {
   if (!result.ok || result.value.state !== "published" || result.value.slug !== slug) return null;
   return result.value;
 }
+
+
+export const MAX_BATCH_REVIEW = 50;
+
+/**
+ * Apply the same decision to several lessons in one request. Each lesson still runs the full
+ * independent-reviewer and revision checks, and each transition writes its own review event.
+ * The response reports per-lesson outcomes; a failure on one lesson never hides the rest.
+ */
+export async function handleBatchReview(request, repository, actor = null) {
+  if (!actor) return json({ error: "Staff session required." }, 401);
+  if (!requireRole(actor, reviewRoles)) return json({ error: "Only reviewers and administrators can make review decisions." }, 403);
+
+  const mediaType = request.headers.get("content-type")?.split(";")[0].trim().toLowerCase();
+  if (mediaType !== "application/json") return json({ error: "Expected application/json." }, 415);
+  const body = await request.json().catch(() => null);
+  const action = body?.action;
+  if (action !== "approve" && action !== "publish") {
+    return json({ error: "Choose approve or publish for the batch." }, 400);
+  }
+  const items = Array.isArray(body?.items) ? body.items : [];
+  if (items.length === 0) return json({ error: "Select at least one lesson." }, 400);
+  if (items.length > MAX_BATCH_REVIEW) return json({ error: `Select at most ${MAX_BATCH_REVIEW} lessons at a time.` }, 400);
+  const ids = items.map((item) => (typeof item?.id === "string" ? item.id : ""));
+  if (ids.some((id) => !id) || new Set(ids).size !== ids.length) {
+    return json({ error: "Each selected lesson must have one unique ID." }, 400);
+  }
+
+  let approval;
+  if (action === "approve") {
+    approval = Object.fromEntries(Object.keys(reviewChecklist).map((key) => [key, body.approval?.[key] === true]));
+    if (!isReviewComplete(approval)) return json({ error: "Complete all five checklist items before approving." }, 400);
+  }
+
+  const results = [];
+  for (const item of items) {
+    const id = item.id;
+    const revisionId = typeof item.revisionId === "string" ? item.revisionId : "";
+    try {
+      const found = await repository.get(actor, id);
+      if (!found.ok) {
+        results.push({ id, ok: false, status: found.status, error: found.error });
+        continue;
+      }
+      const lesson = found.value;
+      const decision = { revisionId };
+      if (action === "approve") decision.approval = approval;
+      const allowed = validateReviewDecision(actor, lesson, action, decision);
+      if (!allowed.ok) {
+        results.push({ id, ok: false, status: allowed.status, error: allowed.error });
+        continue;
+      }
+      const updated = await repository.transition(actor, lesson, action, decision);
+      results.push(updated.ok
+        ? { id, ok: true, state: updated.value.state }
+        : { id, ok: false, status: updated.status, error: updated.error });
+    } catch {
+      results.push({ id, ok: false, status: 503, error: "The decision could not be recorded. Try again." });
+    }
+  }
+
+  return json({
+    action,
+    succeeded: results.filter((result) => result.ok).length,
+    failed: results.filter((result) => !result.ok).length,
+    results,
+  });
+}
