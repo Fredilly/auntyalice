@@ -47,12 +47,12 @@ export const WAEC_PHYSICS = [
     { item: "Electromagnetic waves and their uses", slug: null },
   ]},
   { section: "Electricity and magnetism", items: [
-    { item: "Electrostatics: charges, fields, capacitors", slug: null },
-    { item: "Current, potential difference, resistance and Ohm's law", slug: null },
-    { item: "Resistors in series and parallel; internal resistance", slug: null },
-    { item: "Work, power and energy in electric circuits", slug: null },
-    { item: "Magnetic fields and electromagnets; motors and generators", slug: null },
-    { item: "Transformers and power transmission", slug: null },
+    { item: "Electrostatics: charges, fields, capacitors", slug: "physics-electrostatics" },
+    { item: "Current, potential difference, resistance and Ohm's law", slug: "physics-current" },
+    { item: "Resistors in series and parallel; internal resistance", slug: "physics-current" },
+    { item: "Work, power and energy in electric circuits", slug: "physics-current" },
+    { item: "Magnetic fields and electromagnets; motors and generators", slug: "physics-magnetism" },
+    { item: "Transformers and power transmission", slug: "physics-transformers" },
   ]},
   { section: "Modern physics", items: [
     { item: "Atomic structure, electrons and the nucleus", slug: null },
