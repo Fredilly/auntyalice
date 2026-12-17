@@ -1,0 +1,40 @@
+{
+  "generatedAt": "2026-12-17T09:47:35.964Z",
+  "subjects": [
+    {
+      "subject": "mathematics",
+      "objectives": 46,
+      "lessons": 46,
+      "missing": 0,
+      "pdf": "reports/review-packs/mathematics-review-pack.pdf"
+    },
+    {
+      "subject": "english",
+      "objectives": 38,
+      "lessons": 33,
+      "missing": 0,
+      "pdf": "reports/review-packs/english-review-pack.pdf"
+    },
+    {
+      "subject": "biology",
+      "objectives": 30,
+      "lessons": 20,
+      "missing": 0,
+      "pdf": "reports/review-packs/biology-review-pack.pdf"
+    },
+    {
+      "subject": "physics",
+      "objectives": 40,
+      "lessons": 22,
+      "missing": 0,
+      "pdf": "reports/review-packs/physics-review-pack.pdf"
+    },
+    {
+      "subject": "chemistry",
+      "objectives": 29,
+      "lessons": 22,
+      "missing": 0,
+      "pdf": "reports/review-packs/chemistry-review-pack.pdf"
+    }
+  ]
+}
