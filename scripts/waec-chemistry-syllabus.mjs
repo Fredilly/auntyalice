@@ -1,0 +1,55 @@
+/**
+ * WAEC Chemistry syllabus, as sections and items, mapped to the lesson that teaches each
+ * (null where nothing does yet). First pass from the published WAEC Chemistry structure —
+ * a checklist for reviewers, to be corrected by a chemistry teacher.
+ */
+export const WAEC_CHEMISTRY = [
+  { section: "Separation techniques and laboratory practice", items: [
+    { id: "chem-lab", item: "Laboratory safety, apparatus and basic techniques", slug: null },
+    { id: "chem-separation", item: "Separation techniques: filtration, crystallisation, distillation, chromatography", slug: null },
+    { id: "chem-purity", item: "Criteria of purity; melting and boiling points", slug: null },
+  ]},
+  { section: "Particulate nature of matter", items: [
+    { id: "chem-particles", item: "Atoms, molecules, ions; kinetic theory", slug: null },
+    { id: "chem-states", item: "States of matter and changes of state", slug: null },
+    { id: "chem-gas-laws", item: "Gas laws: Boyle, Charles, general gas equation", slug: null },
+  ]},
+  { section: "Atomic structure and the periodic table", items: [
+    { id: "chem-atomic", item: "Atomic structure: protons, neutrons, electrons, isotopes", slug: null },
+    { id: "chem-electrons", item: "Electronic configuration and periodicity", slug: null },
+    { id: "chem-periodic", item: "The periodic table: groups, periods, trends", slug: null },
+    { id: "chem-bonding", item: "Chemical bonding: ionic, covalent, metallic", slug: null },
+  ]},
+  { section: "Stoichiometry and the mole", items: [
+    { id: "chem-mole", item: "Mole concept, Avogadro constant, molar mass", slug: null },
+    { id: "chem-formulae", item: "Empirical and molecular formulae; percentage composition", slug: null },
+    { id: "chem-equations", item: "Balancing equations and calculations from equations", slug: null },
+    { id: "chem-solutions", item: "Solutions: concentration, molarity, dilution, titration", slug: null },
+  ]},
+  { section: "Energy and reaction rates", items: [
+    { id: "chem-energetics", item: "Energy changes: exothermic, endothermic, enthalpy", slug: null },
+    { id: "chem-rates", item: "Rates of reaction and factors affecting them", slug: null },
+    { id: "chem-equilibrium", item: "Chemical equilibrium and Le Chatelier's principle", slug: null },
+  ]},
+  { section: "Acids, bases and salts", items: [
+    { id: "chem-acids", item: "Acids and bases: properties, pH, indicators", slug: null },
+    { id: "chem-salts", item: "Salts: preparation, solubility, hydrolysis", slug: null },
+    { id: "chem-buffer", item: "Buffers and standard solutions", slug: null },
+  ]},
+  { section: "Redox, electrochemistry and organic chemistry", items: [
+    { id: "chem-redox", item: "Oxidation and reduction; redox reactions", slug: null },
+    { id: "chem-electrolysis", item: "Electrolysis and electrochemical cells", slug: null },
+    { id: "chem-organic", item: "Hydrocarbons: alkanes, alkenes, alkynes", slug: null },
+    { id: "chem-functional", item: "Functional groups: alcohols, acids, esters, polymers", slug: null },
+    { id: "chem-fuels", item: "Fuels, combustion and environmental effects", slug: null },
+  ]},
+  { section: "Metals, non-metals and industrial chemistry", items: [
+    { id: "chem-metals", item: "Metals: reactivity series, extraction, alloys, corrosion", slug: null },
+    { id: "chem-nonmetals", item: "Non-metals: nitrogen, oxygen, sulphur, chlorine and their compounds", slug: null },
+    { id: "chem-water", item: "Water, hardness and purification", slug: null },
+    { id: "chem-industry", item: "Industrial processes: Haber, Contact, Solvay; environmental chemistry", slug: null },
+  ]},
+];
+
+export const CHEMISTRY_TOTAL = WAEC_CHEMISTRY.reduce((n, s) => n + s.items.length, 0);
+export const CHEMISTRY_COVERED = WAEC_CHEMISTRY.reduce((n, s) => n + s.items.filter((i) => i.slug).length, 0);

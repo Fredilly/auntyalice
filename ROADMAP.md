@@ -19,6 +19,26 @@ ordered around that fact.
 
 ---
 
+## Curriculum completion standard
+
+A subject is measured against its WAEC syllabus map (`scripts/waec-<subject>-syllabus.mjs`), never
+against its own lesson count. `node scripts/curriculum-status.mjs` prints the table and exits 1
+if a map names a lesson that does not exist.
+
+**A subject is finished when all three hold:**
+1. **Written** — every item in the map has a lesson slug (100%).
+2. **Map validated** — a subject teacher has signed off the map itself; until then it is a
+   first-pass reading of the WAEC structure.
+3. **Published** — those lessons are approved and published in production, not just submitted.
+
+| Subject | Written | Remaining |
+|---|---|---|
+| Mathematics | 46/46 | — |
+| English Language | 32/38 | 6 Oral objectives, blocked on teacher recordings |
+| Biology | 18/30 | 12 |
+| Physics | 14/39 | 25 |
+| Chemistry | 0/29 | 29 |
+
 ## Milestones
 
 ### M0 · Foundation — *complete*
