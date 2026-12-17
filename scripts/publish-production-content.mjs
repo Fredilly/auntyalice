@@ -27,7 +27,7 @@ import { WAEC_ENGLISH } from "./waec-english-syllabus.mjs";
 import { WAEC_BIOLOGY } from "./waec-biology-syllabus.mjs";
 import { WAEC_PHYSICS } from "./waec-physics-syllabus.mjs";
 import { WAEC_CHEMISTRY } from "./waec-chemistry-syllabus.mjs";
-import { planStaging, summarisePlan, verifyConnectionIdentity } from "./lib/staging-plan.mjs";
+import { neonEndpointOf, planStaging, summarisePlan, verifyConnectionIdentity } from "./lib/staging-plan.mjs";
 
 const DEV_BRANCH_MARKER = "br-lucky-cloud-be62md6i";
 
@@ -83,9 +83,14 @@ async function identityOf(client) {
     select current_database() as db, current_user as usr,
            coalesce(host(inet_server_addr()), 'pooled') as server`);
   let system = null;
+  let branch = null;
   try { system = (await client.query("select system_identifier::text as id from pg_control_system()")).rows[0]?.id ?? null; } catch { /* managed role may lack this */ }
+  for (const setting of ["neon.branch_id", "neon.branch"]) {
+    try { branch = (await client.query("select nullif(current_setting($1, true), '') as b", [setting])).rows[0]?.b ?? branch; } catch { /* not exposed on this role */ }
+    if (branch) break;
+  }
   const tables = (await client.query("select table_schema || '.' || table_name as t from information_schema.tables where table_schema = 'academy'")).rows.map((r) => r.t);
-  return { ...row, system, tables };
+  return { ...row, system, branch, tables };
 }
 
 const prodIdentity = await identityOf(prod);
@@ -100,8 +105,8 @@ if (teacher.auth_subject === reviewer) fail("author and reviewer are the same id
 
 console.log(JSON.stringify({
   mode: MODE,
-  production: { database: prodIdentity.db, role: prodIdentity.usr, server: prodIdentity.server, schemaTables: prodIdentity.tables.length, masked: mask(prodUrl) },
-  development: { database: devIdentity.db, role: devIdentity.usr, server: devIdentity.server, schemaTables: devIdentity.tables.length, masked: mask(devUrl) },
+  production: { database: prodIdentity.db, role: prodIdentity.usr, server: prodIdentity.server, neonEndpoint: neonEndpointOf(prodUrl), branch: prodIdentity.branch ?? "not reported", sameClusterSystemId: prodIdentity.system === devIdentity.system, schemaTables: prodIdentity.tables.length, masked: mask(prodUrl) },
+  development: { database: devIdentity.db, role: devIdentity.usr, server: devIdentity.server, neonEndpoint: neonEndpointOf(devUrl), branch: devIdentity.branch ?? "not reported", schemaTables: devIdentity.tables.length, masked: mask(devUrl) },
   staff: { activeTeachers: (await prod.query("select count(*)::int n from academy.staff where active and role='teacher'")).rows[0].n,
            activeReviewers: (await prod.query("select count(*)::int n from academy.staff where active and role='reviewer'")).rows[0].n },
 }, null, 2));
