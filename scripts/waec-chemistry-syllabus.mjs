@@ -39,15 +39,15 @@ export const WAEC_CHEMISTRY = [
   { section: "Redox, electrochemistry and organic chemistry", items: [
     { id: "chem-redox", item: "Oxidation and reduction; redox reactions", slug: "chemistry-redox" },
     { id: "chem-electrolysis", item: "Electrolysis and electrochemical cells", slug: "chemistry-electrolysis" },
-    { id: "chem-organic", item: "Hydrocarbons: alkanes, alkenes, alkynes", slug: null },
-    { id: "chem-functional", item: "Functional groups: alcohols, acids, esters, polymers", slug: null },
-    { id: "chem-fuels", item: "Fuels, combustion and environmental effects", slug: null },
+    { id: "chem-organic", item: "Hydrocarbons: alkanes, alkenes, alkynes", slug: "chemistry-organic" },
+    { id: "chem-functional", item: "Functional groups: alcohols, acids, esters, polymers", slug: "chemistry-functional" },
+    { id: "chem-fuels", item: "Fuels, combustion and environmental effects", slug: "chemistry-fuels" },
   ]},
   { section: "Metals, non-metals and industrial chemistry", items: [
-    { id: "chem-metals", item: "Metals: reactivity series, extraction, alloys, corrosion", slug: null },
-    { id: "chem-nonmetals", item: "Non-metals: nitrogen, oxygen, sulphur, chlorine and their compounds", slug: null },
-    { id: "chem-water", item: "Water, hardness and purification", slug: null },
-    { id: "chem-industry", item: "Industrial processes: Haber, Contact, Solvay; environmental chemistry", slug: null },
+    { id: "chem-metals", item: "Metals: reactivity series, extraction, alloys, corrosion", slug: "chemistry-metals" },
+    { id: "chem-nonmetals", item: "Non-metals: nitrogen, oxygen, sulphur, chlorine and their compounds", slug: "chemistry-nonmetals" },
+    { id: "chem-water", item: "Water, hardness and purification", slug: "chemistry-water-industry" },
+    { id: "chem-industry", item: "Industrial processes: Haber, Contact, Solvay; environmental chemistry", slug: "chemistry-water-industry" },
   ]},
 ];
 
