@@ -375,3 +375,34 @@ ul.staff-alert {
 .lesson-preview h3 { font-size: 17px; margin: 16px 0 6px; }
 .lesson-preview .lx-mistake { border-left: 4px solid #FF6B2C; padding: 6px 12px; margin: 8px 0; background: #FFF8F3; }
 .lesson-preview .lx-answer { background: #F4FBF9; border-left: 4px solid #0F7B6C; padding: 8px 12px; }
+
+/* Review queue filters and batch actions */
+.staff-button {
+  min-height: 44px;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--blue, #0F7B6C);
+  border-radius: 10px;
+  background: var(--blue, #0F7B6C);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.staff-button-secondary { background: #fff; color: #0F7B6C; }
+.staff-button:disabled { opacity: 0.55; cursor: not-allowed; }
+.review-summary { margin: 0 0 1rem; color: #40545a; }
+.review-filters { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: end; }
+.review-filters label { display: grid; gap: 0.25rem; font-size: 0.9rem; min-width: 10rem; }
+.review-filters select, .review-filters input { min-height: 44px; padding: 0.4rem 0.6rem; border: 1px solid #CFD8DC; border-radius: 10px; font: inherit; }
+.review-queue-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.review-check-all { font-weight: 500; }
+.review-batch { border: 1px solid #E6EDF0; border-radius: 12px; padding: 0.75rem 1rem; margin: 0.75rem 0 1rem; background: #F7FBFA; }
+.review-batch fieldset { border: 0; padding: 0; margin: 0.5rem 0; display: grid; gap: 0.25rem; }
+.review-batch-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0; }
+.review-check { display: flex; gap: 0.5rem; align-items: center; min-height: 40px; }
+.review-list { list-style: none; padding: 0; }
+.review-list .staff-review-item { display: grid; grid-template-columns: 2rem 1fr; gap: 0.5rem; align-items: start; border-top: 1px solid #E6EDF0; }
+.review-selected { background: #F4FBF9; }
+.review-flags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.review-flag { display: inline-block; padding: 0.15rem 0.55rem; border-radius: 999px; background: #FFF1E6; color: #9A3E08; font-size: 0.8rem; font-weight: 600; }
+.review-success { color: #0B6B5C; font-weight: 600; }

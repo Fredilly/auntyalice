@@ -17,3 +17,7 @@ export function handleReviewDecision(
   request: Request, id: string, repository: Pick<typeof staffLessons, "get" | "transition">, actor?: StaffActor | null,
 ): Promise<Response>;
 export function getPublishedLesson(repository: PublicLessonRepository, slug: string): Promise<PublishedLesson | null>;
+
+export function handleBatchReview(
+  request: Request, repository: Pick<typeof staffLessons, "get" | "transition">, actor?: StaffActor | null,
+): Promise<Response>;

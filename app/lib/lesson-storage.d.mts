@@ -34,10 +34,16 @@ export function getLesson(id: string, actor?: StaffActor | null, db?: Queryable)
 export function listLessonRecords(actor: StaffActor, db?: Queryable): Promise<NonNullable<Awaited<ReturnType<typeof getLesson>>>[]>;
 export function listReviewQueue(staffId: string, role: StaffActor["role"], db?: Queryable): Promise<{
   id: string;
+  lesson_slug: string;
+  owner_id: string;
+  revision_id: string;
+  author_id: string;
   title: string;
   state: "submitted" | "approved";
   notes: string | string[] | null;
   exam_tracks: ExamTrack[] | null;
+  blocks: any[] | null;
+  questions: any[] | null;
   submitted_at: Date;
   mapped_exams: ExamTrack[];
 }[]>;

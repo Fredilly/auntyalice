@@ -59,8 +59,10 @@ export async function listLessonRecords(actor, db = database) {
 
 export async function listReviewQueue(staffId, role, db = database) {
   const { rows } = await db.query(`
-    SELECT l.id, coalesce(r.content->>'title', l.slug) AS title, ${state} AS state,
+    SELECT l.id, l.slug AS lesson_slug, l.owner_id, r.id AS revision_id, r.author_id,
+      coalesce(r.content->>'title', l.slug) AS title, ${state} AS state,
       r.content->'notes' AS notes, r.content->'examTracks' AS exam_tracks,
+      r.content->'blocks' AS blocks, r.content->'questions' AS questions,
       (SELECT created_at FROM academy.review_events
        WHERE revision_id = r.id AND action = 'submitted' ORDER BY id DESC LIMIT 1) AS submitted_at,
       ARRAY(SELECT DISTINCT exam FROM academy.syllabus_mappings WHERE revision_id = r.id ORDER BY exam) AS mapped_exams
