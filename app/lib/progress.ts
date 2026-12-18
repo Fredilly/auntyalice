@@ -12,18 +12,12 @@ export type LessonProgress = { seen: number; answers: Record<string, AnswerRecor
 export type DayActivity = { answered: number; correct: number };
 export type ProgressState = { lessons: Record<string, LessonProgress>; lastSlug: string | null; days?: Record<string, DayActivity> };
 
-import { DAILY_GOAL, dailySummary as summariseDays, withActivity } from "./daily.mjs";
-
-export { DAILY_GOAL };
+import { withActivity } from "./daily.mjs";
 
 const KEY = "alice.progress.v1";
 
 /** Stable empty value: identical on server and client, so hydration cannot mismatch. */
 export const EMPTY_STATE: ProgressState = { lessons: {}, lastSlug: null };
-
-export function dailySummary(state: ProgressState, now: Date = new Date(), goal: number = DAILY_GOAL) {
-  return summariseDays(state.days, now, goal);
-}
 
 export function summarise(lesson: LessonProgress | undefined) {
   if (!lesson) return { answered: 0, correct: 0, pct: 0 };

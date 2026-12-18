@@ -1,7 +1,9 @@
 "use client";
+import "./learning-dashboard.css";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { EMPTY_STATE, dailySummary, readProgress, recordVisit, summarise, type ProgressState } from "../lib/progress";
+import { EMPTY_STATE, readProgress, recordVisit, summarise, type ProgressState } from "../lib/progress";
+import { dailySummary } from "../lib/daily.mjs";
 import { saveLessonsForOffline, savedLessonCount } from "../lib/offline";
 import { IconArrow, IconBook, IconCheck, IconClock, IconCloud, IconDoc, IconPlay, IconPulse, IconTarget } from "./icons";
 
@@ -57,7 +59,7 @@ export default function LearningDashboard({ lessons }: Props) {
   );
   const startedCount = lessons.filter((l) => summarise(state.lessons[l.slug]).answered > 0).length;
   const accuracy = totals.answered ? Math.round((totals.correct / totals.answered) * 100) : 0;
-  const daily = dailySummary(state);
+  const daily = dailySummary(state.days);
 
   return (
     <div className="dash">

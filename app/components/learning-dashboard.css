@@ -1,0 +1,5 @@
+.dash-daily{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin-bottom:14px}
+.dash-daily-copy{flex:1 1 240px;min-width:0}
+.dash-daily h2{font-size:1.15rem;letter-spacing:-.02em;margin:4px 0 4px}
+.dash-goal{height:8px;border-radius:999px;background:#F1E8E1;overflow:hidden;margin-top:10px;max-width:340px}
+.dash-goal span{display:block;height:100%;background:var(--orange);border-radius:999px}

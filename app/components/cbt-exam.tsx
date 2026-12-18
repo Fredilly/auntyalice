@@ -1,4 +1,5 @@
 "use client";
+import "./cbt-extra.css";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { InlineProse } from "./math";
