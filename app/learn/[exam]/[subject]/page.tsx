@@ -1,4 +1,26 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+
+export async function generateMetadata({ params }: { params: Promise<{ exam: string; subject: string }> }): Promise<Metadata> {
+  const { exam, subject } = await params;
+  const e = exams.find((x) => x.slug === exam);
+  const s = e ? resolveSubject(e.subjects, subject) : null;
+  if (!e || !s) return { title: "Subject not found", robots: { index: false, follow: false } };
+  const canonical = `/learn/${e.slug}/${slugify(s)}`;
+  const title = `${s} — ${e.name} lessons and practice`;
+  const description = `Free ${e.name} ${s} lessons, explained practice questions and exam-style papers from Alice Academy. No account needed; works on a phone data connection.`;
+  return {
+    title,
+    description,
+    alternates: { canonical },
+    openGraph: {
+      type: "website", title: `${title} | Alice Academy`, description, url: canonical,
+      siteName: "Alice Academy", locale: "en_NG",
+      images: [{ url: "/media/branding/og-default.jpg", width: 1200, height: 630, alt: `Alice Academy ${s} — ${e.name}` }],
+    },
+    twitter: { card: "summary_large_image", title: `${title} | Alice Academy`, description, images: ["/media/branding/og-default.jpg"] },
+  };
+}
 import Link from "next/link";
 import { exams } from "../../../lib/catalog";
 import { resolveSubject } from "../../../lib/subject-aliases.mjs";

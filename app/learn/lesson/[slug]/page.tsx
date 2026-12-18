@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import LessonVideo from "../../../components/lesson-video";
@@ -17,6 +18,61 @@ import { databaseReachable, listLearningLessons } from "../../../lib/public-less
 import { nextLessonInSubject } from "../../../lib/next-lesson.mjs";
 
 export const dynamic = "force-dynamic";
+
+function plainText(value: unknown): string {
+  return String(value ?? "")
+    .replace(/\$([^$]+)\$/g, "$1")
+    .replace(/\\[a-zA-Z]+/g, " ")
+    .replace(/[{}]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function lessonSummary(lesson: { title?: string; notes?: string; blocks?: unknown[] }): string {
+  const blocks = Array.isArray(lesson.blocks) ? lesson.blocks as { type?: string; paras?: string[] }[] : [];
+  const section = blocks.find((block) => block?.type === "section" && Array.isArray(block.paras) && block.paras.length);
+  const body = plainText(section?.paras?.[0] ?? lesson.notes ?? "");
+  const trimmed = body.length > 155 ? `${body.slice(0, 152).trimEnd()}…` : body;
+  return trimmed || `Study ${lesson.title ?? "this lesson"} with worked examples, practice questions and explanations on Alice Academy.`;
+}
+
+/**
+ * Per-lesson title, description, canonical URL and social image. Published lessons are
+ * indexable; preview demos stay out of search until a teacher approves them. A non-public
+ * preview returns a generic title because its page resolves to 404 for visitors.
+ */
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const approved = await getPublishedLesson(publicLessons, slug).catch(() => null);
+  const preview = approved ? undefined : previewLessons.find((row) => row.slug === slug && isPublicDemo(slug));
+  const lesson = (approved ?? preview?.content) as { title?: string; notes?: string; blocks?: unknown[] } | undefined;
+  if (!lesson) return { title: "Lesson not found", robots: { index: false, follow: false } };
+
+  const title = lesson.title ?? slug;
+  const description = lessonSummary(lesson);
+  const canonical = `/learn/lesson/${slug}`;
+  return {
+    title: `${title} — WAEC lesson`,
+    description,
+    alternates: { canonical },
+    ...(approved ? {} : { robots: { index: false, follow: true } }),
+    openGraph: {
+      type: "article",
+      title: `${title} | Alice Academy`,
+      description,
+      url: canonical,
+      siteName: "Alice Academy",
+      locale: "en_NG",
+      images: [{ url: "/media/branding/og-default.jpg", width: 1200, height: 630, alt: `${title} — Alice Academy` }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | Alice Academy`,
+      description,
+      images: ["/media/branding/og-default.jpg"],
+    },
+  };
+}
 
 export default async function LessonPage({ params }: {
   params: Promise<{ slug: string }>;

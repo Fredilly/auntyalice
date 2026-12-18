@@ -4,9 +4,10 @@ import Header from "./components/header";
 import BrandMark from "./components/brand-mark";
 import OfflineReady from "./components/offline-ready";
 import "./globals.css";
-const site = process.env.NEXT_PUBLIC_SITE_URL || "https://auntyalice.fredilly.workers.dev";
+const site = process.env.NEXT_PUBLIC_SITE_URL || "https://auntyalice.school";
 export const metadata:Metadata={
   metadataBase:new URL(site),
+  applicationName:"Alice Academy",
   title:{default:"Aunty Alice Schools",template:"%s | Aunty Alice"},
   description:"Primary, secondary and open learning in Mararaba, Nasarawa, Nigeria.",
   icons:{icon:[{url:"/media/branding/favicon.svg",type:"image/svg+xml"}]},
