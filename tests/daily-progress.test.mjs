@@ -80,7 +80,7 @@ test("daily mix is capped at 10 mixed questions and the dashboard shows a local 
   assert.match(revision, /const DAILY_MIX = 10;/);
   assert.match(revision, /buildPracticePaper\(all, DAILY_MIX\)/);
   const dash = readFileSync("app/components/learning-dashboard.tsx", "utf8");
-  assert.match(dash, /dailySummary\(state\)/);
+  assert.match(dash, /dailySummary\(state\.days\)/);
   assert.match(dash, /role="progressbar"/);
   assert.match(dash, /href="\/learn\/revision\?topics=all"/);
   const progress = readFileSync("app/lib/progress.ts", "utf8");
