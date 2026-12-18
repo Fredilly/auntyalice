@@ -84,5 +84,6 @@ test("daily mix is capped at 10 mixed questions and the dashboard shows a local 
   assert.match(dash, /role="progressbar"/);
   assert.match(dash, /href="\/learn\/revision\?topics=all"/);
   const progress = readFileSync("app/lib/progress.ts", "utf8");
-  assert.match(progress, /state\.days = withActivity\(state\.days, now, results\)/);
+  assert.match(progress, /state\.days = addActivity\(state\.days, now, results\)/);
+  assert.doesNotMatch(progress, /from "\.\/daily\.mjs"/);
 });
