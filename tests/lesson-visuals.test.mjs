@@ -33,7 +33,6 @@ test("interactive labs are lazy chunks, not part of the common lesson bundle", (
     assert.ok(lesson.includes(`const ${name} = dynamic(() => import("./`) || lesson.includes(`${name} = dynamic(() => import("./`), `${name} is not a dynamic import`);
     assert.doesNotMatch(lesson, new RegExp(`^import ${name} from`, "m"), `${name} is still statically imported`);
   }
-  assert.match(lesson, /ssr: false/);
   assert.match(lesson, /loading: loadingLab/);
 });
 

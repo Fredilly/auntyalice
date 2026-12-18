@@ -10,12 +10,12 @@ import { IconCheck, IconTarget } from "./icons";
 // Interactive labs are separate chunks, loaded only when a lesson that uses one is opened,
 // so the common lesson bundle stays inside the 200 KB initial-transfer budget.
 const loadingLab = () => <p className="lx-note">Loading the interactive lab…</p>;
-const CellExplorer = dynamic(() => import("./cell-explorer"), { ssr: false, loading: loadingLab });
-const IndicesExplorer = dynamic(() => import("./indices-explorer"), { ssr: false, loading: loadingLab });
-const PunnettExplorer = dynamic(() => import("./punnett-explorer"), { ssr: false, loading: loadingLab });
-const LeverExplorer = dynamic(() => import("./lever-explorer"), { ssr: false, loading: loadingLab });
-const PhExplorer = dynamic(() => import("./ph-explorer"), { ssr: false, loading: loadingLab });
-const UnitCircleExplorer = dynamic(() => import("./unit-circle-explorer"), { ssr: false, loading: loadingLab });
+const CellExplorer = dynamic(() => import("./cell-explorer"), { loading: loadingLab });
+const IndicesExplorer = dynamic(() => import("./indices-explorer"), { loading: loadingLab });
+const PunnettExplorer = dynamic(() => import("./punnett-explorer"), { loading: loadingLab });
+const LeverExplorer = dynamic(() => import("./lever-explorer"), { loading: loadingLab });
+const PhExplorer = dynamic(() => import("./ph-explorer"), { loading: loadingLab });
+const UnitCircleExplorer = dynamic(() => import("./unit-circle-explorer"), { loading: loadingLab });
 
 /** One reusable lab per priority subject, shown after the section that teaches the idea. */
 const SECTION_VISUALS: Record<string, { heading: string; Visual: ComponentType }> = {
