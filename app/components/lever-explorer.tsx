@@ -1,5 +1,7 @@
 "use client";
 
+import "./visual-lab.css";
+
 import { useState } from "react";
 
 /**
