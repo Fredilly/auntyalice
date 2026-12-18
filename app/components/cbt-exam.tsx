@@ -4,6 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { InlineProse } from "./math";
 import { scorePaper, clockState } from "../lib/cbt-score.mjs";
 import { paperKey, sanitizeSaved } from "../lib/cbt-paper.mjs";
+import { lastAttempt, previousBest, recordAttempt, type Attempt } from "../lib/attempts";
+import { recordAnswers } from "../lib/progress";
 
 /**
  * Timed examination. Everything the student does is saved locally as they go, so a lost
@@ -34,6 +36,8 @@ export default function CbtExam({ questions, minutes = 30, subjectName, chooser,
   const [showMap, setShowMap] = useState(false);
   const [submittedAt, setSubmittedAt] = useState<Date | null>(null);
   const [reason, setReason] = useState("");
+  const [history, setHistory] = useState<{ last: Attempt | null; best: Attempt | null }>({ last: null, best: null });
+  const recorded = useRef(false);
   const tick = useRef<ReturnType<typeof setInterval> | null>(null);
   const deadline = useRef(0);
   // one saved attempt per subject and question set, so papers never resume over each other
@@ -52,6 +56,12 @@ export default function CbtExam({ questions, minutes = 30, subjectName, chooser,
       setSaved({ ...state, ...clean } as Saved);
     } catch {}
   }, []);
+
+  // Attempt history lives on this device only; read after mount so hydration matches the server.
+  useEffect(() => {
+    const subject = subjectName ?? "Mathematics";
+    setHistory({ last: lastAttempt(subject, preview), best: previousBest(subject, preview) });
+  }, [subjectName, preview]);
 
   const persist = useCallback((next: Partial<Saved>) => {
     try { window.localStorage.setItem(KEY, JSON.stringify({ ...next, deadline: deadline.current, left: Math.max(0, Math.ceil((deadline.current - Date.now()) / 1000)), savedAt: Date.now() })); } catch {}
@@ -107,6 +117,26 @@ export default function CbtExam({ questions, minutes = 30, subjectName, chooser,
 
   const result = useMemo(() => (done ? scorePaper(questions, answers) : null), [done, questions, answers]);
 
+  // On submission: save the sitting and, for approved papers only, merge each answered
+  // question into lesson progress. Preview papers never touch approved progress.
+  useEffect(() => {
+    if (!done || !result || recorded.current) return;
+    recorded.current = true;
+    const subject = subjectName ?? "Mathematics";
+    recordAttempt({ subject, total: result.total, correct: result.correct, preview, at: Date.now() });
+    if (!preview) {
+      const bySlug = new Map<string, { id: string; correct: boolean }[]>();
+      for (const q of questions) {
+        const chosen = answers[q.id];
+        if (!Number.isInteger(chosen)) continue; // an unattempted question is not evidence
+        const list = bySlug.get(q.slug) ?? [];
+        list.push({ id: q.id, correct: chosen === q.answer });
+        bySlug.set(q.slug, list);
+      }
+      for (const [slug, list] of bySlug) recordAnswers(slug, list);
+    }
+  }, [done, result, questions, answers, preview, subjectName]);
+
   if (saved && !running && !done) {
     return (
       <section className="cbt-shell">
@@ -130,9 +160,13 @@ export default function CbtExam({ questions, minutes = 30, subjectName, chooser,
     return (
       <section className="cbt-shell">
         {chooser}
+        {preview && <p className="cbt-sample-badge" role="note"><strong>Development sample</strong> · these original questions have not yet passed independent academic review. Your results stay on this device and do not count as approved progress.</p>}
         <h1 className="cbt-title">{subjectName ?? "Mathematics"} {total < 20 ? "topic practice" : "mock examination"}</h1>
         <p className="cbt-note">{total} questions · {minutes} minutes · you may flag questions and return to them. Answers save on this device. You can resume an interrupted paper, but the timer keeps running.</p>
         <p className="cbt-note cbt-soft">Every question comes from a lesson in the Academy, and every answer is explained.</p>
+        {history.last && (
+          <p className="cbt-note cbt-history">Your last sitting: <strong>{history.last.correct}/{history.last.total}</strong> ({history.last.percent}%){history.best && history.best.percent > history.last.percent ? ` · best ${history.best.percent}%` : ""} · saved on this device.</p>
+        )}
         <button className="cbt-primary" onClick={() => { deadline.current = Date.now() + minutes * 60000; setRunning(true); persist({ answers: {}, flags: [], index: 0 }); }}>
           Start timed paper
         </button>
@@ -147,7 +181,7 @@ export default function CbtExam({ questions, minutes = 30, subjectName, chooser,
           <div>
             <p className="cbt-kicker">{reason}</p>
             <h1 className="cbt-title">{result.correct} / {result.total}</h1>
-            {preview && <p className="cbt-note">Preview result · not an official grade</p>}
+            {preview && <p className="cbt-sample-badge" role="note"><strong>Development sample result</strong> · not an official grade; questions are awaiting academic review.</p>}
             <p className="cbt-note">{result.percent}% · {submittedAt?.toLocaleTimeString?.() ?? ""}</p>
           </div>
           <a className="cbt-primary" href="/learn">Back to lessons</a>
@@ -201,6 +235,7 @@ export default function CbtExam({ questions, minutes = 30, subjectName, chooser,
 
   return (
     <section className="cbt-shell cbt-live">
+      {preview && <p className="cbt-sample-badge" role="note"><strong>Development sample</strong> · not yet academically reviewed.</p>}
       <header className="cbt-bar">
         <div className={state === "low" ? "cbt-clock low" : "cbt-clock"} aria-live="polite" aria-label={`${mins} minutes ${secs} seconds remaining`}>
           {mins}:{secs}

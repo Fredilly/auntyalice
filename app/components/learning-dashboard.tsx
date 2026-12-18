@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { EMPTY_STATE, readProgress, recordVisit, summarise, type ProgressState } from "../lib/progress";
+import { EMPTY_STATE, dailySummary, readProgress, recordVisit, summarise, type ProgressState } from "../lib/progress";
 import { saveLessonsForOffline, savedLessonCount } from "../lib/offline";
 import { IconArrow, IconBook, IconCheck, IconClock, IconCloud, IconDoc, IconPlay, IconPulse, IconTarget } from "./icons";
 
@@ -57,6 +57,7 @@ export default function LearningDashboard({ lessons }: Props) {
   );
   const startedCount = lessons.filter((l) => summarise(state.lessons[l.slug]).answered > 0).length;
   const accuracy = totals.answered ? Math.round((totals.correct / totals.answered) * 100) : 0;
+  const daily = dailySummary(state);
 
   return (
     <div className="dash">
@@ -84,6 +85,24 @@ export default function LearningDashboard({ lessons }: Props) {
             <Link prefetch={false} className="dash-btn" href="/learn/diagnostic">Take the diagnostic <IconArrow className="dash-ico" /></Link>
           </>
         )}
+      </section>
+
+      {/* daily habit: local day counts only, no account */}
+      <section className="dash-daily" aria-label="Daily practice goal">
+        <div className="dash-daily-copy">
+          <p className="dash-eyebrow">TODAY&apos;S PRACTICE</p>
+          <h2>{daily.met ? "Goal reached — well done." : `${daily.today} of ${daily.goal} questions`}</h2>
+          <p className="dash-muted">
+            {daily.streak > 0 ? `${daily.streak}-day streak. ` : "Start a streak today. "}
+            Ten questions a day keeps the ideas fresh for the exam.
+          </p>
+          <div className="dash-goal" role="progressbar" aria-valuemin={0} aria-valuemax={daily.goal} aria-valuenow={Math.min(daily.today, daily.goal)} aria-label="Questions answered today">
+            <span style={{ width: `${daily.percent}%` }} />
+          </div>
+        </div>
+        <Link prefetch={false} className="dash-btn" href="/learn/revision?topics=all">
+          {daily.met ? "Keep going" : "Start daily mix"} <IconArrow className="dash-ico" />
+        </Link>
       </section>
 
       {/* real local numbers only */}

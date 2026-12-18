@@ -9,12 +9,21 @@
  */
 export type AnswerRecord = { correct: boolean; at: number };
 export type LessonProgress = { seen: number; answers: Record<string, AnswerRecord>; lastAt: number };
-export type ProgressState = { lessons: Record<string, LessonProgress>; lastSlug: string | null };
+export type DayActivity = { answered: number; correct: number };
+export type ProgressState = { lessons: Record<string, LessonProgress>; lastSlug: string | null; days?: Record<string, DayActivity> };
+
+import { DAILY_GOAL, dailySummary as summariseDays, withActivity } from "./daily.mjs";
+
+export { DAILY_GOAL };
 
 const KEY = "alice.progress.v1";
 
 /** Stable empty value: identical on server and client, so hydration cannot mismatch. */
 export const EMPTY_STATE: ProgressState = { lessons: {}, lastSlug: null };
+
+export function dailySummary(state: ProgressState, now: Date = new Date(), goal: number = DAILY_GOAL) {
+  return summariseDays(state.days, now, goal);
+}
 
 export function summarise(lesson: LessonProgress | undefined) {
   if (!lesson) return { answered: 0, correct: 0, pct: 0 };
@@ -65,6 +74,7 @@ export function recordAnswers(slug: string, results: { id: string; correct: bool
   for (const r of results) answers[r.id] = { correct: r.correct, at: now };
   state.lessons[slug] = { seen: prev.seen, answers, lastAt: now };
   state.lastSlug = slug;
+  state.days = withActivity(state.days, now, results);
   write(state);
 }
 
