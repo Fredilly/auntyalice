@@ -1,22 +1,21 @@
 "use client";
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import CellExplorer from "./cell-explorer";
 import IndicesExplorer from "./indices-explorer";
-import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ComponentType } from "react";
 import { MathBlock, MathInline, InlineProse, Prose } from "./math";
 import { recordAnswers } from "../lib/progress";
 import { sanitizeSvg } from "../lib/sanitize-svg.mjs";
 import { IconCheck, IconTarget } from "./icons";
 
-// The four new subject labs are separate chunks, loaded only when a lesson that uses one is opened.
-// Cell and indices explorers stay statically imported: their pre-hydration fallback is server-rendered
-// and the mobile accessibility gate taps it (they are small enough to keep in the common bundle).
+// The four new subject labs are lazy chunks (React.lazy + Suspense), loaded only when a lesson
+// that uses one is opened. Cell and indices explorers stay statically imported: their
+// pre-hydration fallback is server-rendered and the mobile accessibility gate taps it.
 const loadingLab = () => <p className="lx-note">Loading the interactive lab…</p>;
-const PunnettExplorer = dynamic(() => import("./punnett-explorer"), { loading: loadingLab });
-const LeverExplorer = dynamic(() => import("./lever-explorer"), { loading: loadingLab });
-const PhExplorer = dynamic(() => import("./ph-explorer"), { loading: loadingLab });
-const UnitCircleExplorer = dynamic(() => import("./unit-circle-explorer"), { loading: loadingLab });
+const PunnettExplorer = lazy(() => import("./punnett-explorer"));
+const LeverExplorer = lazy(() => import("./lever-explorer"));
+const PhExplorer = lazy(() => import("./ph-explorer"));
+const UnitCircleExplorer = lazy(() => import("./unit-circle-explorer"));
 
 /** One reusable lab per priority subject, shown after the section that teaches the idea. */
 const SECTION_VISUALS: Record<string, { heading: string; Visual: ComponentType }> = {
@@ -123,7 +122,7 @@ export default function LessonExperience({ slug, blocks, preview = false, nextLe
               {block.math ? <MathBlock tex={block.math} /> : null}
               {block.note ? <Prose className="lx-note" text={block.note} /> : null}
               {slug === "laws-of-indices" && block.heading === "The five laws" && !blocks.some(b => b.type === "demo" && b.kind === "indices") && <IndicesExplorer />}
-              {Visual ? <Visual /> : null}
+              {Visual ? <Suspense fallback={loadingLab()}><Visual /></Suspense> : null}
             </section>
           );
         }

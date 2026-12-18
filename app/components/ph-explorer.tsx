@@ -1,5 +1,7 @@
 "use client";
 
+import "./visual-lab.css";
+
 import { useState } from "react";
 
 /** pH = −log10[H⁺] at 25 °C. Pure water is neutral at pH 7. */

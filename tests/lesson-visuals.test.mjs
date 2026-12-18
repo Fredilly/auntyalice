@@ -30,13 +30,14 @@ test("every priority subject has one reusable, scientifically stated interactive
 test("interactive labs are lazy chunks, not part of the common lesson bundle", () => {
   const lesson = read("app/components/lesson-experience.tsx");
   for (const name of ["PunnettExplorer", "LeverExplorer", "PhExplorer", "UnitCircleExplorer"]) {
-    assert.match(lesson, new RegExp(`const ${name} = dynamic\\(\\(\\) => import\\(\"\\./`), `${name} is not a dynamic import`);
+    assert.match(lesson, new RegExp(`const ${name} = lazy\\(\\(\\) => import\\(\"\\./`), `${name} is not a lazy import`);
     assert.doesNotMatch(lesson, new RegExp(`^import ${name} from`, "m"), `${name} is still statically imported`);
   }
+  assert.match(lesson, /<Suspense fallback=\{loadingLab\(\)\}>/);
+  assert.doesNotMatch(lesson, /from "next\/dynamic"/);
   // Existing explorers keep a server-rendered fallback that the mobile accessibility gate checks.
   assert.match(lesson, /^import CellExplorer from "\.\/cell-explorer";/m);
   assert.match(lesson, /^import IndicesExplorer from "\.\/indices-explorer";/m);
-  assert.match(lesson, /loading: loadingLab/);
 });
 
 test("labs are attached to the section that teaches the idea, on four mapped lessons", () => {

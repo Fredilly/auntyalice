@@ -1,5 +1,7 @@
 "use client";
 
+import "./visual-lab.css";
+
 import { useState } from "react";
 
 /** Unit circle: (x, y) = (cos θ, sin θ); tan θ = sin θ / cos θ, undefined at 90° and 270°. */
