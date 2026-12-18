@@ -1,0 +1,1358 @@
+{
+  "summary": {
+    "mathematics": {
+      "lessons": 46,
+      "withVisual": 27,
+      "withoutVisual": 19,
+      "visualOpportunities": 2,
+      "topOpportunities": [
+        {
+          "slug": "sine-and-cosine-rules",
+          "title": "Sine and Cosine Rules"
+        },
+        {
+          "slug": "pie-charts",
+          "title": "Pie Charts"
+        }
+      ]
+    },
+    "english": {
+      "lessons": 33,
+      "withVisual": 0,
+      "withoutVisual": 33,
+      "visualOpportunities": 16,
+      "topOpportunities": [
+        {
+          "slug": "english-formal-letters",
+          "title": "Formal Letters"
+        },
+        {
+          "slug": "english-informal-letters",
+          "title": "Informal Letters"
+        },
+        {
+          "slug": "english-argumentative-essay",
+          "title": "Argumentative Essays"
+        },
+        {
+          "slug": "english-narrative-essay",
+          "title": "Narrative Essay"
+        },
+        {
+          "slug": "english-descriptive-essay",
+          "title": "Descriptive Essay"
+        },
+        {
+          "slug": "english-expository-essay",
+          "title": "Expository Essay"
+        },
+        {
+          "slug": "english-main-idea",
+          "title": "Reading for the Main Idea"
+        },
+        {
+          "slug": "english-inference",
+          "title": "Inference: Reading What Is Not Said"
+        },
+        {
+          "slug": "english-comprehension-skills",
+          "title": "Comprehension: Grammar, Literary Terms and Recasting"
+        },
+        {
+          "slug": "english-summary-writing",
+          "title": "Summary Writing"
+        },
+        {
+          "slug": "english-summary-technique",
+          "title": "Summary: Selection and Paraphrase"
+        },
+        {
+          "slug": "english-oral-vowels",
+          "title": "Oral English: Pure Vowels and Diphthongs"
+        }
+      ]
+    },
+    "biology": {
+      "lessons": 20,
+      "withVisual": 12,
+      "withoutVisual": 8,
+      "visualOpportunities": 4,
+      "topOpportunities": [
+        {
+          "slug": "biology-animal-nutrition",
+          "title": "Nutrition in Animals: Dentition, Digestion and Food Tests"
+        },
+        {
+          "slug": "biology-respiration",
+          "title": "Respiration: Aerobic and Anaerobic"
+        },
+        {
+          "slug": "biology-coordination",
+          "title": "Coordination: Nervous System and Hormones"
+        },
+        {
+          "slug": "biology-support-movement",
+          "title": "Support and Movement: Skeletons and Muscles"
+        }
+      ]
+    },
+    "physics": {
+      "lessons": 22,
+      "withVisual": 5,
+      "withoutVisual": 17,
+      "visualOpportunities": 16,
+      "topOpportunities": [
+        {
+          "slug": "physics-measurement",
+          "title": "Measurement and Units"
+        },
+        {
+          "slug": "physics-circular-motion",
+          "title": "Circular Motion and Angular Speed"
+        },
+        {
+          "slug": "physics-shm",
+          "title": "Simple Harmonic Motion"
+        },
+        {
+          "slug": "physics-forces",
+          "title": "Forces and Newton's Laws of Motion"
+        },
+        {
+          "slug": "physics-equilibrium",
+          "title": "Equilibrium of Forces: Resultants and Resolution"
+        },
+        {
+          "slug": "physics-moments",
+          "title": "Moments and the Principle of Moments"
+        },
+        {
+          "slug": "physics-energy",
+          "title": "Work, Energy, Power and Machines"
+        },
+        {
+          "slug": "physics-heat",
+          "title": "Heat, Temperature, Heat Capacity and Change of State"
+        },
+        {
+          "slug": "physics-gas-laws",
+          "title": "Gas Laws: Boyle, Charles, Pressure Law and the General Gas Equation"
+        },
+        {
+          "slug": "physics-heat-transfer",
+          "title": "Heat Transfer: Conduction, Convection and Radiation"
+        },
+        {
+          "slug": "physics-light",
+          "title": "Light: Reflection, Refraction, Lenses and the Spectrum"
+        },
+        {
+          "slug": "physics-electrostatics",
+          "title": "Electrostatics: Charges, Fields and Capacitors"
+        }
+      ]
+    },
+    "chemistry": {
+      "lessons": 22,
+      "withVisual": 5,
+      "withoutVisual": 17,
+      "visualOpportunities": 12,
+      "topOpportunities": [
+        {
+          "slug": "chemistry-matter",
+          "title": "Atoms, Molecules, Ions and the Kinetic Theory"
+        },
+        {
+          "slug": "chemistry-gas-laws",
+          "title": "Gas Laws and the Mole of a Gas"
+        },
+        {
+          "slug": "chemistry-periodic",
+          "title": "The Periodic Table: Groups, Periods and Trends"
+        },
+        {
+          "slug": "chemistry-mole",
+          "title": "The Mole Concept, Formulae and Percentage Composition"
+        },
+        {
+          "slug": "chemistry-solutions",
+          "title": "Solutions, Concentration and Titration"
+        },
+        {
+          "slug": "chemistry-equilibrium",
+          "title": "Chemical Equilibrium and Le Chatelier's Principle"
+        },
+        {
+          "slug": "chemistry-acids",
+          "title": "Acids, Bases, pH and Buffers"
+        },
+        {
+          "slug": "chemistry-salts",
+          "title": "Salts: Preparation, Types and Solubility"
+        },
+        {
+          "slug": "chemistry-redox",
+          "title": "Redox Reactions and Oxidation Numbers"
+        },
+        {
+          "slug": "chemistry-electrolysis",
+          "title": "Electrolysis and Electroplating"
+        },
+        {
+          "slug": "chemistry-organic",
+          "title": "Hydrocarbons: Alkanes, Alkenes and Alkynes"
+        },
+        {
+          "slug": "chemistry-functional",
+          "title": "Functional Groups: Alcohols, Acids, Esters and Polymers"
+        }
+      ]
+    }
+  },
+  "rows": [
+    {
+      "subject": "mathematics",
+      "slug": "number-bases",
+      "title": "Number Bases",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "number bases place value works the same way going the other way adding in base 2"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "modular-arithmetic",
+      "title": "Modular Arithmetic",
+      "visuals": 1,
+      "visualTopic": false,
+      "text": "modular arithmetic a modulus is a clock you keep wrapping around"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "fractions-and-decimals",
+      "title": "Fractions and Decimals",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "fractions and decimals a fraction is a division that has not been done yet"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "laws-of-indices",
+      "title": "Laws of Indices",
+      "visuals": 1,
+      "visualTopic": false,
+      "text": "laws of indices what an index means the five laws"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "logarithms",
+      "title": "Logarithms",
+      "visuals": 1,
+      "visualTopic": false,
+      "text": "logarithms a logarithm is an index written the other way round the three laws, and why they work"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "sequences-and-series",
+      "title": "Sequences and Series",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "sequences and series arithmetic: add the same amount each time geometric: multiply by the same amount"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "sets-and-venn-diagrams",
+      "title": "Sets and Venn Diagrams",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "sets and venn diagrams the two operations reading a venn diagram"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "logical-reasoning",
+      "title": "Logical Reasoning",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "logical reasoning a statement is either true or false — nothing else"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "integers-and-rational-numbers",
+      "title": "Integers and Rational Numbers",
+      "visuals": 1,
+      "visualTopic": false,
+      "text": "integers and rational numbers three sets, one inside the other"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "surds",
+      "title": "Surds",
+      "visuals": 1,
+      "visualTopic": false,
+      "text": "surds a surd is a root that never becomes a whole number"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "matrices-and-determinants",
+      "title": "Matrices and Determinants",
+      "visuals": 1,
+      "visualTopic": true,
+      "text": "matrices and determinants a matrix is a rectangle of numbers with rules for combining them"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "ratio-and-proportion",
+      "title": "Ratio and Proportion",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "ratio and proportion a ratio compares parts, not totals the unitary method"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "percentages-and-profit",
+      "title": "Percentages, Profit and Loss",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "percentages, profit and loss a percentage is a fraction over 100 profit is measured against cost"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "simple-interest",
+      "title": "Simple Interest",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "simple interest what interest is the four letters working backwards"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "hire-purchase",
+      "title": "Hire Purchase",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "hire purchase you pay more, in pieces, over time"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "variation",
+      "title": "Variation",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "variation direct variation inverse variation joint variation"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "algebraic-expressions",
+      "title": "Algebraic Expressions",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "algebraic expressions expanding factorising is expanding backwards"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "binary-operations",
+      "title": "Binary Operations",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "binary operations a made-up symbol that comes with its own rule"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "change-of-subject",
+      "title": "Change of Subject",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "change of subject undo in reverse when the variable appears twice"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "simultaneous-equations",
+      "title": "Simultaneous Equations",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "simultaneous equations two equations, two unknowns elimination"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "quadratic-equations",
+      "title": "Quadratic Equations",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "quadratic equations the shape of the equation method 1 — factorising method 2 — the quadratic formula the discriminant"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "linear-inequalities",
+      "title": "Linear Inequalities",
+      "visuals": 1,
+      "visualTopic": true,
+      "text": "linear inequalities an inequality is an equation with a direction"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "algebraic-fractions",
+      "title": "Algebraic Fractions",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "algebraic fractions factorise before you cancel adding fractions"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "functions-and-relations",
+      "title": "Functions and Relations",
+      "visuals": 1,
+      "visualTopic": true,
+      "text": "functions and relations a relation is any pairing; a function pairs each input once"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "mensuration",
+      "title": "Mensuration",
+      "visuals": 2,
+      "visualTopic": true,
+      "text": "mensuration volume and surface area are different questions the solids you must know"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "volume-and-surface-area",
+      "title": "Volume and Surface Area",
+      "visuals": 1,
+      "visualTopic": true,
+      "text": "volume and surface area volume is the space inside; surface area is the paper around it"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "polygons",
+      "title": "Polygons",
+      "visuals": 2,
+      "visualTopic": true,
+      "text": "polygons splitting into triangles the exterior angle shortcut"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "similar-triangles",
+      "title": "Similar Triangles",
+      "visuals": 1,
+      "visualTopic": true,
+      "text": "similar triangles similar means same shape, not same size"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "circle-theorems",
+      "title": "Circle Theorems",
+      "visuals": 2,
+      "visualTopic": true,
+      "text": "circle theorems angle in a semicircle tangent and radius angles in the same segment"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "constructions-and-loci",
+      "title": "Constructions and Loci",
+      "visuals": 1,
+      "visualTopic": true,
+      "text": "constructions and loci a locus is every point that obeys one rule"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "coordinate-geometry",
+      "title": "Coordinate Geometry",
+      "visuals": 1,
+      "visualTopic": true,
+      "text": "coordinate geometry the plane is two number lines crossing"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "trigonometry-sohcahtoa",
+      "title": "Trigonometry: SOHCAHTOA",
+      "visuals": 2,
+      "visualTopic": true,
+      "text": "trigonometry: sohcahtoa the three ratios finding an angle"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "sine-and-cosine-rules",
+      "title": "Sine and Cosine Rules",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "sine and cosine rules when the triangle has no right angle the cosine rule"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "angles-of-elevation-and-depression",
+      "title": "Angles of Elevation and Depression",
+      "visuals": 1,
+      "visualTopic": true,
+      "text": "angles of elevation and depression both angles are measured from the horizontal"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "trigonometry-0-to-360",
+      "title": "Trigonometry 0° to 360°",
+      "visuals": 1,
+      "visualTopic": true,
+      "text": "trigonometry 0° to 360° the unit circle explains every sign and every graph"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "bearings",
+      "title": "Bearings",
+      "visuals": 2,
+      "visualTopic": true,
+      "text": "bearings three rules, always back bearings"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "differentiation",
+      "title": "Differentiation",
+      "visuals": 1,
+      "visualTopic": true,
+      "text": "differentiation the derivative is the gradient of the curve at a point"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "integration",
+      "title": "Integration",
+      "visuals": 1,
+      "visualTopic": true,
+      "text": "integration integration reverses differentiation, and adds up area"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "frequency-distributions-and-histograms",
+      "title": "Frequency Distributions and Histograms",
+      "visuals": 1,
+      "visualTopic": true,
+      "text": "frequency distributions and histograms group the data, then let the bars carry the shape"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "mean-median-mode",
+      "title": "Mean, Median and Mode",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "mean, median and mode three ways to say average even numbers of values"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "cumulative-frequency",
+      "title": "Cumulative Frequency",
+      "visuals": 2,
+      "visualTopic": true,
+      "text": "cumulative frequency running total reading the graph"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "pie-charts",
+      "title": "Pie Charts",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "pie charts angles from frequencies"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "measures-of-dispersion",
+      "title": "Measures of Dispersion",
+      "visuals": 1,
+      "visualTopic": false,
+      "text": "measures of dispersion two classes can share a mean and be nothing alike"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "combined-probability",
+      "title": "Combined Probability",
+      "visuals": 1,
+      "visualTopic": true,
+      "text": "combined probability and multiplies, or adds"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "vectors",
+      "title": "Vectors in a Plane",
+      "visuals": 1,
+      "visualTopic": true,
+      "text": "vectors in a plane a vector carries direction as well as size"
+    },
+    {
+      "subject": "mathematics",
+      "slug": "transformations",
+      "title": "Transformations",
+      "visuals": 1,
+      "visualTopic": true,
+      "text": "transformations four movements, each with a rule"
+    },
+    {
+      "subject": "english",
+      "slug": "english-vocabulary-in-context",
+      "title": "Vocabulary in Context",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "vocabulary in context context beats memory"
+    },
+    {
+      "subject": "english",
+      "slug": "english-lexis-in-context",
+      "title": "Vocabulary in Context: Fields and Sense Relations",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "vocabulary in context: fields and sense relations synonyms are rarely interchangeable"
+    },
+    {
+      "subject": "english",
+      "slug": "english-idioms",
+      "title": "Idioms and Figurative Usage",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "idioms and figurative usage an idiom means something the words do not"
+    },
+    {
+      "subject": "english",
+      "slug": "english-concord",
+      "title": "Concord: Making Subjects and Verbs Agree",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "concord: making subjects and verbs agree find the real subject the standard traps"
+    },
+    {
+      "subject": "english",
+      "slug": "english-tenses",
+      "title": "Tense: Choosing the Right Time",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "tense: choosing the right time past or present perfect? two pasts in one sentence"
+    },
+    {
+      "subject": "english",
+      "slug": "english-pronouns-and-antecedents",
+      "title": "Pronouns and Their Antecedents",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "pronouns and their antecedents a pronoun points at something — make sure it points at one thing"
+    },
+    {
+      "subject": "english",
+      "slug": "english-prepositions",
+      "title": "Prepositions and Structural Words",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "prepositions and structural words prepositions are learned in company, not alone"
+    },
+    {
+      "subject": "english",
+      "slug": "english-sentence-patterns",
+      "title": "Sentence Patterns and Clause Types",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "sentence patterns and clause types one main clause is a sentence; the rest must attach to something"
+    },
+    {
+      "subject": "english",
+      "slug": "english-punctuation-and-spelling",
+      "title": "Punctuation and Spelling",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "punctuation and spelling punctuation is meaning, not decoration"
+    },
+    {
+      "subject": "english",
+      "slug": "english-word-formation",
+      "title": "Word Formation: Number, Degree and Derivation",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "word formation: number, degree and derivation english builds words by adding to them — and the spelling changes as it does"
+    },
+    {
+      "subject": "english",
+      "slug": "english-formal-letters",
+      "title": "Formal Letters",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "formal letters the layout carries marks purpose in the first sentence"
+    },
+    {
+      "subject": "english",
+      "slug": "english-informal-letters",
+      "title": "Informal Letters",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "informal letters informal does not mean unplanned"
+    },
+    {
+      "subject": "english",
+      "slug": "english-argumentative-essay",
+      "title": "Argumentative Essays",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "argumentative essays one paragraph, one reason answer the other side"
+    },
+    {
+      "subject": "english",
+      "slug": "english-narrative-essay",
+      "title": "Narrative Essay",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "narrative essay a narrative answers 'what happened' — the reader must be able to see it happen"
+    },
+    {
+      "subject": "english",
+      "slug": "english-descriptive-essay",
+      "title": "Descriptive Essay",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "descriptive essay description is selection, not inventory"
+    },
+    {
+      "subject": "english",
+      "slug": "english-expository-essay",
+      "title": "Expository Essay",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "expository essay exposition explains; argument persuades — know which you were asked for"
+    },
+    {
+      "subject": "english",
+      "slug": "english-article-writing",
+      "title": "Article Writing",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "article writing an article is written for a reader who did not ask for it"
+    },
+    {
+      "subject": "english",
+      "slug": "english-report-writing",
+      "title": "Report Writing",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "report writing a report answers three questions: what happened, what was found, what should be done"
+    },
+    {
+      "subject": "english",
+      "slug": "english-speech-writing",
+      "title": "Speech Writing",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "speech writing a speech is written to be heard once"
+    },
+    {
+      "subject": "english",
+      "slug": "english-creative-writing",
+      "title": "Creative Writing",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "creative writing creative writing is judged by whether the reader can see it"
+    },
+    {
+      "subject": "english",
+      "slug": "english-paragraphing-and-cohesion",
+      "title": "Paragraphing, Cohesion and Length Control",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "paragraphing, cohesion and length control a paragraph is a promise: one idea, kept"
+    },
+    {
+      "subject": "english",
+      "slug": "english-main-idea",
+      "title": "Reading for the Main Idea",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "reading for the main idea topic versus main idea the passage"
+    },
+    {
+      "subject": "english",
+      "slug": "english-inference",
+      "title": "Inference: Reading What Is Not Said",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "inference: reading what is not said stated, implied, invented the passage"
+    },
+    {
+      "subject": "english",
+      "slug": "english-tone-and-attitude",
+      "title": "Tone, Attitude and Implied Meaning",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "tone, attitude and implied meaning read for the words that carry a judgement passage"
+    },
+    {
+      "subject": "english",
+      "slug": "english-comprehension-skills",
+      "title": "Comprehension: Grammar, Literary Terms and Recasting",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "comprehension: grammar, literary terms and recasting three questions that all need the same skill: read the sentence, not the topic passage"
+    },
+    {
+      "subject": "english",
+      "slug": "english-summary-writing",
+      "title": "Summary Writing",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "summary writing the passage what the examiner wants the passage"
+    },
+    {
+      "subject": "english",
+      "slug": "english-summary-technique",
+      "title": "Summary: Selection and Paraphrase",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "summary: selection and paraphrase a summary is not a shorter copy passage"
+    },
+    {
+      "subject": "english",
+      "slug": "english-oral-vowels",
+      "title": "Oral English: Pure Vowels and Diphthongs",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "oral english: pure vowels and diphthongs twenty vowel sounds minimal pairs spelling does not decide the sound"
+    },
+    {
+      "subject": "english",
+      "slug": "english-oral-consonants",
+      "title": "Oral English: Consonants and Consonant Clusters",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "oral english: consonants and consonant clusters twenty-four consonant sounds consonant clusters sounds, not letters"
+    },
+    {
+      "subject": "english",
+      "slug": "english-oral-rhymes",
+      "title": "Oral English: Rhyme",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "oral english: rhyme what makes two words rhyme rhyme scheme rhyme, assonance and alliteration"
+    },
+    {
+      "subject": "english",
+      "slug": "english-oral-stress",
+      "title": "Oral English: Word Stress and Syllable Structure",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "oral english: word stress and syllable structure syllables word stress stress rules that help"
+    },
+    {
+      "subject": "english",
+      "slug": "english-oral-intonation",
+      "title": "Oral English: Emphatic Stress and Intonation",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "oral english: emphatic stress and intonation emphatic stress sentence stress intonation"
+    },
+    {
+      "subject": "english",
+      "slug": "english-oral-phonetic-symbols",
+      "title": "Oral English: Phonetic Symbols and Transcription",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "oral english: phonetic symbols and transcription one symbol, one sound symbols to know reading a transcription"
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-classification",
+      "title": "Characteristics of Living Things and Classification",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "characteristics of living things and classification what makes something alive why and how we classify binomial nomenclature"
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-microorganisms",
+      "title": "Micro-organisms and Disease",
+      "visuals": 1,
+      "visualTopic": false,
+      "text": "micro-organisms and disease the main groups of micro-organisms diseases and their transmission immunity, vaccination and antibiotics useful micro-organisms and control of infection"
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-protists",
+      "title": "Kingdom Protista: Protozoa and Algae",
+      "visuals": 1,
+      "visualTopic": false,
+      "text": "kingdom protista: protozoa and algae who belongs to protista protozoan structure and movement importance of protists"
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-plant-diversity",
+      "title": "Plant Diversity: From Algae to Flowering Plants",
+      "visuals": 1,
+      "visualTopic": true,
+      "text": "plant diversity: from algae to flowering plants four groups, increasing in complexity ferns and seed plants monocots and dicots"
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-animal-diversity",
+      "title": "Animal Diversity: Invertebrates and Vertebrates",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "animal diversity: invertebrates and vertebrates invertebrates: animals without a backbone vertebrates: animals with a backbone fish, amphibians, reptiles, birds, mammals compared"
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-cell-structure",
+      "title": "Cell Structure: Plant and Animal Cells",
+      "visuals": 4,
+      "visualTopic": true,
+      "text": "cell structure: plant and animal cells definitions that earn marks the shared structures the three differences"
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-transport",
+      "title": "Transport Across Membranes: Diffusion, Osmosis and Active Transport",
+      "visuals": 1,
+      "visualTopic": true,
+      "text": "transport across membranes: diffusion, osmosis and active transport diffusion: particles moving down their concentration gradient osmosis: diffusion of water through a selectively permeable membrane effects on plant and animal cells active transport: against the gradient, using energy"
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-plant-transport",
+      "title": "Transport in Plants: Xylem, Phloem and Transpiration",
+      "visuals": 1,
+      "visualTopic": true,
+      "text": "transport in plants: xylem, phloem and transpiration absorption by root hair cells xylem and phloem transpiration"
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-animal-transport",
+      "title": "Transport in Animals: Blood, Circulation and the Heart",
+      "visuals": 1,
+      "visualTopic": true,
+      "text": "transport in animals: blood, circulation and the heart blood and what it carries arteries, veins and capillaries the heart and double circulation"
+    },
+    {
+      "subject": "biology",
+      "slug": "photosynthesis",
+      "title": "Photosynthesis",
+      "visuals": 2,
+      "visualTopic": true,
+      "text": "photosynthesis plants make their own food, using light as the energy source the rate has a limit, and it is not always the light"
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-animal-nutrition",
+      "title": "Nutrition in Animals: Dentition, Digestion and Food Tests",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "nutrition in animals: dentition, digestion and food tests teeth and dentition the digestive system and enzymes food tests"
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-respiration",
+      "title": "Respiration: Aerobic and Anaerobic",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "respiration: aerobic and anaerobic respiration releases the energy locked in food aerobic respiration needs oxygen and releases more energy anaerobic respiration: without oxygen showing that living things respire"
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-excretion",
+      "title": "Excretion and the Kidney",
+      "visuals": 1,
+      "visualTopic": true,
+      "text": "excretion and the kidney excretion removes metabolic waste the kidney and the nephron from blood to urine: filtration and reabsorption osmoregulation: keeping the blood constant"
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-coordination",
+      "title": "Coordination: Nervous System and Hormones",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "coordination: nervous system and hormones the nervous system parts of the brain the endocrine system"
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-support-movement",
+      "title": "Support and Movement: Skeletons and Muscles",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "support and movement: skeletons and muscles types of skeleton the human skeleton joints and muscles"
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-reproduction",
+      "title": "Reproduction in Plants and Humans",
+      "visuals": 1,
+      "visualTopic": true,
+      "text": "reproduction in plants and humans asexual and sexual reproduction the flower: sex organs of a plant fertilisation and seed formation the human reproductive system"
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-ecology",
+      "title": "Ecology: Ecosystems, Energy Flow and Cycles",
+      "visuals": 1,
+      "visualTopic": true,
+      "text": "ecology: ecosystems, energy flow and cycles the vocabulary of ecology food chains, webs and energy flow the carbon and nitrogen cycles estimating populations"
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-conservation",
+      "title": "Conservation and Pollution",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "conservation and pollution conservation: using resources without destroying them pollution of air, water and land control measures"
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-genetics",
+      "title": "Genetics: Inheritance and Variation",
+      "visuals": 1,
+      "visualTopic": true,
+      "text": "genetics: inheritance and variation genes, chromosomes and alleles monohybrid crosses sex determination in humans variation and mutation"
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-adaptation-evolution",
+      "title": "Adaptation, Natural Selection and Evolution",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "adaptation, natural selection and evolution adaptation: a fit between organism and environment animal adaptations evolution and evidence"
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-measurement",
+      "title": "Measurement and Units",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "measurement and units fundamental quantities and their si units choosing an instrument density"
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-dimensions",
+      "title": "Dimensions and Dimensional Analysis",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "dimensions and dimensional analysis the dimensions of a quantity checking equations limitations"
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-motion",
+      "title": "Motion: Speed, Velocity and Acceleration",
+      "visuals": 1,
+      "visualTopic": true,
+      "text": "motion: speed, velocity and acceleration distance and speed; displacement and velocity graphs of motion equations of uniformly accelerated motion"
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-projectile",
+      "title": "Projectile Motion",
+      "visuals": 1,
+      "visualTopic": true,
+      "text": "projectile motion two motions in one the equations thrown horizontally"
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-circular-motion",
+      "title": "Circular Motion and Angular Speed",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "circular motion and angular speed speed constant, velocity changing centripetal force applications"
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-shm",
+      "title": "Simple Harmonic Motion",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "simple harmonic motion what makes motion simple harmonic period of a pendulum and a spring energy in shm"
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-forces",
+      "title": "Forces and Newton's Laws of Motion",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "forces and newton's laws of motion what a force is newton's laws mass, weight and resultant force"
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-equilibrium",
+      "title": "Equilibrium of Forces: Resultants and Resolution",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "equilibrium of forces: resultants and resolution resultant of forces resolving a force conditions for equilibrium"
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-moments",
+      "title": "Moments and the Principle of Moments",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "moments and the principle of moments moment of a force principle of moments levers and stability"
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-energy",
+      "title": "Work, Energy, Power and Machines",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "work, energy, power and machines work and energy conservation of energy and power machines"
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-heat",
+      "title": "Heat, Temperature, Heat Capacity and Change of State",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "heat, temperature, heat capacity and change of state heat and temperature are different heat capacity and specific heat capacity change of state and latent heat"
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-gas-laws",
+      "title": "Gas Laws: Boyle, Charles, Pressure Law and the General Gas Equation",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "gas laws: boyle, charles, pressure law and the general gas equation boyle's law charles' law and the pressure law the general gas equation and kinetic theory"
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-heat-transfer",
+      "title": "Heat Transfer: Conduction, Convection and Radiation",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "heat transfer: conduction, convection and radiation conduction: heat through solids convection: heat through fluids radiation: heat as infra-red waves"
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-waves",
+      "title": "Waves and Sound",
+      "visuals": 1,
+      "visualTopic": true,
+      "text": "waves and sound describing a wave sound waves"
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-light",
+      "title": "Light: Reflection, Refraction, Lenses and the Spectrum",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "light: reflection, refraction, lenses and the spectrum reflection at a plane mirror refraction and lenses dispersion and the spectrum"
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-em-waves",
+      "title": "Electromagnetic Waves and Their Uses",
+      "visuals": 1,
+      "visualTopic": true,
+      "text": "electromagnetic waves and their uses the electromagnetic spectrum properties and uses hazards"
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-electrostatics",
+      "title": "Electrostatics: Charges, Fields and Capacitors",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "electrostatics: charges, fields and capacitors electric charge electric fields and coulomb's law capacitors"
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-current",
+      "title": "Current Electricity: Ohm's Law, Resistors and Power",
+      "visuals": 1,
+      "visualTopic": true,
+      "text": "current electricity: ohm's law, resistors and power current, potential difference and resistance series and parallel circuits emf, internal resistance, power and energy"
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-magnetism",
+      "title": "Magnetism, Electromagnetism, Motors and Generators",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "magnetism, electromagnetism, motors and generators magnets and magnetic fields motor effect electromagnetic induction and generators"
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-transformers",
+      "title": "Transformers and Electrical Power Transmission",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "transformers and electrical power transmission how a transformer works step-up and step-down power transmission at high voltage"
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-atomic",
+      "title": "Atomic Structure, Energy Levels and the Photoelectric Effect",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "atomic structure, energy levels and the photoelectric effect inside the atom energy levels and spectra the photoelectric effect"
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-radioactivity",
+      "title": "Radioactivity, Fission and Fusion",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "radioactivity, fission and fusion radioactive decay decay equations and half-life uses, hazards, fission and fusion"
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-separation",
+      "title": "Laboratory Safety and Separation Techniques",
+      "visuals": 1,
+      "visualTopic": true,
+      "text": "laboratory safety and separation techniques working safely in the laboratory separating mixtures chromatography and the rf value"
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-purity",
+      "title": "Criteria of Purity: Melting and Boiling Points",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "criteria of purity: melting and boiling points what makes a substance pure effect of impurities measuring melting and boiling points"
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-matter",
+      "title": "Atoms, Molecules, Ions and the Kinetic Theory",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "atoms, molecules, ions and the kinetic theory the particulate nature of matter kinetic theory and diffusion atoms, molecules and ions"
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-gas-laws",
+      "title": "Gas Laws and the Mole of a Gas",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "gas laws and the mole of a gas boyle's law and charles' law pressure law and general gas equation molar volume of a gas"
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-atomic",
+      "title": "Atomic Structure, Isotopes and Electronic Configuration",
+      "visuals": 1,
+      "visualTopic": true,
+      "text": "atomic structure, isotopes and electronic configuration protons, neutrons and electrons isotopes and relative atomic mass electronic configuration and the periodic table"
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-periodic",
+      "title": "The Periodic Table: Groups, Periods and Trends",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "the periodic table: groups, periods and trends how the table is arranged group trends trends across a period"
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-bonding",
+      "title": "Chemical Bonding: Ionic, Covalent and Metallic",
+      "visuals": 1,
+      "visualTopic": true,
+      "text": "chemical bonding: ionic, covalent and metallic ionic bonding: transfer of electrons covalent bonding: sharing electrons metallic bonding"
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-mole",
+      "title": "The Mole Concept, Formulae and Percentage Composition",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "the mole concept, formulae and percentage composition the mole and molar mass empirical and molecular formulae percentage composition"
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-equations",
+      "title": "Chemical Equations and Stoichiometry",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "chemical equations and stoichiometry writing balanced equations balancing: an example calculations from equations"
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-solutions",
+      "title": "Solutions, Concentration and Titration",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "solutions, concentration and titration concentration of a solution dilution and standard solutions titration"
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-energetics-rates",
+      "title": "Energy Changes and Rates of Reaction",
+      "visuals": 1,
+      "visualTopic": true,
+      "text": "energy changes and rates of reaction exothermic and endothermic reactions activation energy and collision theory factors affecting rate"
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-equilibrium",
+      "title": "Chemical Equilibrium and Le Chatelier's Principle",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "chemical equilibrium and le chatelier's principle dynamic equilibrium le chatelier's principle the haber and contact processes"
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-acids",
+      "title": "Acids, Bases, pH and Buffers",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "acids, bases, ph and buffers acids and bases strength, concentration and ph neutralisation and buffers"
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-salts",
+      "title": "Salts: Preparation, Types and Solubility",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "salts: preparation, types and solubility what a salt is methods of preparation solubility rules"
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-redox",
+      "title": "Redox Reactions and Oxidation Numbers",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "redox reactions and oxidation numbers oxidation and reduction rules for oxidation numbers"
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-electrolysis",
+      "title": "Electrolysis and Electroplating",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "electrolysis and electroplating how electrolysis works examples of electrolysis charge and mass"
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-organic",
+      "title": "Hydrocarbons: Alkanes, Alkenes and Alkynes",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "hydrocarbons: alkanes, alkenes and alkynes hydrocarbons and homologous series reactions of alkanes and alkenes"
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-functional",
+      "title": "Functional Groups: Alcohols, Acids, Esters and Polymers",
+      "visuals": 0,
+      "visualTopic": true,
+      "text": "functional groups: alcohols, acids, esters and polymers alcohols and carboxylic acids esters polymers"
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-fuels",
+      "title": "Fuels, Combustion and Environmental Effects",
+      "visuals": 1,
+      "visualTopic": true,
+      "text": "fuels, combustion and environmental effects fossil fuels and fractional distillation complete and incomplete combustion environmental effects and cleaner alternatives"
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-metals",
+      "title": "Metals: Reactivity Series, Extraction, Alloys and Corrosion",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "metals: reactivity series, extraction, alloys and corrosion reactivity series extraction of metals alloys and corrosion"
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-nonmetals",
+      "title": "Non-metals: Oxygen, Nitrogen, Sulphur and Chlorine",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "non-metals: oxygen, nitrogen, sulphur and chlorine oxygen and nitrogen sulphur and chlorine"
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-water-industry",
+      "title": "Water, Hardness and Industrial Chemical Processes",
+      "visuals": 0,
+      "visualTopic": false,
+      "text": "water, hardness and industrial chemical processes water treatment and hardness industrial processes environmental chemistry"
+    }
+  ]
+}

@@ -1,12 +1,30 @@
 "use client";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import CellExplorer from "./cell-explorer";
 import IndicesExplorer from "./indices-explorer";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
 import { MathBlock, MathInline, InlineProse, Prose } from "./math";
 import { recordAnswers } from "../lib/progress";
 import { sanitizeSvg } from "../lib/sanitize-svg.mjs";
 import { IconCheck, IconTarget } from "./icons";
+
+// The four new subject labs are separate chunks, loaded only when a lesson that uses one is opened.
+// Cell and indices explorers stay statically imported: their pre-hydration fallback is server-rendered
+// and the mobile accessibility gate taps it (they are small enough to keep in the common bundle).
+const loadingLab = () => <p className="lx-note">Loading the interactive lab…</p>;
+const PunnettExplorer = dynamic(() => import("./punnett-explorer"), { loading: loadingLab });
+const LeverExplorer = dynamic(() => import("./lever-explorer"), { loading: loadingLab });
+const PhExplorer = dynamic(() => import("./ph-explorer"), { loading: loadingLab });
+const UnitCircleExplorer = dynamic(() => import("./unit-circle-explorer"), { loading: loadingLab });
+
+/** One reusable lab per priority subject, shown after the section that teaches the idea. */
+const SECTION_VISUALS: Record<string, { heading: string; Visual: ComponentType }> = {
+  "biology-genetics": { heading: "Monohybrid crosses", Visual: PunnettExplorer },
+  "physics-moments": { heading: "Principle of moments", Visual: LeverExplorer },
+  "chemistry-acids": { heading: "Strength, concentration and pH", Visual: PhExplorer },
+  "trigonometry-0-to-360": { heading: "The unit circle explains every sign and every graph", Visual: UnitCircleExplorer },
+};
 
 export type Block =
   | { type: "objectives"; items: string[] }
@@ -96,6 +114,8 @@ export default function LessonExperience({ slug, blocks, preview = false, nextLe
         }
 
         if (block.type === "section") {
+          const mapped = SECTION_VISUALS[slug];
+          const Visual = mapped && block.heading === mapped.heading ? mapped.Visual : null;
           return (
             <section className="lx-section" key={i}>
               <h2><InlineProse text={block.heading} /></h2>
@@ -103,6 +123,7 @@ export default function LessonExperience({ slug, blocks, preview = false, nextLe
               {block.math ? <MathBlock tex={block.math} /> : null}
               {block.note ? <Prose className="lx-note" text={block.note} /> : null}
               {slug === "laws-of-indices" && block.heading === "The five laws" && !blocks.some(b => b.type === "demo" && b.kind === "indices") && <IndicesExplorer />}
+              {Visual ? <Visual /> : null}
             </section>
           );
         }
