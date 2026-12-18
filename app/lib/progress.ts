@@ -12,7 +12,15 @@ export type LessonProgress = { seen: number; answers: Record<string, AnswerRecor
 export type DayActivity = { answered: number; correct: number };
 export type ProgressState = { lessons: Record<string, LessonProgress>; lastSlug: string | null; days?: Record<string, DayActivity> };
 
-import { withActivity } from "./daily.mjs";
+/** Record one day's activity without pulling the dashboard-only daily summary into lesson bundles. */
+function addActivity(days: ProgressState["days"], at: number, results: { correct: boolean }[]) {
+  const date = new Date(at);
+  const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+  const next = { ...(days ?? {}) };
+  const previous = next[key] ?? { answered: 0, correct: 0 };
+  next[key] = { answered: previous.answered + results.length, correct: previous.correct + results.filter((r) => r.correct).length };
+  return next;
+}
 
 const KEY = "alice.progress.v1";
 
@@ -68,7 +76,7 @@ export function recordAnswers(slug: string, results: { id: string; correct: bool
   for (const r of results) answers[r.id] = { correct: r.correct, at: now };
   state.lessons[slug] = { seen: prev.seen, answers, lastAt: now };
   state.lastSlug = slug;
-  state.days = withActivity(state.days, now, results);
+  state.days = addActivity(state.days, now, results);
   write(state);
 }
 
