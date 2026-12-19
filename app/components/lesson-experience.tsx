@@ -16,6 +16,13 @@ const PunnettExplorer = lazy(() => import("./punnett-explorer"));
 const LeverExplorer = lazy(() => import("./lever-explorer"));
 const PhExplorer = lazy(() => import("./ph-explorer"));
 const UnitCircleExplorer = lazy(() => import("./unit-circle-explorer"));
+const MotionGraphExplorer = lazy(() => import("./motion-graph-explorer"));
+const WaveExplorer = lazy(() => import("./wave-explorer"));
+const LightRayExplorer = lazy(() => import("./light-ray-explorer"));
+const CircuitExplorer = lazy(() => import("./circuit-explorer"));
+const AtomExplorer = lazy(() => import("./atom-explorer"));
+const BondExplorer = lazy(() => import("./bond-explorer"));
+const EquationBalancerExplorer = lazy(() => import("./equation-balancer-explorer"));
 
 /** One reusable lab per priority subject, shown after the section that teaches the idea. */
 const SECTION_VISUALS: Record<string, { heading: string; Visual: ComponentType }> = {
@@ -23,6 +30,13 @@ const SECTION_VISUALS: Record<string, { heading: string; Visual: ComponentType }
   "physics-moments": { heading: "Principle of moments", Visual: LeverExplorer },
   "chemistry-acids": { heading: "Strength, concentration and pH", Visual: PhExplorer },
   "trigonometry-0-to-360": { heading: "The unit circle explains every sign and every graph", Visual: UnitCircleExplorer },
+  "physics-motion": { heading: "Graphs of motion", Visual: MotionGraphExplorer },
+  "physics-waves": { heading: "Describing a wave", Visual: WaveExplorer },
+  "physics-light": { heading: "Reflection at a plane mirror", Visual: LightRayExplorer },
+  "physics-current": { heading: "Series and parallel circuits", Visual: CircuitExplorer },
+  "chemistry-atomic": { heading: "Protons, neutrons and electrons", Visual: AtomExplorer },
+  "chemistry-bonding": { heading: "Ionic bonding: transfer of electrons", Visual: BondExplorer },
+  "chemistry-equations": { heading: "Writing balanced equations", Visual: EquationBalancerExplorer },
 };
 
 export type Block =

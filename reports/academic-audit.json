@@ -1,0 +1,1453 @@
+{
+  "generatedAt": "2026-12-19T22:56:47.312Z",
+  "summary": {
+    "mathematics": {
+      "total": 46,
+      "ready": 44,
+      "corrections": 2,
+      "incomplete": 0
+    },
+    "english": {
+      "total": 33,
+      "ready": 33,
+      "corrections": 0,
+      "incomplete": 0
+    },
+    "biology": {
+      "total": 20,
+      "ready": 17,
+      "corrections": 3,
+      "incomplete": 0
+    },
+    "physics": {
+      "total": 22,
+      "ready": 12,
+      "corrections": 10,
+      "incomplete": 0
+    },
+    "chemistry": {
+      "total": 22,
+      "ready": 16,
+      "corrections": 6,
+      "incomplete": 0
+    }
+  },
+  "flagTotals": {
+    "missing-visual": 21
+  },
+  "rows": [
+    {
+      "subject": "mathematics",
+      "slug": "number-bases",
+      "title": "Number Bases",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 294,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "modular-arithmetic",
+      "title": "Modular Arithmetic",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 358,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "fractions-and-decimals",
+      "title": "Fractions and Decimals",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 211,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "laws-of-indices",
+      "title": "Laws of Indices",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 429,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "logarithms",
+      "title": "Logarithms",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 389,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "sequences-and-series",
+      "title": "Sequences and Series",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 229,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "sets-and-venn-diagrams",
+      "title": "Sets and Venn Diagrams",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 269,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "logical-reasoning",
+      "title": "Logical Reasoning",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 301,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "integers-and-rational-numbers",
+      "title": "Integers and Rational Numbers",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 333,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "surds",
+      "title": "Surds",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 294,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "matrices-and-determinants",
+      "title": "Matrices and Determinants",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 444,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "ratio-and-proportion",
+      "title": "Ratio and Proportion",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 295,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "percentages-and-profit",
+      "title": "Percentages, Profit and Loss",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 266,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "simple-interest",
+      "title": "Simple Interest",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 306,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "hire-purchase",
+      "title": "Hire Purchase",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 246,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "variation",
+      "title": "Variation",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 310,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "algebraic-expressions",
+      "title": "Algebraic Expressions",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 205,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "binary-operations",
+      "title": "Binary Operations",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 253,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "change-of-subject",
+      "title": "Change of Subject",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 198,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "simultaneous-equations",
+      "title": "Simultaneous Equations",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 241,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "quadratic-equations",
+      "title": "Quadratic Equations",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 412,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "linear-inequalities",
+      "title": "Linear Inequalities",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 358,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "algebraic-fractions",
+      "title": "Algebraic Fractions",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 243,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "functions-and-relations",
+      "title": "Functions and Relations",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 400,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "mensuration",
+      "title": "Mensuration",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 322,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "volume-and-surface-area",
+      "title": "Volume and Surface Area",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 322,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "polygons",
+      "title": "Polygons",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 331,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "similar-triangles",
+      "title": "Similar Triangles",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 379,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "circle-theorems",
+      "title": "Circle Theorems",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 374,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "constructions-and-loci",
+      "title": "Constructions and Loci",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 412,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "coordinate-geometry",
+      "title": "Coordinate Geometry",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 366,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "trigonometry-sohcahtoa",
+      "title": "Trigonometry: SOHCAHTOA",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 285,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "sine-and-cosine-rules",
+      "title": "Sine and Cosine Rules",
+      "status": "requires-corrections",
+      "flags": [
+        {
+          "code": "missing-visual",
+          "type": "corrections",
+          "msg": "Visual topic with no diagram or interactive"
+        }
+      ],
+      "words": 255,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "angles-of-elevation-and-depression",
+      "title": "Angles of Elevation and Depression",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 395,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "trigonometry-0-to-360",
+      "title": "Trigonometry 0° to 360°",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 389,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "bearings",
+      "title": "Bearings",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 268,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "differentiation",
+      "title": "Differentiation",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 380,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "integration",
+      "title": "Integration",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 336,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "frequency-distributions-and-histograms",
+      "title": "Frequency Distributions and Histograms",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 307,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "mean-median-mode",
+      "title": "Mean, Median and Mode",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 280,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "cumulative-frequency",
+      "title": "Cumulative Frequency",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 310,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "pie-charts",
+      "title": "Pie Charts",
+      "status": "requires-corrections",
+      "flags": [
+        {
+          "code": "missing-visual",
+          "type": "corrections",
+          "msg": "Visual topic with no diagram or interactive"
+        }
+      ],
+      "words": 185,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "measures-of-dispersion",
+      "title": "Measures of Dispersion",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 433,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "combined-probability",
+      "title": "Combined Probability",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 307,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "vectors",
+      "title": "Vectors in a Plane",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 399,
+      "questions": 5
+    },
+    {
+      "subject": "mathematics",
+      "slug": "transformations",
+      "title": "Transformations",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 340,
+      "questions": 5
+    },
+    {
+      "subject": "english",
+      "slug": "english-vocabulary-in-context",
+      "title": "Vocabulary in Context",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 212,
+      "questions": 5
+    },
+    {
+      "subject": "english",
+      "slug": "english-lexis-in-context",
+      "title": "Vocabulary in Context: Fields and Sense Relations",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 264,
+      "questions": 5
+    },
+    {
+      "subject": "english",
+      "slug": "english-idioms",
+      "title": "Idioms and Figurative Usage",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 272,
+      "questions": 5
+    },
+    {
+      "subject": "english",
+      "slug": "english-concord",
+      "title": "Concord: Making Subjects and Verbs Agree",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 253,
+      "questions": 5
+    },
+    {
+      "subject": "english",
+      "slug": "english-tenses",
+      "title": "Tense: Choosing the Right Time",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 240,
+      "questions": 5
+    },
+    {
+      "subject": "english",
+      "slug": "english-pronouns-and-antecedents",
+      "title": "Pronouns and Their Antecedents",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 295,
+      "questions": 5
+    },
+    {
+      "subject": "english",
+      "slug": "english-prepositions",
+      "title": "Prepositions and Structural Words",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 222,
+      "questions": 5
+    },
+    {
+      "subject": "english",
+      "slug": "english-sentence-patterns",
+      "title": "Sentence Patterns and Clause Types",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 234,
+      "questions": 5
+    },
+    {
+      "subject": "english",
+      "slug": "english-punctuation-and-spelling",
+      "title": "Punctuation and Spelling",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 215,
+      "questions": 5
+    },
+    {
+      "subject": "english",
+      "slug": "english-word-formation",
+      "title": "Word Formation: Number, Degree and Derivation",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 210,
+      "questions": 5
+    },
+    {
+      "subject": "english",
+      "slug": "english-formal-letters",
+      "title": "Formal Letters",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 285,
+      "questions": 5
+    },
+    {
+      "subject": "english",
+      "slug": "english-informal-letters",
+      "title": "Informal Letters",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 748,
+      "questions": 0
+    },
+    {
+      "subject": "english",
+      "slug": "english-argumentative-essay",
+      "title": "Argumentative Essays",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 254,
+      "questions": 5
+    },
+    {
+      "subject": "english",
+      "slug": "english-narrative-essay",
+      "title": "Narrative Essay",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 842,
+      "questions": 0
+    },
+    {
+      "subject": "english",
+      "slug": "english-descriptive-essay",
+      "title": "Descriptive Essay",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 742,
+      "questions": 0
+    },
+    {
+      "subject": "english",
+      "slug": "english-expository-essay",
+      "title": "Expository Essay",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 754,
+      "questions": 0
+    },
+    {
+      "subject": "english",
+      "slug": "english-article-writing",
+      "title": "Article Writing",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 660,
+      "questions": 0
+    },
+    {
+      "subject": "english",
+      "slug": "english-report-writing",
+      "title": "Report Writing",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 548,
+      "questions": 0
+    },
+    {
+      "subject": "english",
+      "slug": "english-speech-writing",
+      "title": "Speech Writing",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 591,
+      "questions": 0
+    },
+    {
+      "subject": "english",
+      "slug": "english-creative-writing",
+      "title": "Creative Writing",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 552,
+      "questions": 0
+    },
+    {
+      "subject": "english",
+      "slug": "english-paragraphing-and-cohesion",
+      "title": "Paragraphing, Cohesion and Length Control",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 554,
+      "questions": 0
+    },
+    {
+      "subject": "english",
+      "slug": "english-main-idea",
+      "title": "Reading for the Main Idea",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 313,
+      "questions": 5
+    },
+    {
+      "subject": "english",
+      "slug": "english-inference",
+      "title": "Inference: Reading What Is Not Said",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 250,
+      "questions": 5
+    },
+    {
+      "subject": "english",
+      "slug": "english-tone-and-attitude",
+      "title": "Tone, Attitude and Implied Meaning",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 480,
+      "questions": 5
+    },
+    {
+      "subject": "english",
+      "slug": "english-comprehension-skills",
+      "title": "Comprehension: Grammar, Literary Terms and Recasting",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 419,
+      "questions": 5
+    },
+    {
+      "subject": "english",
+      "slug": "english-summary-writing",
+      "title": "Summary Writing",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 338,
+      "questions": 5
+    },
+    {
+      "subject": "english",
+      "slug": "english-summary-technique",
+      "title": "Summary: Selection and Paraphrase",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 488,
+      "questions": 5
+    },
+    {
+      "subject": "english",
+      "slug": "english-oral-vowels",
+      "title": "Oral English: Pure Vowels and Diphthongs",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 407,
+      "questions": 5
+    },
+    {
+      "subject": "english",
+      "slug": "english-oral-consonants",
+      "title": "Oral English: Consonants and Consonant Clusters",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 417,
+      "questions": 5
+    },
+    {
+      "subject": "english",
+      "slug": "english-oral-rhymes",
+      "title": "Oral English: Rhyme",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 415,
+      "questions": 5
+    },
+    {
+      "subject": "english",
+      "slug": "english-oral-stress",
+      "title": "Oral English: Word Stress and Syllable Structure",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 360,
+      "questions": 5
+    },
+    {
+      "subject": "english",
+      "slug": "english-oral-intonation",
+      "title": "Oral English: Emphatic Stress and Intonation",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 402,
+      "questions": 5
+    },
+    {
+      "subject": "english",
+      "slug": "english-oral-phonetic-symbols",
+      "title": "Oral English: Phonetic Symbols and Transcription",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 307,
+      "questions": 5
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-classification",
+      "title": "Characteristics of Living Things and Classification",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 472,
+      "questions": 5
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-microorganisms",
+      "title": "Micro-organisms and Disease",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 718,
+      "questions": 5
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-protists",
+      "title": "Kingdom Protista: Protozoa and Algae",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 505,
+      "questions": 5
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-plant-diversity",
+      "title": "Plant Diversity: From Algae to Flowering Plants",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 519,
+      "questions": 5
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-animal-diversity",
+      "title": "Animal Diversity: Invertebrates and Vertebrates",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 508,
+      "questions": 5
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-cell-structure",
+      "title": "Cell Structure: Plant and Animal Cells",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 520,
+      "questions": 5
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-transport",
+      "title": "Transport Across Membranes: Diffusion, Osmosis and Active Transport",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 752,
+      "questions": 5
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-plant-transport",
+      "title": "Transport in Plants: Xylem, Phloem and Transpiration",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 546,
+      "questions": 5
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-animal-transport",
+      "title": "Transport in Animals: Blood, Circulation and the Heart",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 621,
+      "questions": 5
+    },
+    {
+      "subject": "biology",
+      "slug": "photosynthesis",
+      "title": "Photosynthesis",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 626,
+      "questions": 5
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-animal-nutrition",
+      "title": "Nutrition in Animals: Dentition, Digestion and Food Tests",
+      "status": "requires-corrections",
+      "flags": [
+        {
+          "code": "missing-visual",
+          "type": "corrections",
+          "msg": "Visual topic with no diagram or interactive"
+        }
+      ],
+      "words": 483,
+      "questions": 5
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-respiration",
+      "title": "Respiration: Aerobic and Anaerobic",
+      "status": "requires-corrections",
+      "flags": [
+        {
+          "code": "missing-visual",
+          "type": "corrections",
+          "msg": "Visual topic with no diagram or interactive"
+        }
+      ],
+      "words": 564,
+      "questions": 5
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-excretion",
+      "title": "Excretion and the Kidney",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 716,
+      "questions": 5
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-coordination",
+      "title": "Coordination: Nervous System and Hormones",
+      "status": "requires-corrections",
+      "flags": [
+        {
+          "code": "missing-visual",
+          "type": "corrections",
+          "msg": "Visual topic with no diagram or interactive"
+        }
+      ],
+      "words": 449,
+      "questions": 5
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-support-movement",
+      "title": "Support and Movement: Skeletons and Muscles",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 424,
+      "questions": 5
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-reproduction",
+      "title": "Reproduction in Plants and Humans",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 769,
+      "questions": 5
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-ecology",
+      "title": "Ecology: Ecosystems, Energy Flow and Cycles",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 745,
+      "questions": 5
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-conservation",
+      "title": "Conservation and Pollution",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 481,
+      "questions": 5
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-genetics",
+      "title": "Genetics: Inheritance and Variation",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 704,
+      "questions": 5
+    },
+    {
+      "subject": "biology",
+      "slug": "biology-adaptation-evolution",
+      "title": "Adaptation, Natural Selection and Evolution",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 487,
+      "questions": 5
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-measurement",
+      "title": "Measurement and Units",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 487,
+      "questions": 5
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-dimensions",
+      "title": "Dimensions and Dimensional Analysis",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 360,
+      "questions": 5
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-motion",
+      "title": "Motion: Speed, Velocity and Acceleration",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 501,
+      "questions": 5
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-projectile",
+      "title": "Projectile Motion",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 536,
+      "questions": 5
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-circular-motion",
+      "title": "Circular Motion and Angular Speed",
+      "status": "requires-corrections",
+      "flags": [
+        {
+          "code": "missing-visual",
+          "type": "corrections",
+          "msg": "Visual topic with no diagram or interactive"
+        }
+      ],
+      "words": 448,
+      "questions": 5
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-shm",
+      "title": "Simple Harmonic Motion",
+      "status": "requires-corrections",
+      "flags": [
+        {
+          "code": "missing-visual",
+          "type": "corrections",
+          "msg": "Visual topic with no diagram or interactive"
+        }
+      ],
+      "words": 455,
+      "questions": 5
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-forces",
+      "title": "Forces and Newton's Laws of Motion",
+      "status": "requires-corrections",
+      "flags": [
+        {
+          "code": "missing-visual",
+          "type": "corrections",
+          "msg": "Visual topic with no diagram or interactive"
+        }
+      ],
+      "words": 478,
+      "questions": 5
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-equilibrium",
+      "title": "Equilibrium of Forces: Resultants and Resolution",
+      "status": "requires-corrections",
+      "flags": [
+        {
+          "code": "missing-visual",
+          "type": "corrections",
+          "msg": "Visual topic with no diagram or interactive"
+        }
+      ],
+      "words": 453,
+      "questions": 5
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-moments",
+      "title": "Moments and the Principle of Moments",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 476,
+      "questions": 5
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-energy",
+      "title": "Work, Energy, Power and Machines",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 488,
+      "questions": 5
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-heat",
+      "title": "Heat, Temperature, Heat Capacity and Change of State",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 499,
+      "questions": 5
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-gas-laws",
+      "title": "Gas Laws: Boyle, Charles, Pressure Law and the General Gas Equation",
+      "status": "requires-corrections",
+      "flags": [
+        {
+          "code": "missing-visual",
+          "type": "corrections",
+          "msg": "Visual topic with no diagram or interactive"
+        }
+      ],
+      "words": 433,
+      "questions": 5
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-heat-transfer",
+      "title": "Heat Transfer: Conduction, Convection and Radiation",
+      "status": "requires-corrections",
+      "flags": [
+        {
+          "code": "missing-visual",
+          "type": "corrections",
+          "msg": "Visual topic with no diagram or interactive"
+        }
+      ],
+      "words": 453,
+      "questions": 5
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-waves",
+      "title": "Waves and Sound",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 499,
+      "questions": 5
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-light",
+      "title": "Light: Reflection, Refraction, Lenses and the Spectrum",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 575,
+      "questions": 5
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-em-waves",
+      "title": "Electromagnetic Waves and Their Uses",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 513,
+      "questions": 5
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-electrostatics",
+      "title": "Electrostatics: Charges, Fields and Capacitors",
+      "status": "requires-corrections",
+      "flags": [
+        {
+          "code": "missing-visual",
+          "type": "corrections",
+          "msg": "Visual topic with no diagram or interactive"
+        }
+      ],
+      "words": 422,
+      "questions": 5
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-current",
+      "title": "Current Electricity: Ohm's Law, Resistors and Power",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 621,
+      "questions": 5
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-magnetism",
+      "title": "Magnetism, Electromagnetism, Motors and Generators",
+      "status": "requires-corrections",
+      "flags": [
+        {
+          "code": "missing-visual",
+          "type": "corrections",
+          "msg": "Visual topic with no diagram or interactive"
+        }
+      ],
+      "words": 531,
+      "questions": 5
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-transformers",
+      "title": "Transformers and Electrical Power Transmission",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 466,
+      "questions": 5
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-atomic",
+      "title": "Atomic Structure, Energy Levels and the Photoelectric Effect",
+      "status": "requires-corrections",
+      "flags": [
+        {
+          "code": "missing-visual",
+          "type": "corrections",
+          "msg": "Visual topic with no diagram or interactive"
+        }
+      ],
+      "words": 509,
+      "questions": 5
+    },
+    {
+      "subject": "physics",
+      "slug": "physics-radioactivity",
+      "title": "Radioactivity, Fission and Fusion",
+      "status": "requires-corrections",
+      "flags": [
+        {
+          "code": "missing-visual",
+          "type": "corrections",
+          "msg": "Visual topic with no diagram or interactive"
+        }
+      ],
+      "words": 529,
+      "questions": 5
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-separation",
+      "title": "Laboratory Safety and Separation Techniques",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 604,
+      "questions": 5
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-purity",
+      "title": "Criteria of Purity: Melting and Boiling Points",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 508,
+      "questions": 5
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-matter",
+      "title": "Atoms, Molecules, Ions and the Kinetic Theory",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 529,
+      "questions": 5
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-gas-laws",
+      "title": "Gas Laws and the Mole of a Gas",
+      "status": "requires-corrections",
+      "flags": [
+        {
+          "code": "missing-visual",
+          "type": "corrections",
+          "msg": "Visual topic with no diagram or interactive"
+        }
+      ],
+      "words": 397,
+      "questions": 5
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-atomic",
+      "title": "Atomic Structure, Isotopes and Electronic Configuration",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 669,
+      "questions": 5
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-periodic",
+      "title": "The Periodic Table: Groups, Periods and Trends",
+      "status": "requires-corrections",
+      "flags": [
+        {
+          "code": "missing-visual",
+          "type": "corrections",
+          "msg": "Visual topic with no diagram or interactive"
+        }
+      ],
+      "words": 532,
+      "questions": 5
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-bonding",
+      "title": "Chemical Bonding: Ionic, Covalent and Metallic",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 573,
+      "questions": 5
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-mole",
+      "title": "The Mole Concept, Formulae and Percentage Composition",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 487,
+      "questions": 5
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-equations",
+      "title": "Chemical Equations and Stoichiometry",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 487,
+      "questions": 5
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-solutions",
+      "title": "Solutions, Concentration and Titration",
+      "status": "requires-corrections",
+      "flags": [
+        {
+          "code": "missing-visual",
+          "type": "corrections",
+          "msg": "Visual topic with no diagram or interactive"
+        }
+      ],
+      "words": 448,
+      "questions": 5
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-energetics-rates",
+      "title": "Energy Changes and Rates of Reaction",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 570,
+      "questions": 5
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-equilibrium",
+      "title": "Chemical Equilibrium and Le Chatelier's Principle",
+      "status": "requires-corrections",
+      "flags": [
+        {
+          "code": "missing-visual",
+          "type": "corrections",
+          "msg": "Visual topic with no diagram or interactive"
+        }
+      ],
+      "words": 441,
+      "questions": 5
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-acids",
+      "title": "Acids, Bases, pH and Buffers",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 500,
+      "questions": 5
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-salts",
+      "title": "Salts: Preparation, Types and Solubility",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 443,
+      "questions": 5
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-redox",
+      "title": "Redox Reactions and Oxidation Numbers",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 386,
+      "questions": 5
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-electrolysis",
+      "title": "Electrolysis and Electroplating",
+      "status": "requires-corrections",
+      "flags": [
+        {
+          "code": "missing-visual",
+          "type": "corrections",
+          "msg": "Visual topic with no diagram or interactive"
+        }
+      ],
+      "words": 461,
+      "questions": 5
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-organic",
+      "title": "Hydrocarbons: Alkanes, Alkenes and Alkynes",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 357,
+      "questions": 5
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-functional",
+      "title": "Functional Groups: Alcohols, Acids, Esters and Polymers",
+      "status": "requires-corrections",
+      "flags": [
+        {
+          "code": "missing-visual",
+          "type": "corrections",
+          "msg": "Visual topic with no diagram or interactive"
+        }
+      ],
+      "words": 452,
+      "questions": 5
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-fuels",
+      "title": "Fuels, Combustion and Environmental Effects",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 515,
+      "questions": 5
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-metals",
+      "title": "Metals: Reactivity Series, Extraction, Alloys and Corrosion",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 489,
+      "questions": 5
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-nonmetals",
+      "title": "Non-metals: Oxygen, Nitrogen, Sulphur and Chlorine",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 404,
+      "questions": 5
+    },
+    {
+      "subject": "chemistry",
+      "slug": "chemistry-water-industry",
+      "title": "Water, Hardness and Industrial Chemical Processes",
+      "status": "ready-for-teacher-review",
+      "flags": [],
+      "words": 461,
+      "questions": 5
+    }
+  ]
+}

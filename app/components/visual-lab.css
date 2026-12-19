@@ -24,3 +24,12 @@
 .visual-ph-examples li strong{margin-left:auto;font-variant-numeric:tabular-nums}
 .visual-ph-examples li.is-nearest{background:#FFF1E2}
 .visual-ph-dot{width:10px;height:10px;border-radius:50%;flex:none}
+
+.visual-controls-wide{flex-wrap:wrap}
+.visual-modes{display:flex;flex-wrap:wrap;gap:6px}
+.visual-button.secondary{background:#fff;color:#175B77;border-color:#175B77}
+.visual-equation{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0;padding:10px;border:1px dashed #CFD8DC;border-radius:10px;background:#fff}
+.visual-equation-side{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.visual-species{display:inline-flex;align-items:center;gap:4px;font-size:1rem;white-space:nowrap}
+.visual-coeff{min-width:32px;min-height:32px;border:1px solid #CFD8DC;border-radius:8px;background:#F4F7F8;font-weight:700;cursor:pointer}
+.visual-arrow{font-weight:700;color:#5C6B70}
