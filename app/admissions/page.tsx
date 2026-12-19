@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import EnquiryForm from "./enquiry-form";
 import { IconChevron } from "../components/icons";
+import "../school-pages.css";
 
 export const metadata: Metadata = {
   title: "Admissions",

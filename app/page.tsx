@@ -1,5 +1,6 @@
 import Link from "next/link";
 import HeroMedia from "./components/hero";
+import "./school-pages.css";
 
 /**
  * Intent router, not a table of contents.

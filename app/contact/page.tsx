@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { school, contactChannels } from "../lib/school";
+import "../school-pages.css";
 
 export const metadata = {
   title: `Contact · ${school.name}`,

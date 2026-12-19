@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { IconArrow, IconChevron } from "../components/icons";
+import "../school-pages.css";
 
 export const metadata: Metadata = {
   title: "School life",
