@@ -6,7 +6,8 @@ export async function generateMetadata({ params }: { params: Promise<{ exam: str
   const e = exams.find((x) => x.slug === exam);
   const s = e ? resolveSubject(e.subjects, subject) : null;
   if (!e || !s) return { title: "Subject not found", robots: { index: false, follow: false } };
-  const canonical = `/learn/${e.slug}/${slugify(s)}`;
+  // WAEC is the canonical subject hub; NECO/JAMB subject pages list the same lessons.
+  const canonical = `/learn/waec/${slugify(s)}`;
   const title = `${s} — ${e.name} lessons and practice`;
   const description = `Free ${e.name} ${s} lessons, explained practice questions and exam-style papers from Alice Academy. No account needed; works on a phone data connection.`;
   return {
