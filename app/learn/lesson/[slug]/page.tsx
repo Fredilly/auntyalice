@@ -147,6 +147,12 @@ export default async function LessonPage({ params }: {
         )}
         {sample && <p>{sample.objective}</p>}
         <a className="text-link" href={Array.isArray(published?.blocks) ? "#practice-heading" : "#practice-title"}>Jump to practice</a>
+        <a
+          className="text-link"
+          href={`https://wa.me/?text=${encodeURIComponent(`${lesson.title} — free lesson on Alice Academy: https://auntyalice.school/learn/lesson/${slug}`)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >Share on WhatsApp</a>
       </section>
       <LessonVideo id={lesson.videoId ?? undefined} />
       {Array.isArray((published as { blocks?: unknown })?.blocks) ? null : (
@@ -169,7 +175,7 @@ export default async function LessonPage({ params }: {
       )}
       {Array.isArray((published as { blocks?: unknown })?.blocks) ? (
         <LessonExperience slug={slug} preview={Boolean(preview)} blocks={(published as unknown as { blocks: Block[] }).blocks}
-          nextLesson={nextLesson} subjectHref={subjectId ? `/learn/subject/${subjectId}` : undefined} />
+          nextLesson={nextLesson} subjectHref={subjectId ? `/learn/waec/${subjectId}` : undefined} />
       ) : (
         <Practice key={lessonKey} questions={lesson.questions} lessonKey={lessonKey} showAnswers={Boolean(published)} />
       )}

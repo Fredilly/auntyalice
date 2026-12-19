@@ -49,6 +49,8 @@ try {
   await send("Page.enable"); await send("Runtime.enable"); await send("Network.enable");
   await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
   await send("Network.emulateNetworkConditions", { offline: false, latency: 150, downloadThroughput: 200000, uploadThroughput: 100000 });
+  // Cold-cache: a fresh browser profile plus explicitly disabled HTTP cache for the measured load.
+  await send("Network.setCacheDisabled", { cacheDisabled: true });
 
   await goto(`/learn/lesson/${LESSON}`);
   await sleep(1500);
@@ -89,6 +91,8 @@ try {
       paints,
       requests: res.length + 1,
       transferKB: Math.round((nav.transferSize + res.reduce((n, r) => n + (r.transferSize || 0), 0)) / 1024),
+      transferKiB: Number(((nav.transferSize + res.reduce((n, r) => n + (r.transferSize || 0), 0)) / 1024).toFixed(1)),
+      coldCache: true,
       jsKB: Math.round(byType(/\\.js(\\?|$)/) / 1024), cssKB: Math.round(byType(/\\.css(\\?|$)/) / 1024),
       imageKB: Math.round(byType(/\\.(?:png|jpe?g|webp|avif|svg)(\\?|$)/) / 1024),
       fontKB: Math.round(byType(/\\.(?:woff2?|ttf)(\\?|$)/) / 1024),
