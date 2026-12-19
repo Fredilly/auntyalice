@@ -4,6 +4,7 @@ import "./enquiry.css";
 
 import { useEffect, useRef, useState } from "react";
 import { IconBook, IconDoc, IconClock, IconArrow } from "../components/icons";
+import "../school-pages.css";
 
 const levels = [{value:"primary",label:"Primary school"},{value:"secondary",label:"Secondary school"},{value:"unsure",label:"Not sure yet"}] as const;
 const topics = [

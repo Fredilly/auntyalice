@@ -87,7 +87,7 @@ test("every artwork image declares intrinsic size, so nothing shifts while loadi
 });
 
 test("the stylesheet holds the ratio and prevents cropping or overflow", () => {
-  const css = readFileSync("app/globals.css", "utf8");
+  const css = readFileSync("app/globals.css", "utf8") + "\n" + readFileSync("app/school-pages.css", "utf8");
   assert.match(css, /\.school-banner-art img[^{]*\{[^}]*aspect-ratio:\s*2\s*\/\s*1/, "no 2:1 box on school art");
   assert.match(css, /object-fit:\s*contain/, "faces can be cropped without object-fit: contain");
   assert.match(css, /\.home-page \.door-art\s*\{[^}]*width:\s*min\(100%,260px\)/, "homepage stick SVG sizing is missing");
