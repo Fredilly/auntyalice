@@ -16,6 +16,7 @@ import { headers } from "next/headers";
 import type { PublishedLesson } from "../../../lib/staff-lesson-repo";
 import { databaseReachable, listLearningLessons } from "../../../lib/public-lessons.mjs";
 import { nextLessonInSubject } from "../../../lib/next-lesson.mjs";
+import { subjectOfLesson } from "../../../lib/subjects.mjs";
 
 export const dynamic = "force-dynamic";
 
@@ -127,6 +128,9 @@ export default async function LessonPage({ params }: {
       nextLesson = plan.next;
     } catch { /* the lesson still renders if the sibling list is unavailable */ }
   }
+  // With a single published lesson there is no sibling plan, but the subject link must still
+  // resolve so learners can reach the rest of the subject hub.
+  if (!subjectId && published) subjectId = subjectOfLesson(published as never) ?? null;
 
   const tracks = published && exams.filter(exam => published.examTracks.includes(exam.slug)).map(exam => exam.name);
   const lessonKey = published
