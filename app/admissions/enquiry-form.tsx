@@ -1,5 +1,7 @@
 "use client";
 
+import "./enquiry.css";
+
 import { useEffect, useRef, useState } from "react";
 import { IconBook, IconDoc, IconClock, IconArrow } from "../components/icons";
 

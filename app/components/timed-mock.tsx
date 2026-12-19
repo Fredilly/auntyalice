@@ -1,4 +1,6 @@
 "use client";
+
+import "./timed-mock.css";
 import { InlineProse, Prose } from "./math";
 import { useEffect, useMemo, useState } from "react";
 import { recordAnswers } from "../lib/progress";

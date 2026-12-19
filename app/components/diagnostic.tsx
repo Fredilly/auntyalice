@@ -1,4 +1,6 @@
 "use client";
+
+import "./diagnostic.css";
 import Link from "next/link";
 import { InlineProse, Prose } from "./math";
 import { useMemo, useState } from "react";
