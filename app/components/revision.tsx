@@ -1,4 +1,6 @@
 "use client";
+
+import "./revision-extra.css";
 import Link from "next/link";
 import { InlineProse, Prose } from "./math";
 import { useState } from "react";

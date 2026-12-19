@@ -2,6 +2,7 @@ import CbtExam from "../../components/cbt-exam";
 import { listPublishedQuestions } from "../../lib/public-lessons.mjs";
 import { SUBJECTS, subjectName, questionsForSubject } from "../../lib/subjects.mjs";
 import { buildPracticePaper, previewQuestionBank } from "../../lib/practice-paper.mjs";
+import "./exam.css";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Practice examinations · Alice Academy" };

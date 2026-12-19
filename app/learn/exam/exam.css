@@ -1,0 +1,4 @@
+/* ---- past-question picker ---- */
+.picker{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,34px)}
+.picker-row{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 20px}
+
