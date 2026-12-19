@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./shop.css";
+import "../school-pages.css";
 
 export const metadata: Metadata = {
   title: "School shop",

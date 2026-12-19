@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { IconArrow, IconBook, IconTarget, IconPulse, IconChevron, IconDoc } from "./icons";
+import "../school-pages.css";
 
 const content = {
   primary: {
