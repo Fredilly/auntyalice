@@ -98,9 +98,9 @@
     },
     "physics": {
       "lessons": 22,
-      "withVisual": 5,
-      "withoutVisual": 17,
-      "visualOpportunities": 16,
+      "withVisual": 7,
+      "withoutVisual": 15,
+      "visualOpportunities": 14,
       "topOpportunities": [
         {
           "slug": "physics-measurement",
@@ -123,10 +123,6 @@
           "title": "Equilibrium of Forces: Resultants and Resolution"
         },
         {
-          "slug": "physics-moments",
-          "title": "Moments and the Principle of Moments"
-        },
-        {
           "slug": "physics-energy",
           "title": "Work, Energy, Power and Machines"
         },
@@ -143,20 +139,24 @@
           "title": "Heat Transfer: Conduction, Convection and Radiation"
         },
         {
-          "slug": "physics-light",
-          "title": "Light: Reflection, Refraction, Lenses and the Spectrum"
-        },
-        {
           "slug": "physics-electrostatics",
           "title": "Electrostatics: Charges, Fields and Capacitors"
+        },
+        {
+          "slug": "physics-magnetism",
+          "title": "Magnetism, Electromagnetism, Motors and Generators"
+        },
+        {
+          "slug": "physics-transformers",
+          "title": "Transformers and Electrical Power Transmission"
         }
       ]
     },
     "chemistry": {
       "lessons": 22,
-      "withVisual": 5,
-      "withoutVisual": 17,
-      "visualOpportunities": 12,
+      "withVisual": 7,
+      "withoutVisual": 15,
+      "visualOpportunities": 11,
       "topOpportunities": [
         {
           "slug": "chemistry-matter",
@@ -181,10 +181,6 @@
         {
           "slug": "chemistry-equilibrium",
           "title": "Chemical Equilibrium and Le Chatelier's Principle"
-        },
-        {
-          "slug": "chemistry-acids",
-          "title": "Acids, Bases, pH and Buffers"
         },
         {
           "slug": "chemistry-salts",
@@ -486,7 +482,7 @@
       "subject": "mathematics",
       "slug": "trigonometry-0-to-360",
       "title": "Trigonometry 0° to 360°",
-      "visuals": 1,
+      "visuals": 2,
       "visualTopic": true,
       "text": "trigonometry 0° to 360° the unit circle explains every sign and every graph"
     },
@@ -990,7 +986,7 @@
       "subject": "biology",
       "slug": "biology-genetics",
       "title": "Genetics: Inheritance and Variation",
-      "visuals": 1,
+      "visuals": 2,
       "visualTopic": true,
       "text": "genetics: inheritance and variation genes, chromosomes and alleles monohybrid crosses sex determination in humans variation and mutation"
     },
@@ -1022,7 +1018,7 @@
       "subject": "physics",
       "slug": "physics-motion",
       "title": "Motion: Speed, Velocity and Acceleration",
-      "visuals": 1,
+      "visuals": 2,
       "visualTopic": true,
       "text": "motion: speed, velocity and acceleration distance and speed; displacement and velocity graphs of motion equations of uniformly accelerated motion"
     },
@@ -1070,7 +1066,7 @@
       "subject": "physics",
       "slug": "physics-moments",
       "title": "Moments and the Principle of Moments",
-      "visuals": 0,
+      "visuals": 1,
       "visualTopic": true,
       "text": "moments and the principle of moments moment of a force principle of moments levers and stability"
     },
@@ -1110,7 +1106,7 @@
       "subject": "physics",
       "slug": "physics-waves",
       "title": "Waves and Sound",
-      "visuals": 1,
+      "visuals": 2,
       "visualTopic": true,
       "text": "waves and sound describing a wave sound waves"
     },
@@ -1118,7 +1114,7 @@
       "subject": "physics",
       "slug": "physics-light",
       "title": "Light: Reflection, Refraction, Lenses and the Spectrum",
-      "visuals": 0,
+      "visuals": 1,
       "visualTopic": true,
       "text": "light: reflection, refraction, lenses and the spectrum reflection at a plane mirror refraction and lenses dispersion and the spectrum"
     },
@@ -1142,7 +1138,7 @@
       "subject": "physics",
       "slug": "physics-current",
       "title": "Current Electricity: Ohm's Law, Resistors and Power",
-      "visuals": 1,
+      "visuals": 2,
       "visualTopic": true,
       "text": "current electricity: ohm's law, resistors and power current, potential difference and resistance series and parallel circuits emf, internal resistance, power and energy"
     },
@@ -1214,7 +1210,7 @@
       "subject": "chemistry",
       "slug": "chemistry-atomic",
       "title": "Atomic Structure, Isotopes and Electronic Configuration",
-      "visuals": 1,
+      "visuals": 2,
       "visualTopic": true,
       "text": "atomic structure, isotopes and electronic configuration protons, neutrons and electrons isotopes and relative atomic mass electronic configuration and the periodic table"
     },
@@ -1230,7 +1226,7 @@
       "subject": "chemistry",
       "slug": "chemistry-bonding",
       "title": "Chemical Bonding: Ionic, Covalent and Metallic",
-      "visuals": 1,
+      "visuals": 2,
       "visualTopic": true,
       "text": "chemical bonding: ionic, covalent and metallic ionic bonding: transfer of electrons covalent bonding: sharing electrons metallic bonding"
     },
@@ -1246,7 +1242,7 @@
       "subject": "chemistry",
       "slug": "chemistry-equations",
       "title": "Chemical Equations and Stoichiometry",
-      "visuals": 0,
+      "visuals": 1,
       "visualTopic": false,
       "text": "chemical equations and stoichiometry writing balanced equations balancing: an example calculations from equations"
     },
@@ -1278,7 +1274,7 @@
       "subject": "chemistry",
       "slug": "chemistry-acids",
       "title": "Acids, Bases, pH and Buffers",
-      "visuals": 0,
+      "visuals": 1,
       "visualTopic": true,
       "text": "acids, bases, ph and buffers acids and bases strength, concentration and ph neutralisation and buffers"
     },

@@ -1,88 +1,153 @@
 # Status — verified state
 
-Everything here was checked against the system on **6 December 2026**. Claims are paired with the
-command or URL that produces them. Previous reports are not evidence.
+Checked live on **20 December 2026**. Claims are paired with the command or URL that produces them.
+**Green CI is not a live release:** every statement under *Production* was re-read from the live site
+after the deploy of `1e2fc0f` (PR #206), and the cold-cache measurement was run against production.
 
-## Product
-
-| Item | State | Evidence |
-|---|---|---|
-| Public site (`/`, `/primary`, `/secondary`, `/admissions`, `/school-life`) | 200, rendered | `curl -o /dev/null -w "%{http_code}"` |
-| Academy discovery (`/learn`, `/learn/subjects`, `/learn/waec/*`) | 200 | same |
-| Subject aliases (`/learn/waec/english`) | 200 since #135 | same |
-| Public lesson pages | 6 labelled demos; everything else 404 | `/learn?` listing |
-| CBT (`/learn/exam`), mock (`/learn/mock`), past papers, diagnostic | 200 | same |
-| Shop | page exists, no catalogue, no orders | `app/shop` |
-| Portal, clubs, news | **not built** (404) | `app/` has no route |
-
-## Staff and publishing
+## Production (live)
 
 | Item | State | Evidence |
 |---|---|---|
-| Cloudflare Access on `/staff/*` and `/api/staff/*` | working | anonymous → 302 to `article6.cloudflareaccess.com` |
-| Owner sign-in | working | owner confirmed 6 Dec |
-| Review queue reachable | working | `/staff/review` after provisioning |
-| Role separation | enforced in code | `advance_review` refuses author; teacher→review approval raises "Independent reviewer required" |
-| Revision-specific approval | proven on development | audit rows: submitted by teacher, approved by reviewer, one revision only |
-| **Publication in production** | **not done** | production has 0 published lessons |
-| Permission revocation | **unproven** | needs N5 |
+| Active `main` deployed | PRs #200–#206 live (see below) | live lesson has WhatsApp share link (#201); NECO/JAMB canonical to WAEC (#201); cold transfer 191.9 KiB (#206) |
+| Public site pages (`/`, `/primary`, `/secondary`, `/admissions`, `/school-life`) | 200 | `node scripts/verify-release.mjs` → `reports/production-verification.json` |
+| Academy discovery (`/learn`, `/learn/subjects`, `/learn/waec/*`, `/learn/neco/*`, `/learn/jamb/*`) | 200 | same |
+| `/learn/subject/mathematics` | 200, canonical → `/learn/waec/mathematics` | same |
+| `/sitemap.xml` | 17 URLs, **1 lesson only** (the published one), no preview URLs | same |
+| `/robots.txt` | disallows `/staff`, `/api/`, `/learn/preview`, `/offline`; advertises sitemap | same |
+| Published lesson | `functions-and-relations` — 200, canonical `https://auntyalice.school/learn/lesson/functions-and-relations`, OG image on school domain, WhatsApp share link; no `noindex` | same; `curl -sI` shows no `Set-Cookie` (starts without registration) |
+| Lab / new visual lessons (`biology-genetics`, `physics-moments`, `chemistry-acids`, `trigonometry-0-to-360`, `physics-motion`, `physics-waves`, `physics-light`, `physics-current`, `chemistry-atomic`, `chemistry-bonding`, `chemistry-equations`) | **404 in production** — all still `submitted`, awaiting academic approval. Their code is deployed and verified by tests, but a route is only public after an independent approval + publish | `verify-release.mjs` route list |
 
-## Curriculum
+Production content is therefore **1 published lesson**; **142 mapped lessons are not yet staged or
+approved for production** (the earlier Neon check by ChatGPT showed 80 legacy/staged lessons, 79
+awaiting review, 1 active admin, 1 inactive teacher, 0 active reviewers — not re-queried from this
+host). Production must not be described as a full Academy until publication happens.
 
-| Subject | Coverage | Evidence |
+### Deployed PRs this sprint
+
+| PR | Merge commit | What is live from it |
 |---|---|---|
-| Mathematics | 46/46 objectives, 0 missing | `node scripts/waec-maths-audit.mjs` |
-| English | 32/38, 6 Oral missing | `node scripts/waec-english-audit.mjs` |
-| Biology | 9 mapped, 1 lesson — a sample, not a subject | `scripts/curriculum-maps.mjs` |
-| Lessons authored (dev) | 84 | `academy.lessons` |
-| Lessons reviewed by a human | **0** | `academy.review_events` |
+| #200 | `cc74b01` | 7 new labs (code goes live; lesson routes 404 until approved) |
+| #201 | `cc56785` | WhatsApp share link, canonical consolidation, pilot PDFs, oral delivery pack (repo artifacts) |
+| #202 | `f3ffd06` | subject hub link fallback (shown at end of practice) |
+| #203 | `48dbf17` | route-specific CSS out of globals — part of cold-cache budget |
+| #204 | `d232bb0` | contact/campus CSS out of globals — part of cold-cache budget |
+| #205 | `ef469dd` | school-site CSS out of globals — part of cold-cache budget |
+| #206 | `1e2fc0f` | no global link prefetch — cold-cache transfer 191.9 KiB |
 
-## Engineering
+CI on each PR: 8/8 checks passed against the exact head SHA before merge (`gh pr checks`).
+Test suite: **234 tests, 234 pass, 0 fail**; `npm run typecheck` → 0 errors.
 
-| Item | State |
+## Measured mobile performance (live, cold-cache)
+
+`LESSON=functions-and-relations node scripts/verify-launch-quality.mjs` — 390×844 phone, 1.6 Mbps /
+150 ms latency, fresh profile **and** `Network.setCacheDisabled: true`, HTTP cache cold:
+
+| Metric | Result |
 |---|---|
-| Unit tests | 160 pass |
-| Browser gates | preview lessons at 320/360/390 in Chromium and WebKit |
-| Route sweep | every exam and subject fetched over HTTP; recovery page detected by marker |
-| Typecheck / build | 0 errors / exit 0 |
-| Deployment | Workers Builds on `main`, custom domain `auntyalice.school` |
+| Initial transfer | **191.9 KiB** (budget 200 KiB) — 157 KB JS, 14 KB CSS, 17 requests |
+| First contentful paint | ~2.5–4.2 s across runs at 1.6 Mbps throttle |
+| MathML nodes | 19 |
+| Accessibility | 1 h1, 0 heading skips, 0 unlabelled buttons/inputs, 0 unnamed/decorative SVGs, 7 labelled SVGs, 0 touch targets < 44 px, no horizontal overflow, skip link + main landmark |
+| Offline | service worker controls page; reload offline shows “Functions and Relations”, styled |
+| Screenshot | `artifacts/launch-mobile/lesson-390.png` (gitignored, generated by the run) |
 
-## Blockers, ranked
+Previous reading before this sprint's fixes: 201–202 KiB; trimmed to ≤200 KiB via #203–#206.
 
-1. **No human has approved a lesson.** Nothing can publish, so the Academy stays empty. Owner action, one click (N1).
-2. **One person holds both roles.** Separation is enforced but untested against a genuine second identity.
-3. **Revocation unproven** (N5) — do not onboard a real teacher before it is.
-4. **Enquiry delivery unverified** — the form renders and validates; nobody confirmed receipt.
-5. **Oral English blocked** on recordings.
+## Academic audit — all 143 mapped lessons
 
-## Documentation debt cleared in this pass
+`node scripts/audit-academic.mjs` → `reports/academic-audit.md` + `.json`
 
-- `ROADMAP.md` rewritten: it held three near-identical Mathematics sections and two contradictory coverage figures (22/46 and 46/46).
-- This file replaced a 1,300-line append log with a verified snapshot.
-- `NEXT.md` created so the queue is separate from strategy and from history.
-- `PRODUCT-ACCEPTANCE.md` remains the per-feature evidence matrix and is still accurate.
+| Subject | Mapped | Ready for teacher review | Requires corrections | Incomplete |
+|---|---|---|---|---|
+| Mathematics | 46 | 44 | 2 | 0 |
+| English | 33 | 33 | 0 | 0 |
+| Biology | 20 | 17 | 3 | 0 |
+| Physics | 22 | 12 | 10 | 0 |
+| Chemistry | 22 | 16 | 6 | 0 |
+| **Total** | **143** | **121** | **22** | **0** |
 
-## Production contents — verified externally, 7 Dec
+- All 22 “requires corrections” items are **missing-visual** on a visual topic (2 Maths, 3 Biology,
+  10 Physics, 6 Chemistry). No answer-key, option, explanation, practice-count, worked-example or
+  unsupported-maths flags remain in the mapped set.
+- Classification is deterministic checks only; a named teacher makes the academic judgement.
+- No lesson has been approved by a human: reviews remain **0 approved** in production.
 
-Verified against Neon by ChatGPT's authorised connector. I could not read production from this
-host, and my earlier "production holds zero lessons" was wrong: it held zero *published* lessons,
-which is a different fact.
+## Visual learning
 
-| | |
-|---|---|
-| Project / branch | `ancient-truth-19554780` / `br-cool-dew-bej2nnqi` |
-| Non-fixture lessons | **80** |
-| Review events (`submitted`) | **80** |
-| Published lessons | **0** |
-| Import timestamp | `2026-12-06T23:41:59.688Z` |
-| Development lessons | 84 |
+| Subject | Lessons with a visual/interactive (before → after) | Visual-topic gaps (after) |
+|---|---|---|
+| Mathematics | 27 → 27 (unit-circle lab already counted via block) | 2 |
+| English | 0 → 0 | 16 (writing/reading topics — not diagram-led) |
+| Biology | 12 → 12 | 4 |
+| Physics | 5 → 7 | 14 |
+| Chemistry | 5 → 7 | 11 |
 
-**Four development slugs are absent from production, and all four are explained:**
+`node scripts/audit-visuals.mjs` now counts wired interactive labs, not only figures in blocks.
+**Interactive labs: 4 → 11.** New this sprint (#200): circuit-explorer, motion-graph-explorer,
+light-ray-explorer, wave-explorer, atom-explorer, bond-explorer, equation-balancer-explorer — all
+lazy chunks (`React.lazy` + Suspense), CSS imported only by the labs, text readouts with
+`aria-live`, keyboard/touch controls, no animation.
 
-- `isolation-probe`, `m2-acceptance` — test fixtures, skipped deliberately by
-  `scripts/publish-production-content.mjs` (`FIXTURES` set and `isFixture` prefix rules).
-- `photosynthesis` — a stub: 0 blocks, 0 questions. Nothing to import; it needs writing.
-- `solving-quadratic-equations` — legacy duplicate, one question, never approved on development.
-  Its material is covered by `quadratic-equations`.
+Backlog (ranked by reuse/syllabus relevance, not gap count): `docs/VISUAL-BACKLOG-PHYSICS-CHEMISTRY.md`
+— Tier 1: shared gas-law explorer, electrolysis cell, periodic-trend explorer, magnetism/motor
+effect, solutions/titration. **Do not build a large batch before pilot results.**
 
-**The import is done. It must not be repeated.** What remains is review, not loading.
+## Student pilot — ready to start
+
+- `reports/pilot/` (from `node scripts/build-pilot-kit.mjs`): 7 printable PDFs + HTML — baseline
+  test, post-learning test (+ confidence + phone check), teacher answer key with anonymous score
+  sheet, daily exit ticket, bug report form, teacher guide, P01–P15 code roster. Built from the only
+  approved production lesson (`functions-and-relations`, 5 items). No pupil data, no invented results.
+- Students need no registration: `/learn/lesson/...` returns 200 with no cookie set; progress is
+  anonymous and device-local.
+- Teacher instructions: `docs/STUDENT-PILOT.md` + `reports/pilot/06-teacher-guide.pdf`.
+- Needs owner/teacher: confirm participants + consent, start date, codes link kept offline.
+
+## Oral English recording workflow
+
+- `reports/oral-delivery/teacher-recording-batch1.pdf` — printable 22-file teacher pack with consent
+  and named reviewer sign-off; `recording-manifest.csv` — template with `decision=PENDING`.
+- `node scripts/check-oral-delivery.mjs <folder>` validates a delivery folder (read-only; never
+  publishes). No synthetic audio; no automatic publication. `docs/ORAL-DELIVERY-WORKFLOW.md`.
+- Existing audio remains technical demonstration only; not a pronunciation model.
+
+## Search Console / SEO
+
+- Sitemap includes only the published lesson (1 of 143) + static pages; previews excluded and
+  `noindex`. WhatsApp share link (`wa.me`) present on lesson pages; internal `Next lesson` and
+  `Subject overview` links; `/learn/subject/*` and NECO/JAMB subject pages canonicalise to
+  `/learn/waec/<subject>` (verified live).
+- **Remaining account-level step (owner):** add `auntyalice.school` as a Domain property in Google
+  Search Console, then add the TXT record in Cloudflare (authorization required before any DNS
+  change) and submit `https://auntyalice.school/sitemap.xml`. Steps: `docs/SEARCH-CONSOLE.md`.
+
+## Blockers (ranked)
+
+1. **Academic approval + real staff identities** — 0 human approvals; production has 1 active admin,
+   1 inactive teacher, 0 reviewers. Need one real active teacher and one independent reviewer.
+   Nothing can publish until then; 142 mapped lessons + 11 lab lessons are not public.
+2. **Owner school content** — phone, admissions WhatsApp, email, address, hours, fees all still
+   missing. Checklist: `docs/OWNER-ACTIONS.md` (one consolidated list), detail in
+   `docs/SCHOOL-CONTENT-CHECKLIST.md`.
+3. **Oral English recordings** — 0 of 22 files delivered (workflow ready).
+4. **Google Search Console verification** — owner Google account + DNS TXT authorization.
+5. **Pilot recruitment** — owner confirms 10–15 students + supervising teacher.
+6. **Production staging/publish execution** — requires the active-teacher/reviewer gate; the agent
+   shell has no production `DATABASE_URL` (user previously confirmed the VM has the connection; do
+   not re-litigate credentials).
+
+## Open issues (owner / blocker tracking)
+
+- #207 P0 — provision one real active teacher + one independent reviewer
+- #208 P0 — academic sign-off: 142 mapped lessons + 11 lab lessons
+- #209 P1 — owner: school photographs and institutional information
+- #210 P1 — owner: Google Search Console verification + sitemap submission
+- #211 P1 — owner: recruit supervised student pilot (10–15 students)
+- #212 P1 — Oral English teacher recording delivery (Batch 1, 22 files)
+- #213 P2 — Physics/Chemistry visual backlog (build after pilot feedback)
+
+## Working rules unchanged
+
+Freeze feature development; no paid infrastructure; no DNS changes without authorization; no
+fabricated reviewer identities or approvals; no bypass of publication gates; no pupil personal data
+in GitHub; preserve 200 KiB cold-cache initial transfer target; lazy-load educational media.

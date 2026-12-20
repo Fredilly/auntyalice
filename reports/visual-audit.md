@@ -8,8 +8,8 @@ block is a figure or interactive demo, or the lesson renders the cell/indices ex
 | Mathematics | 46 | 27 | 19 | 2 |
 | English | 33 | 0 | 33 | 16 |
 | Biology | 20 | 12 | 8 | 4 |
-| Physics | 22 | 5 | 17 | 16 |
-| Chemistry | 22 | 5 | 17 | 12 |
+| Physics | 22 | 7 | 15 | 14 |
+| Chemistry | 22 | 7 | 15 | 11 |
 
 ## Priority gaps (a visual would materially improve comprehension)
 
@@ -40,22 +40,22 @@ block is a figure or interactive demo, or the lesson renders the cell/indices ex
 - `biology-coordination` — Coordination: Nervous System and Hormones
 - `biology-support-movement` — Support and Movement: Skeletons and Muscles
 
-### Physics — 16 candidates
+### Physics — 14 candidates
 
 - `physics-measurement` — Measurement and Units
 - `physics-circular-motion` — Circular Motion and Angular Speed
 - `physics-shm` — Simple Harmonic Motion
 - `physics-forces` — Forces and Newton's Laws of Motion
 - `physics-equilibrium` — Equilibrium of Forces: Resultants and Resolution
-- `physics-moments` — Moments and the Principle of Moments
 - `physics-energy` — Work, Energy, Power and Machines
 - `physics-heat` — Heat, Temperature, Heat Capacity and Change of State
 - `physics-gas-laws` — Gas Laws: Boyle, Charles, Pressure Law and the General Gas Equation
 - `physics-heat-transfer` — Heat Transfer: Conduction, Convection and Radiation
-- `physics-light` — Light: Reflection, Refraction, Lenses and the Spectrum
 - `physics-electrostatics` — Electrostatics: Charges, Fields and Capacitors
+- `physics-magnetism` — Magnetism, Electromagnetism, Motors and Generators
+- `physics-transformers` — Transformers and Electrical Power Transmission
 
-### Chemistry — 12 candidates
+### Chemistry — 11 candidates
 
 - `chemistry-matter` — Atoms, Molecules, Ions and the Kinetic Theory
 - `chemistry-gas-laws` — Gas Laws and the Mole of a Gas
@@ -63,7 +63,6 @@ block is a figure or interactive demo, or the lesson renders the cell/indices ex
 - `chemistry-mole` — The Mole Concept, Formulae and Percentage Composition
 - `chemistry-solutions` — Solutions, Concentration and Titration
 - `chemistry-equilibrium` — Chemical Equilibrium and Le Chatelier's Principle
-- `chemistry-acids` — Acids, Bases, pH and Buffers
 - `chemistry-salts` — Salts: Preparation, Types and Solubility
 - `chemistry-redox` — Redox Reactions and Oxidation Numbers
 - `chemistry-electrolysis` — Electrolysis and Electroplating
