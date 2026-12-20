@@ -1,0 +1,116 @@
+{
+  "routes": [
+    {
+      "path": "/learn/lesson/functions-and-relations",
+      "status": 200
+    },
+    {
+      "path": "/learn/lesson/biology-genetics",
+      "status": 404
+    },
+    {
+      "path": "/learn/lesson/physics-moments",
+      "status": 404
+    },
+    {
+      "path": "/learn/lesson/chemistry-acids",
+      "status": 404
+    },
+    {
+      "path": "/learn/lesson/trigonometry-0-to-360",
+      "status": 404
+    },
+    {
+      "path": "/learn/lesson/physics-motion",
+      "status": 404
+    },
+    {
+      "path": "/learn/lesson/physics-waves",
+      "status": 404
+    },
+    {
+      "path": "/learn/lesson/physics-light",
+      "status": 404
+    },
+    {
+      "path": "/learn/lesson/physics-current",
+      "status": 404
+    },
+    {
+      "path": "/learn/lesson/chemistry-atomic",
+      "status": 404
+    },
+    {
+      "path": "/learn/lesson/chemistry-bonding",
+      "status": 404
+    },
+    {
+      "path": "/learn/lesson/chemistry-equations",
+      "status": 404
+    },
+    {
+      "path": "/learn",
+      "status": 200
+    },
+    {
+      "path": "/learn/subjects",
+      "status": 200
+    },
+    {
+      "path": "/learn/subject/mathematics",
+      "status": 200
+    },
+    {
+      "path": "/learn/waec/mathematics",
+      "status": 200
+    },
+    {
+      "path": "/learn/neco/mathematics",
+      "status": 200
+    },
+    {
+      "path": "/learn/jamb/mathematics",
+      "status": 200
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200
+    }
+  ],
+  "publishedLesson": {
+    "slug": "functions-and-relations",
+    "title": "Functions and Relations — WAEC lesson | Aunty Alice",
+    "canonical": "https://auntyalice.school/learn/lesson/functions-and-relations",
+    "robots": null,
+    "ogImage": "https://auntyalice.school/media/branding/og-default.jpg",
+    "whatsappShare": true,
+    "subjectLink": false
+  },
+  "sitemap": {
+    "urls": 17,
+    "lessons": [
+      "https://auntyalice.school/learn/lesson/functions-and-relations"
+    ],
+    "hasPreview": false
+  },
+  "robotsTxt": [
+    "User-Agent: *",
+    "Allow: /",
+    "Disallow: /staff",
+    "Disallow: /api/",
+    "Disallow: /learn/preview",
+    "Disallow: /offline",
+    "Host: https://auntyalice.school",
+    "Sitemap: https://auntyalice.school/sitemap.xml"
+  ],
+  "canonicalConsolidation": {
+    "necoMathematics": "https://auntyalice.school/learn/waec/mathematics",
+    "subjectPageMathematics": "https://auntyalice.school/learn/waec/mathematics"
+  },
+  "generatedAt": "2026-12-20T12:07:49.681Z",
+  "base": "https://auntyalice.school"
+}

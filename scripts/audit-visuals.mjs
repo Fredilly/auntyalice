@@ -29,6 +29,8 @@ function loadLessons() {
   return lessons;
 }
 
+const labSlugs = new Set([...readFileSync(path.join(ROOT, "app/components/lesson-experience.tsx"), "utf8").matchAll(/^\s{2}"([a-z0-9-]+)": \{ heading:/gm)].map((m) => m[1]));
+
 function visualCount(lesson) {
   const blocks = Array.isArray(lesson.blocks) ? lesson.blocks : [];
   let n = 0;
@@ -38,6 +40,7 @@ function visualCount(lesson) {
     if (block.figure || block.figureSvg || block.svg || block.interactive) n += 1;
   }
   if (blockHasIndices(lesson)) n += 1;
+  if (labSlugs.has(lesson.slug)) n += 1;
   return n;
 }
 function blockHasIndices(lesson) {
