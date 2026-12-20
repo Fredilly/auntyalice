@@ -97,6 +97,7 @@ try {
       imageKB: Math.round(byType(/\\.(?:png|jpe?g|webp|avif|svg)(\\?|$)/) / 1024),
       fontKB: Math.round(byType(/\\.(?:woff2?|ttf)(\\?|$)/) / 1024),
       mathNodes: document.querySelectorAll('math').length,
+      resources: res.map(r => ({ n: r.name.split('/').pop(), b: r.transferSize || 0 })).sort((a, b) => b.b - a.b),
     };
   })()`);
 

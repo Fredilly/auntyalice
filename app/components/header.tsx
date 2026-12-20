@@ -57,7 +57,7 @@ export default function Header() {
 
   return (
     <header className="site-header">
-      <Link className="brand" href="/">
+      <Link className="brand" href="/" prefetch={false}>
         <BrandMark className="brand-mark" />
         <span>Aunty Alice<span className="brand-sub">Mararaba</span></span>
       </Link>
@@ -82,11 +82,11 @@ export default function Header() {
             </div>
           )}
         </div>
-        <Link href="/learn" aria-current={path.startsWith("/learn") ? "page" : undefined}>Academy</Link>
+        <Link href="/learn" prefetch={false} aria-current={path.startsWith("/learn") ? "page" : undefined}>Academy</Link>
       </nav>
 
       <div className="header-actions">
-        <Link className="small-cta" href="/admissions">Apply</Link>
+        <Link className="small-cta" href="/admissions" prefetch={false}>Apply</Link>
         <button
           ref={trigger}
           className="sheet-trigger"
